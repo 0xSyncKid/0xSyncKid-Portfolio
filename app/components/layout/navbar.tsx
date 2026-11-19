@@ -16,21 +16,44 @@ export const Navbar = () => {
   }, []);
 
   return (
-    <header className="fixed top-2.5 sm:top-3.5 left-0 right-0 z-50 flex justify-center pointer-events-none px-4">
-      {/* Frosted Glass Notch Display / Dynamic Island */}
+    <header className="fixed top-0 left-0 right-0 z-50 flex justify-center pointer-events-none">
+      {/* Top Notch Display Container */}
       <div
-        className={`relative pointer-events-auto flex items-center gap-2 sm:gap-3 md:gap-5 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full bg-white/70 dark:bg-[#18181b]/70 backdrop-blur-xl saturate-150 border border-black/[0.08] dark:border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.06),0_1px_2px_rgba(0,0,0,0.04)] transition-all duration-300 ${scrolled
-            ? "py-1.5 sm:py-2 shadow-[0_12px_36px_rgba(0,0,0,0.1)] bg-white/85 dark:bg-[#18181b]/85"
+        className={`relative pointer-events-auto flex items-center gap-2.5 sm:gap-4 md:gap-6 px-4 sm:px-6 py-2.5 sm:py-3 rounded-b-[20px] sm:rounded-b-[26px] bg-white/60 dark:bg-[#18181b]/60 backdrop-blur-2xl saturate-180 border-b border-x border-black/[0.08] dark:border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.06)] transition-all duration-300 ${
+          scrolled
+            ? "py-2 sm:py-2.5 bg-white/75 dark:bg-[#18181b]/75 shadow-[0_12px_36px_rgba(0,0,0,0.1)]"
             : ""
-          }`}
+        }`}
       >
+        {/* Left Ear SVG (Apple-style Inverted Notch Curve) */}
+        <svg
+          width="12"
+          height="12"
+          viewBox="0 0 12 12"
+          className="absolute top-0 -left-[12px] pointer-events-none fill-white/60 dark:fill-[#18181b]/60"
+          aria-hidden="true"
+        >
+          <path d="M0 0 C6.627 0 12 5.373 12 12 V0 H0 Z" />
+        </svg>
+
+        {/* Right Ear SVG (Apple-style Inverted Notch Curve) */}
+        <svg
+          width="12"
+          height="12"
+          viewBox="0 0 12 12"
+          className="absolute top-0 -right-[12px] pointer-events-none fill-white/60 dark:fill-[#18181b]/60"
+          aria-hidden="true"
+        >
+          <path d="M12 0 C5.373 0 0 5.373 0 12 V0 H12 Z" />
+        </svg>
+
         {/* Brand Monogram */}
         <Link
           href="/"
           data-cursor-text="Home"
           className="flex items-center gap-2 group select-none"
         >
-          <div className="w-6 h-6 rounded-full bg-black/[0.06] dark:bg-white/10 flex items-center justify-center text-[12px] font-bold text-[#222222] dark:text-white group-hover:bg-[var(--claude-color,#DE7356)] group-hover:text-white transition-colors duration-200">
+          <div className="w-6 h-6 rounded-full bg-black/[0.07] dark:bg-white/10 flex items-center justify-center text-[12px] font-bold text-[#222222] dark:text-white group-hover:bg-[var(--claude-color,#DE7356)] group-hover:text-white transition-colors duration-200 shadow-xs">
             J
           </div>
           <span className="hidden sm:inline text-[13px] font-semibold text-[#222222] dark:text-white tracking-tight group-hover:text-black dark:group-hover:text-white">
