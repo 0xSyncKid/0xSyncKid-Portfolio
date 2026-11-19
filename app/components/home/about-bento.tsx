@@ -76,7 +76,7 @@ export const AboutBento: React.FC<AboutBentoProps> = ({
           fill="currentColor"
           strokeWidth="0"
           viewBox="0 0 24 24"
-          className="w-5 h-5 text-[#222222]"
+          className="w-5 h-5 text-[var(--claude-color,#f4430c)] transition-colors duration-200"
           xmlns="http://www.w3.org/2000/svg"
         >
           <path fill="none" d="M0 0h24v24H0z" />
@@ -95,7 +95,7 @@ export const AboutBento: React.FC<AboutBentoProps> = ({
           fill="currentColor"
           strokeWidth="0"
           viewBox="0 0 24 24"
-          className="w-5 h-5 text-[#222222]"
+          className="w-5 h-5 text-[var(--claude-color,#f4430c)] transition-colors duration-200"
           xmlns="http://www.w3.org/2000/svg"
         >
           <path fill="none" d="M0 0h24v24H0z" />
@@ -270,11 +270,11 @@ export const AboutBento: React.FC<AboutBentoProps> = ({
             key={card.id}
             data-cursor-kind="info"
             data-cursor-id={card.id}
-            className="bg-white rounded-lg p-4 sm:p-5 pb-5 flex flex-col gap-2 shadow-[0px_2px_9px_0px_rgba(0,0,0,0.05)] border border-black/[0.06] hover:-translate-y-1 hover:shadow-md transition-all duration-200"
+            className="group bg-white rounded-lg p-4 sm:p-5 pb-5 flex flex-col gap-2 shadow-[0px_2px_9px_0px_rgba(0,0,0,0.05)] border border-black/[0.06] hover:-translate-y-1 hover:shadow-md transition-all duration-200"
           >
             <div className="flex items-center gap-2">
-              <span className="shrink-0">{card.icon}</span>
-              <span className="font-semibold text-[14px] sm:text-[16px] text-[var(--secondary,#222222)]">
+              <span className="shrink-0 group-hover:text-[var(--claude-color,#f4430c)] transition-colors duration-200">{card.icon}</span>
+              <span className="font-semibold text-[14px] sm:text-[16px] text-[var(--secondary,#222222)] group-hover:text-[var(--claude-color,#f4430c)] transition-colors duration-200">
                 {card.title}
               </span>
             </div>

@@ -19,11 +19,10 @@ export const Navbar = () => {
     <header className="fixed top-0 left-0 right-0 z-50 flex justify-center pointer-events-none">
       {/* Top Notch Display Container */}
       <div
-        className={`relative pointer-events-auto flex items-center gap-2.5 sm:gap-4 md:gap-6 px-4 sm:px-6 py-2.5 sm:py-3 rounded-b-[20px] sm:rounded-b-[26px] bg-white/60 dark:bg-[#18181b]/60 backdrop-blur-2xl saturate-180 border-b border-x border-black/[0.08] dark:border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.06)] transition-all duration-300 ${
-          scrolled
-            ? "py-2 sm:py-2.5 bg-white/75 dark:bg-[#18181b]/75 shadow-[0_12px_36px_rgba(0,0,0,0.1)]"
-            : ""
-        }`}
+        className={`relative pointer-events-auto flex items-center gap-2.5 sm:gap-4 md:gap-6 px-4 sm:px-6 py-2.5 sm:py-3 rounded-b-[20px] sm:rounded-b-[26px] bg-white/60 dark:bg-[#18181b]/60 backdrop-blur-2xl saturate-180 border-b border-x border-black/[0.08] dark:border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.06)] transition-all duration-300 ${scrolled
+          ? "py-2 sm:py-2.5 bg-white/75 dark:bg-[#18181b]/75 shadow-[0_12px_36px_rgba(0,0,0,0.1)]"
+          : ""
+          }`}
       >
         {/* Left Ear SVG (Apple-style Inverted Notch Curve) */}
         <svg
@@ -53,11 +52,9 @@ export const Navbar = () => {
           data-cursor-text="Home"
           className="flex items-center gap-2 group select-none"
         >
-          <div className="w-6 h-6 rounded-full bg-black/[0.07] dark:bg-white/10 flex items-center justify-center text-[12px] font-bold text-[#222222] dark:text-white group-hover:bg-[var(--claude-color,#DE7356)] group-hover:text-white transition-colors duration-200 shadow-xs">
-            J
-          </div>
+
           <span className="hidden sm:inline text-[13px] font-semibold text-[#222222] dark:text-white tracking-tight group-hover:text-black dark:group-hover:text-white">
-            Joynal
+            ~/ Joynal ✨
           </span>
         </Link>
 
