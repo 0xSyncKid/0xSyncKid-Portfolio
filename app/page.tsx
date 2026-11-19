@@ -15,7 +15,7 @@ export default function Home() {
             src="/site-material/PNG/header-green-board-joynal-bin-tofajjal.png"
             alt="Green cutting board"
             fill
-            className="object-contain select-none pointer-events-none"
+            className="object-contain select-none pointer-events-none inline-block animate-float-idle will-change-transform"
             priority
           />
 
@@ -64,8 +64,8 @@ export default function Home() {
       {/* BASIC INTRO */}
       <Header />
 
-      <div className="border-t border-black/20 ">
-        <section id="about" className="content-container border-l border-b border-r border-black/20">
+      <div className="border-t border-b border-black/20 ">
+        <section id="about" className="content-container border-l border-r border-black/20">
           <SectionHeader
             eyebrow="OBLIGATORY INTRODUCTION"
             titlePrefix="A Bit About"
@@ -74,8 +74,9 @@ export default function Home() {
             titleSuffix="Me"
           />
         </section>
-        <About />
       </div>
+
+      <About />
 
       {/* WORKED WITH */}
       <div className="border-t border-b border-black/20">

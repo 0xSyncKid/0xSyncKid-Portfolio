@@ -14,7 +14,7 @@ export const Header = () => {
                 alt="Bowl illustration"
                 width={64}
                 height={64}
-                className="w-[1.15em] h-[1.15em] object-contain inline-block"
+                className="w-[1.15em] h-[1.15em] object-contain inline-block animate-float-idle will-change-transform"
                 priority
               />
             </span>{" "}
@@ -29,7 +29,7 @@ export const Header = () => {
                 alt="Star illustration"
                 width={64}
                 height={64}
-                className="w-[1.15em] h-[1.15em] object-contain inline-block"
+                className="w-[1.15em] h-[1.15em] object-contain inline-block animate-float-idle will-change-transform"
                 priority
               />
             </span>{" "}
