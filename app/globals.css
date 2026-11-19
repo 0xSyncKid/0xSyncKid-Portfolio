@@ -15,6 +15,7 @@
   --color-foreground: var(--foreground);
   --color-claude-color: var(--claude-color);
   --color-claude: var(--claude-color);
+  --color-secondary: var(--secondary);
   --font-sans: var(--font-plus-jakarta-sans);
   --font-mono: var(--font-geist-mono);
 }
