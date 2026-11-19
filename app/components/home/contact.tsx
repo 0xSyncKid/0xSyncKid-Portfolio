@@ -1,0 +1,408 @@
+"use client";
+
+import React, { useState } from "react";
+
+const FUN_ALIASES = [
+    "Curious Gopher 🐹",
+    "Midnight Coder ☕",
+    "Secret Architect 📐",
+    "Friendly Phantom 👻",
+    "Stealth Ninja 🥷",
+    "Anonymous Pelican 🦢",
+    "Quantum Debugger 🐛",
+    "Silent Optimizer ⚡",
+    "Pixel Magician 🪄",
+    "Time Traveler ⏳",
+    "Mysterious Terminal 💻",
+    "Coffee Connoisseur ☕",
+];
+
+export const Contact: React.FC = () => {
+    const [isAnonymous, setIsAnonymous] = useState(false);
+    const [aliasIndex, setAliasIndex] = useState(0);
+
+    const [formData, setFormData] = useState({
+        name: "",
+        email: "",
+        message: "",
+    });
+
+    const [errors, setErrors] = useState<{
+        name?: string;
+        email?: string;
+        message?: string;
+    }>({});
+
+    const [touched, setTouched] = useState<{
+        name?: boolean;
+        email?: boolean;
+        message?: boolean;
+    }>({});
+
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [isSubmitted, setIsSubmitted] = useState(false);
+    const [submittedType, setSubmittedType] = useState<"standard" | "anonymous">(
+        "standard"
+    );
+
+    const currentAlias = FUN_ALIASES[aliasIndex % FUN_ALIASES.length];
+
+    const handleShuffleAlias = () => {
+        setAliasIndex((prev) => (prev + 1) % FUN_ALIASES.length);
+    };
+
+    const validate = (fieldValues = formData, anonymousMode = isAnonymous) => {
+        const newErrors: { name?: string; email?: string; message?: string } = {};
+
+        if (!anonymousMode) {
+            if (!fieldValues.name.trim()) {
+                newErrors.name = "Please enter your name.";
+            }
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!fieldValues.email.trim() || !emailRegex.test(fieldValues.email)) {
+                newErrors.email = "Please enter a valid email.";
+            }
+        }
+
+        if (!fieldValues.message.trim()) {
+            newErrors.message = anonymousMode
+                ? "Please enter your message."
+                : "Tell me a little about the project.";
+        }
+
+        return newErrors;
+    };
+
+    const handleChange = (
+        e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    ) => {
+        const { name, value } = e.target;
+        const updated = { ...formData, [name]: value };
+        setFormData(updated);
+
+        if (touched[name as keyof typeof touched]) {
+            const validationErrors = validate(updated);
+            setErrors((prev) => ({
+                ...prev,
+                [name]: validationErrors[name as keyof typeof validationErrors],
+            }));
+        }
+    };
+
+    const handleBlur = (
+        e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>
+    ) => {
+        const { name } = e.target;
+        setTouched((prev) => ({ ...prev, [name]: true }));
+        const validationErrors = validate();
+        setErrors((prev) => ({
+            ...prev,
+            [name]: validationErrors[name as keyof typeof validationErrors],
+        }));
+    };
+
+    const handleToggleAnonymous = () => {
+        const nextMode = !isAnonymous;
+        setIsAnonymous(nextMode);
+        // Revalidate for the new mode
+        const newErrors = validate(formData, nextMode);
+        setErrors(newErrors);
+    };
+
+    const handleSubmit = async (e: React.FormEvent) => {
+        e.preventDefault();
+
+        setTouched({
+            name: true,
+            email: true,
+            message: true,
+        });
+
+        const validationErrors = validate();
+        setErrors(validationErrors);
+
+        if (Object.keys(validationErrors).length > 0) {
+            return;
+        }
+
+        setIsSubmitting(true);
+
+        try {
+            // Simulate form submission delay
+            await new Promise((resolve) => setTimeout(resolve, 800));
+
+            setSubmittedType(isAnonymous ? "anonymous" : "standard");
+            setIsSubmitted(true);
+        } catch {
+            // Handle potential submission failure
+        } finally {
+            setIsSubmitting(false);
+        }
+    };
+
+    const handleReset = () => {
+        setFormData({ name: "", email: "", message: "" });
+        setErrors({});
+        setTouched({});
+        setIsSubmitted(false);
+    };
+
+    return (
+        <div className="content-container border-l border-r border-black/20 !py-8 sm:!py-12">
+            {isSubmitted ? (
+                <div className="bg-white rounded-2xl p-8 sm:p-10 border border-black/10 shadow-[0px_4px_20px_rgba(0,0,0,0.04)] text-center flex flex-col items-center max-w-xl mx-auto">
+                    <div className="w-16 h-16 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center text-3xl mb-5 shadow-sm">
+                        {submittedType === "anonymous" ? "🕶️" : "🚀"}
+                    </div>
+
+                    <h3 className="text-2xl font-bold text-[#222222] mb-2">
+                        {submittedType === "anonymous"
+                            ? "Secret Note Dispatched!"
+                            : "Message Sent Successfully!"}
+                    </h3>
+
+                    <p className="text-[#666666] text-[15px] max-w-md leading-relaxed mb-6">
+                        {submittedType === "anonymous" ? (
+                            <>
+                                Your anonymous message as <b>{currentAlias}</b> was delivered
+                                straight to Joynal&apos;s desk with 100% privacy. No trace left
+                                behind!
+                            </>
+                        ) : (
+                            <>
+                                Thanks for reaching out, <b>{formData.name}</b>! I have received
+                                your message and will get back to you as soon as possible.
+                            </>
+                        )}
+                    </p>
+
+                    <button
+                        type="button"
+                        onClick={handleReset}
+                        data-cursor-text="Reset"
+                        className="px-6 py-2.5 rounded-full bg-[#222222] hover:bg-black text-white text-[14px] font-medium transition-all shadow-sm active:scale-95"
+                    >
+                        Send Another Message
+                    </button>
+                </div>
+            ) : (
+                <div className="w-full max-w-2xl mx-auto">
+                    {/* Top Paragraph & Anonymous Mode Switch */}
+                    <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-6 sm:mb-8">
+                        <p className="text-[#555555] text-[15px] sm:text-[16px] leading-relaxed max-w-xl font-medium">
+                            Whether it&apos;s a collaboration, an opportunity, or just a
+                            conversation, I&apos;m always open. Tell me what&apos;s on your
+                            mind.
+                        </p>
+
+                        {/* Fun Anonymous Mode Toggle Pill */}
+                        <button
+                            type="button"
+                            onClick={handleToggleAnonymous}
+                            data-cursor-text="Toggle"
+                            className={`w-max shrink-0 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[13px] font-medium transition-all duration-200 border ${isAnonymous
+                                ? "bg-[#222222] text-white border-[#222222] shadow-sm"
+                                : "bg-white text-[#666666] border-black/15 hover:border-black/30 hover:text-[#222222]"
+                                }`}
+                            title="Toggle Anonymous Mode"
+                        >
+                            <span>{isAnonymous ? "🕶️" : "🎭"}</span>
+                            <span>Anonymous Mode</span>
+                            <span
+                                className={`w-2 h-2 rounded-full transition-colors ${isAnonymous ? "bg-emerald-400" : "bg-black/20"
+                                    }`}
+                            />
+                        </button>
+                    </div>
+
+                    {/* Anonymous Fun Banner when active */}
+                    {isAnonymous && (
+                        <div className="mb-6 p-3.5 sm:p-4 rounded-xl bg-[#222222] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm border border-white/10 animate-fadeIn">
+                            <div className="flex items-center gap-2.5">
+                                <span className="text-xl">🕵️‍♂️</span>
+                                <div>
+                                    <div className="text-[13px] font-semibold text-white/90">
+                                        Incognito Note Active
+                                    </div>
+                                    <div className="text-[12px] text-white/60">
+                                        Sending as:{" "}
+                                        <span className="text-white font-medium">
+                                            {currentAlias}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button
+                                type="button"
+                                onClick={handleShuffleAlias}
+                                data-cursor-text="Shuffle"
+                                className="self-start sm:self-auto text-[12px] font-medium px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors flex items-center gap-1.5"
+                                title="Generate another alias"
+                            >
+                                <span>🎲</span>
+                                <span>Shuffle Alias</span>
+                            </button>
+                        </div>
+                    )}
+
+                    {/* The Contact Form */}
+                    <form onSubmit={handleSubmit} noValidate className="space-y-5">
+                        {/* NAME & EMAIL ROW */}
+                        <div
+                            className={`grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 transition-opacity duration-200 ${isAnonymous ? "opacity-60" : "opacity-100"
+                                }`}
+                        >
+                            {/* NAME FIELD */}
+                            <div>
+                                <div className="flex items-center justify-between mb-2">
+                                    <label
+                                        htmlFor="contact-name"
+                                        className="text-[11px] sm:text-[12px] font-bold text-[#666666] tracking-[0.06em] uppercase block"
+                                    >
+                                        Name
+                                    </label>
+                                    {isAnonymous && (
+                                        <span className="text-[10px] uppercase font-semibold text-gray-500">
+                                            Optional
+                                        </span>
+                                    )}
+                                </div>
+                                <input
+                                    id="contact-name"
+                                    type="text"
+                                    name="name"
+                                    value={formData.name}
+                                    onChange={handleChange}
+                                    onBlur={handleBlur}
+                                    disabled={isAnonymous}
+                                    placeholder={isAnonymous ? currentAlias : "Your name"}
+                                    className={`w-full bg-white rounded-lg px-4 py-3 sm:py-3.5 text-[15px] text-[#222222] placeholder:text-gray-400 border transition-all duration-150 outline-none ${errors.name
+                                        ? "border-[#ef4444] focus:border-[#ef4444] focus:ring-1 focus:ring-[#ef4444]"
+                                        : "border-black/15 hover:border-black/30 focus:border-[#222222] focus:ring-1 focus:ring-[#222222]"
+                                        } ${isAnonymous ? "bg-gray-50 cursor-not-allowed" : ""}`}
+                                />
+                                {errors.name && (
+                                    <p className="mt-1.5 text-[13px] font-medium text-[#ef4444]">
+                                        {errors.name}
+                                    </p>
+                                )}
+                            </div>
+
+                            {/* EMAIL FIELD */}
+                            <div>
+                                <div className="flex items-center justify-between mb-2">
+                                    <label
+                                        htmlFor="contact-email"
+                                        className="text-[11px] sm:text-[12px] font-bold text-[#666666] tracking-[0.06em] uppercase block"
+                                    >
+                                        Email
+                                    </label>
+                                    {isAnonymous && (
+                                        <span className="text-[10px] uppercase font-semibold text-gray-500">
+                                            Hidden &amp; Optional
+                                        </span>
+                                    )}
+                                </div>
+                                <input
+                                    id="contact-email"
+                                    type="email"
+                                    name="email"
+                                    value={formData.email}
+                                    onChange={handleChange}
+                                    onBlur={handleBlur}
+                                    disabled={isAnonymous}
+                                    placeholder={
+                                        isAnonymous ? "stealth@incognito.dev" : "you@company.com"
+                                    }
+                                    className={`w-full bg-white rounded-lg px-4 py-3 sm:py-3.5 text-[15px] text-[#222222] placeholder:text-gray-400 border transition-all duration-150 outline-none ${errors.email
+                                        ? "border-[#ef4444] focus:border-[#ef4444] focus:ring-1 focus:ring-[#ef4444]"
+                                        : "border-black/15 hover:border-black/30 focus:border-[#222222] focus:ring-1 focus:ring-[#222222]"
+                                        } ${isAnonymous ? "bg-gray-50 cursor-not-allowed" : ""}`}
+                                />
+                                {errors.email && (
+                                    <p className="mt-1.5 text-[13px] font-medium text-[#ef4444]">
+                                        {errors.email}
+                                    </p>
+                                )}
+                            </div>
+                        </div>
+
+                        {/* PROJECT / MESSAGE FIELD */}
+                        <div>
+                            <label
+                                htmlFor="contact-message"
+                                className="text-[11px] sm:text-[12px] font-bold text-[#666666] tracking-[0.06em] uppercase mb-2 block"
+                            >
+                                {isAnonymous ? "Anonymous Message" : "Project / Message"}
+                            </label>
+                            <textarea
+                                id="contact-message"
+                                name="message"
+                                rows={4}
+                                value={formData.message}
+                                onChange={handleChange}
+                                onBlur={handleBlur}
+                                placeholder={
+                                    isAnonymous
+                                        ? "Got a hot take, secret feedback, friendly roast, or random idea? Say whatever you want anonymously..."
+                                        : "Tell me a bit about the project, role, or idea."
+                                }
+                                className={`w-full bg-white rounded-lg px-4 py-3 sm:py-3.5 text-[15px] text-[#222222] placeholder:text-gray-400 border transition-all duration-150 outline-none resize-y min-h-[140px] ${errors.message
+                                    ? "border-[#ef4444] focus:border-[#ef4444] focus:ring-1 focus:ring-[#ef4444]"
+                                    : "border-black/15 hover:border-black/30 focus:border-[#222222] focus:ring-1 focus:ring-[#222222]"
+                                    }`}
+                            />
+                            {errors.message && (
+                                <p className="mt-1.5 text-[13px] font-medium text-[#ef4444]">
+                                    {errors.message}
+                                </p>
+                            )}
+                        </div>
+
+                        {/* SUBMIT BUTTON */}
+                        <div className="pt-2">
+                            <button
+                                type="submit"
+                                disabled={isSubmitting}
+                                data-cursor-text={isSubmitting ? "Sending" : "Send"}
+                                className="w-full py-3.5 sm:py-4 px-6 rounded-full bg-[var(--claude-color,#f4430c)] hover:bg-black text-white font-semibold text-[15px] sm:text-[16px] transition-all duration-200 flex items-center justify-center gap-2 shadow-sm hover:shadow active:scale-[0.99] disabled:opacity-70 disabled:cursor-not-allowed"
+                            >
+                                {isSubmitting ? (
+                                    <>
+                                        <svg
+                                            className="animate-spin -ml-1 mr-2 h-4 w-4 text-white"
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            fill="none"
+                                            viewBox="0 0 24 24"
+                                        >
+                                            <circle
+                                                className="opacity-25"
+                                                cx="12"
+                                                cy="12"
+                                                r="10"
+                                                stroke="currentColor"
+                                                strokeWidth="4"
+                                            />
+                                            <path
+                                                className="opacity-75"
+                                                fill="currentColor"
+                                                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                                            />
+                                        </svg>
+                                        <span>Sending...</span>
+                                    </>
+                                ) : isAnonymous ? (
+                                    <span>Send Secret Message 💌</span>
+                                ) : (
+                                    <span>Send Message</span>
+                                )}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            )}
+        </div>
+    );
+};

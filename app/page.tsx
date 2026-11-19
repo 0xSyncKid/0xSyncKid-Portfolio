@@ -1,4 +1,5 @@
 import { About } from "./components/home/about";
+import { Contact } from "./components/home/contact";
 import { Header } from "./components/home/header";
 import { LogoMarquee } from "./components/home/logo-marquee";
 import Image from "next/image";
@@ -64,12 +65,13 @@ export default function Home() {
       {/* BASIC INTRO */}
       <Header />
 
+      {/* ABOUT */}
       <div className="border-t border-b border-black/20 ">
         <section id="about" className="content-container border-l border-r border-black/20">
           <SectionHeader
             eyebrow="OBLIGATORY INTRODUCTION"
             titlePrefix="A Bit About"
-            icon="/site-material/PNG/About me.png"
+            icon="/site-material/PNG/About-me.png"
             iconAlt="About me"
             titleSuffix="Me"
           />
@@ -79,9 +81,24 @@ export default function Home() {
       <About />
 
       {/* WORKED WITH */}
-      <div className="border-t border-b border-black/20">
+      <div className=" border-black/20" id="experience">
         <LogoMarquee />
       </div>
+
+      {/* CONTACT ME */}
+      <div className="border-t border-b border-black/20 ">
+        <section id="contact" className="content-container border-l border-r border-black/20">
+          <SectionHeader
+            eyebrow="MIGHT AS WELL SAY HI"
+            titlePrefix="Let's Build"
+            icon="/site-material/PNG/work-together.png"
+            iconAlt="contact me"
+            titleSuffix="Together"
+          />
+        </section>
+      </div>
+
+      <Contact />
     </main>
   );
 }
