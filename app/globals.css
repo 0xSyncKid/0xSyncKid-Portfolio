@@ -6,6 +6,7 @@
   --primary: #f8f7f3;
   --secondary: #222222;
   --color-text-1: var(--secondary);
+  --color-text-3: #737373;
   --color-bg: #ffffff;
   --claude-color: #f4430c;
 }
@@ -16,6 +17,8 @@
   --color-claude-color: var(--claude-color);
   --color-claude: var(--claude-color);
   --color-secondary: var(--secondary);
+  --color-text-1: var(--color-text-1);
+  --color-text-3: var(--color-text-3);
   --font-sans: var(--font-plus-jakarta-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -91,4 +94,17 @@ label,
 
 .animate-marquee:hover {
   animation-play-state: paused;
+}
+
+@keyframes float-idle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.animate-float-idle {
+  animation: float-idle 4.2s ease-in-out infinite;
 }

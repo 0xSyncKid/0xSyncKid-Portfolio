@@ -1,6 +1,8 @@
+import { About } from "./components/home/about";
 import { Header } from "./components/home/header";
 import { LogoMarquee } from "./components/home/logo-marquee";
 import Image from "next/image";
+import { SectionHeader } from "./components/ui/section-header";
 
 export default function Home() {
   return (
@@ -62,7 +64,17 @@ export default function Home() {
       {/* BASIC INTRO */}
       <Header />
 
-      <div className="border-t border-black/20 py-6">
+      <div className="border-t border-black/20 ">
+        <section id="about" className="content-container border-l border-b border-r border-black/20">
+          <SectionHeader
+            eyebrow="OBLIGATORY INTRODUCTION"
+            titlePrefix="A Bit About"
+            icon="/site-material/PNG/About me.png"
+            iconAlt="About me"
+            titleSuffix="Me"
+          />
+        </section>
+        <About />
       </div>
 
       {/* WORKED WITH */}
