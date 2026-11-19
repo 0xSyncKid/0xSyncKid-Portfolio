@@ -47,10 +47,10 @@ export const Header = () => {
 
       <div className="mt-8 sm:mt-10 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <Button href="#projects" cursorId="hero-work" variant="primary">
+          <Button href="#projects" cursorId="hero-work" cursorText="View" variant="primary">
             View my Work
           </Button>
-          <Button href="#resume" cursorId="hero-resume" variant="secondary">
+          <Button href="#resume" cursorId="hero-resume" cursorText="Resume" variant="secondary">
             View Resume
           </Button>
         </div>

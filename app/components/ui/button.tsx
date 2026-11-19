@@ -7,6 +7,7 @@ export interface ButtonBaseProps {
   variant?: ButtonVariant;
   cursorKind?: string;
   cursorId?: string;
+  cursorText?: string;
   className?: string;
   style?: React.CSSProperties;
   children: React.ReactNode;
@@ -32,6 +33,7 @@ export const Button = React.forwardRef<
     variant = "primary",
     cursorKind = "cta",
     cursorId,
+    cursorText,
     className = "",
     style,
     children,
@@ -54,6 +56,7 @@ export const Button = React.forwardRef<
   const dataAttributes = {
     "data-cursor-kind": cursorKind,
     ...(cursorId ? { "data-cursor-id": cursorId } : {}),
+    ...(cursorText ? { "data-cursor-text": cursorText } : {}),
   };
 
   if ("href" in props && typeof props.href === "string") {

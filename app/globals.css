@@ -39,3 +39,34 @@ body {
   padding-left: 24px;
   padding-right: 24px;
 }
+
+html,
+body,
+*,
+*::before,
+*::after,
+*:hover,
+*:focus,
+*:active,
+a,
+a:hover,
+a:focus,
+a:active,
+a:any-link,
+button,
+button:hover,
+button:focus,
+button:active,
+[role="button"],
+[role="button"]:hover,
+[role="button"]:focus,
+[role="button"]:active,
+input,
+textarea,
+select,
+label,
+[type="button"],
+[type="reset"],
+[type="submit"] {
+  cursor: none !important;
+}
