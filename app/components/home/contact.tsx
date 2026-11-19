@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { Button } from "../ui/button";
 
 const FUN_ALIASES = [
     "Curious Gopher 🐹",
@@ -363,11 +364,11 @@ export const Contact: React.FC = () => {
 
                         {/* SUBMIT BUTTON */}
                         <div className="pt-2">
-                            <button
+                            <Button
                                 type="submit"
                                 disabled={isSubmitting}
                                 data-cursor-text={isSubmitting ? "Sending" : "Send"}
-                                className="w-full py-3.5 sm:py-4 px-6 rounded-full bg-[var(--claude-color,#f4430c)] hover:bg-black text-white font-semibold text-[15px] sm:text-[16px] transition-all duration-200 flex items-center justify-center gap-2 shadow-sm hover:shadow active:scale-[0.99] disabled:opacity-70 disabled:cursor-not-allowed"
+                                className="w-full py-3.5 sm:py-4 px-6  hover:shadow active:scale-[0.99] disabled:opacity-70 disabled:cursor-not-allowed"
                             >
                                 {isSubmitting ? (
                                     <>
@@ -398,7 +399,7 @@ export const Contact: React.FC = () => {
                                 ) : (
                                     <span>Send Message</span>
                                 )}
-                            </button>
+                            </Button>
                         </div>
                     </form>
                 </div>

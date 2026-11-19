@@ -2,6 +2,7 @@ import { About } from "./components/home/about";
 import { Contact } from "./components/home/contact";
 import { Header } from "./components/home/header";
 import { LogoMarquee } from "./components/home/logo-marquee";
+import { Social } from "./components/home/social";
 import Image from "next/image";
 import { SectionHeader } from "./components/ui/section-header";
 
@@ -84,6 +85,21 @@ export default function Home() {
       <div className=" border-black/20" id="experience">
         <LogoMarquee />
       </div>
+
+      {/* FIND ME ON SOCIAL */}
+      <div className="border-t border-black/20 border-b">
+        <section id="social" className="content-container border-l border-r border-black/20">
+          <SectionHeader
+            eyebrow="ELSEWHERE ON THE INTERNET"
+            titlePrefix="Find Me"
+            icon="/site-material/PNG/Globe.png"
+            iconAlt="contact me"
+            titleSuffix="Online"
+          />
+        </section>
+      </div>
+
+      <Social />
 
       {/* CONTACT ME */}
       <div className="border-t border-b border-black/20 ">
