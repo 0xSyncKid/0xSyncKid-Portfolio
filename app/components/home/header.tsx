@@ -37,15 +37,6 @@ export const Header = () => {
 
           <span className="text-[var(--claude-color,#DE7356)]">
             turning complexity into clarity.
-
-            {/* RIMLESS GLASSES */}
-            <Image
-              src="/site-material/PNG/rimless-glasses-joynal-bin-tofajjal.png"
-              alt="Rimless glasses"
-              width={450}
-              height={450}
-              className="sm:hidden object-contain absolute w-[100px]"
-              priority />
           </span>
         </h1>
 
