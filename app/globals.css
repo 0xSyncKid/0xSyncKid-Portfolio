@@ -5,12 +5,16 @@
   --background: #171717;
   --primary: #f2f2f2;
   --secondary: #222222;
+  --color-text-1: var(--secondary);
+  --color-bg: #ffffff;
   --claude-color: #DE7356;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-claude-color: var(--claude-color);
+  --color-claude: var(--claude-color);
   --font-sans: var(--font-plus-jakarta-sans);
   --font-mono: var(--font-geist-mono);
 }

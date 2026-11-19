@@ -1,9 +1,9 @@
-import Image from "next/image";
+import { Header } from "./components/home/header";
 
 export default function Home() {
   return (
-    <div className="p-10">
-      <p className="text-2xl font-bold">Joynal Abedin</p>
-    </div>
+    <main className="content-container py-16 sm:py-20 md:py-24">
+      <Header />
+    </main>
   );
 }
