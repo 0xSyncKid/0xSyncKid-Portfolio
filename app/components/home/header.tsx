@@ -3,7 +3,7 @@ import { Button } from "../ui/button";
 
 export const Header = () => {
   return (
-    <div className="content-container border-l-black/20 border-r-black/20 border">
+    <div className="content-container border-l-black/20 border-r-black/20 border-b-0 border">
       <header className="w-full pt-44 sm:pt-64 md:pt-80 pb-10">
         <h1 className="text-4xl sm:text-5xl md:text-[56px] lg:text-5xl font-bold  text-[var(--secondary,#222222)] leading-[1.18] sm:leading-[1.40]">
           <span>

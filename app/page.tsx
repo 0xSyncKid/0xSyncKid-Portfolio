@@ -1,4 +1,5 @@
 import { Header } from "./components/home/header";
+import { LogoMarquee } from "./components/home/logo-marquee";
 import Image from "next/image";
 
 export default function Home() {
@@ -59,6 +60,10 @@ export default function Home() {
       </div>
 
       <Header />
+
+      <div className="border-t border-b border-black/20">
+        <LogoMarquee />
+      </div>
     </main>
   );
 }
