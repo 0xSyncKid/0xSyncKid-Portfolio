@@ -3,11 +3,11 @@
 :root {
   --foreground: #ffffff;
   --background: #171717;
-  --primary: #f2f2f2;
+  --primary: #f8f7f3;
   --secondary: #222222;
   --color-text-1: var(--secondary);
   --color-bg: #ffffff;
-  --claude-color: #DE7356;
+  --claude-color: #f4430c;
 }
 
 @theme inline {
@@ -76,6 +76,7 @@ label,
   0% {
     transform: translateX(0%);
   }
+
   100% {
     transform: translateX(-50%);
   }

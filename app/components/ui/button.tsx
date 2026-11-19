@@ -46,9 +46,9 @@ export const Button = React.forwardRef<
 
   const variantClasses: Record<ButtonVariant, string> = {
     primary:
-      "hm-hero-cta hm-hero-cta-primary bg-[var(--color-text-1,var(--secondary,#222222))] text-[var(--color-bg,#ffffff)] shadow-sm",
+      "hm-hero-cta hm-hero-cta-primary bg-[var(--color-text-1,var(--secondary,#222222))] text-[var(--color-bg,#ffffff)] shadow-sm hover:bg-[var(--claude-color,#f4430c)]",
     secondary:
-      "hm-hero-cta hm-hero-cta-secondary bg-[#E5E5E5] text-[var(--secondary,#222222)] hover:bg-[#DCDCDC]",
+      "hm-hero-cta hm-hero-cta-secondary bg-[#E5E5E5] text-[var(--secondary,#222222)] hover:bg-[var(--claude-color,#f4430c)] hover:text-[#f8f7f3]",
   };
 
   const combinedClassName = `${baseClasses} ${variantClasses[variant]} ${className}`.trim();

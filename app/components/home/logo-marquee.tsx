@@ -46,8 +46,8 @@ export const LogoMarquee = () => {
   return (
     <div className="content-container  border-l border-r border-black/20 overflow-hidden bg-transparent select-none relative group">
       {/* Soft gradient edge fade masks */}
-      <div className="absolute inset-y-0 left-0 w-12 sm:w-24 bg-gradient-to-r from-[var(--primary,#f2f2f2)] to-transparent z-10 pointer-events-none" />
-      <div className="absolute inset-y-0 right-0 w-12 sm:w-24 bg-gradient-to-l from-[var(--primary,#f2f2f2)] to-transparent z-10 pointer-events-none" />
+      <div className="absolute inset-y-0 left-0 w-12 sm:w-24 bg-gradient-to-r from-[var(--primary,#f8f7f3)] to-transparent z-10 pointer-events-none" />
+      <div className="absolute inset-y-0 right-0 w-12 sm:w-24 bg-gradient-to-l from-[var(--primary,#f8f7f3)] to-transparent z-10 pointer-events-none" />
 
       {/* Infinite Horizontal Sliding Track */}
       <div className="animate-marquee flex items-center gap-12 sm:gap-16 md:gap-20 py-6">

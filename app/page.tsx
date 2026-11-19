@@ -59,8 +59,13 @@ export default function Home() {
         </div>
       </div>
 
+      {/* BASIC INTRO */}
       <Header />
 
+      <div className="border-t border-black/20 py-6">
+      </div>
+
+      {/* WORKED WITH */}
       <div className="border-t border-b border-black/20">
         <LogoMarquee />
       </div>

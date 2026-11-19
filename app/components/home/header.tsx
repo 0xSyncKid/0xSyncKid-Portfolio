@@ -35,15 +35,15 @@ export const Header = () => {
             </span>{" "}
           </span>{" "}
 
-          <span className="text-[var(--claude-color,#DE7356)]">
+          <span className="text-[var(--claude-color,#f4430c)]">
             turning complexity into clarity.
           </span>
         </h1>
 
         <p className="mt-5 sm:mt-6 text-base sm:text-lg text-[#555555] leading-relaxed max-w-2xl font-normal">
           From figuring out what&apos;s worth solving to obsessing over the tiniest
-          details. Previously a Founding Software at a Real Estate
-          startup.
+          details. Previously a <b>Founding Software Engineer at a Real Estate startup with 3+ years of experience</b>
+
         </p>
 
         <div className="mt-8 sm:mt-10 flex flex-wrap items-center justify-between gap-4">
