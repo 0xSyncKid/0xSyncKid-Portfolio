@@ -4,7 +4,7 @@ import { Button } from "../ui/button";
 export const Header = () => {
   return (
     <div className="content-container border-l-black/20 border-r-black/20 border">
-      <header className="w-full pt-80 pb-10">
+      <header className="w-full pt-44 sm:pt-64 md:pt-80 pb-10">
         <h1 className="text-4xl sm:text-5xl md:text-[56px] lg:text-5xl font-bold  text-[var(--secondary,#222222)] leading-[1.18] sm:leading-[1.40]">
           <span>
             Hello{" "}
@@ -37,6 +37,15 @@ export const Header = () => {
 
           <span className="text-[var(--claude-color,#DE7356)]">
             turning complexity into clarity.
+
+            {/* RIMLESS GLASSES */}
+            <Image
+              src="/site-material/PNG/rimless-glasses-joynal-bin-tofajjal.png"
+              alt="Rimless glasses"
+              width={450}
+              height={450}
+              className="sm:hidden object-contain absolute w-[100px]"
+              priority />
           </span>
         </h1>
 

@@ -3,59 +3,59 @@ import Image from "next/image";
 
 export default function Home() {
   return (
-    <main>
-      <div className="relative">
-        <span className="absolute left-1/2 -translate-x-1/2 w-[900px] max-w-none shrink-0">
+    <main className="relative px-4">
+      {/* HERO STICKER BOARD */}
+      <div className="absolute inset-x-0 top-0 pointer-events-none overflow-x-clip z-10">
+        <div className="relative mx-auto w-full max-w-[900px] aspect-[2592/960]">
+          {/* GREEN BOARD */}
           <Image
             src="/site-material/PNG/header-green-board-joynal-bin-tofajjal.png"
-            alt="Bowl illustration"
-            width={900}
-            height={333}
-            className="w-full h-auto object-contain"
+            alt="Green cutting board"
+            fill
+            className="object-contain select-none pointer-events-none"
             priority
           />
-        </span>
 
-        {/* EARPHONES */}
-        <Image
-          src="/site-material/PNG/earphones-joynal-bin-tofajjal.png"
-          alt="Bowl illustration"
-          width={200}
-          height={200}
-          className="object-contain absolute top-25 -right-5 md:-top-20 md:right-70 md:w-[350px] hover:drop-shadow-[8px_8px_8px_rgba(0,0,0,0.5)]"
-          priority
-        />
+          {/* EARPHONES */}
+          <Image
+            src="/site-material/PNG/earphones-joynal-bin-tofajjal.png"
+            alt="Earphones"
+            width={350}
+            height={350}
+            className="max-sm:hidden object-contain absolute -top-8 right-1 w-[150px] sm:-top-14 sm:right-4 sm:w-[240px] md:-top-20 md:right-[10px] md:w-[350px] hover:drop-shadow-[8px_8px_8px_rgba(0,0,0,0.5)] transition-all pointer-events-auto"
+            priority
+          />
 
-        {/* FLAMES */}
-        <Image
-          src="/site-material/PNG/flame-joynal-bin-tofajjal.png"
-          alt="Bowl illustration"
-          width={70}
-          height={70}
-          className="object-contain absolute top-20 left-60 md:top-40 md:left-180 md:w-[120px] hover:drop-shadow-[8px_8px_8px_rgba(0,0,0,0.5)]"
-          priority
-        />
+          {/* FLAMES */}
+          <Image
+            src="/site-material/PNG/flame-joynal-bin-tofajjal.png"
+            alt="Flame sticker"
+            width={120}
+            height={120}
+            className="max-sm:hidden object-contain absolute top-14 left-1/2 -translate-x-1/2 w-[50px] sm:top-28 sm:w-[80px] md:top-40 md:w-[120px] hover:drop-shadow-[8px_8px_8px_rgba(0,0,0,0.5)] transition-all pointer-events-auto"
+            priority
+          />
 
-        {/* J: EMBROIDERY LOGO */}
-        <Image
-          src="/site-material/PNG/j-joynal-bin-tofajjal.png"
-          alt="Bowl illustration"
-          width={120}
-          height={120}
-          className="object-contain absolute rotate-10 top-15 left-0 md:top-20 md:left-90 md:w-[150px] hover:drop-shadow-[8px_8px_8px_rgba(0,0,0,0.5)]"
-          priority
-        />
+          {/* J: EMBROIDERY LOGO */}
+          <Image
+            src="/site-material/PNG/j-joynal-bin-tofajjal.png"
+            alt="J embroidery logo"
+            width={150}
+            height={150}
+            className="max-sm:hidden object-contain absolute rotate-10 top-4 left-3 w-[65px] sm:top-12 sm:left-8 sm:w-[100px] md:top-20 md:left-[40px] md:w-[150px] hover:drop-shadow-[8px_8px_8px_rgba(0,0,0,0.5)] transition-all pointer-events-auto"
+            priority
+          />
 
-
-        {/* RIMLESS GLASSES */}
-        <Image
-          src="/site-material/PNG/rimless-glasses-joynal-bin-tofajjal.png"
-          alt="Bowl illustration"
-          width={300}
-          height={300}
-          className="object-contain absolute -rotate-20 top-50 left-0 md:top-40 md:left-70 md:w-[450px] hover:drop-shadow-[8px_8px_8px_rgba(0,0,0,0.5)]"
-          priority
-        />
+          {/* RIMLESS GLASSES */}
+          <Image
+            src="/site-material/PNG/rimless-glasses-joynal-bin-tofajjal.png"
+            alt="Rimless glasses"
+            width={450}
+            height={450}
+            className="max-sm:hidden object-contain absolute -rotate-20 top-16 -left-2 w-[200px] sm:top-28 sm:left-1 sm:w-[320px] md:top-40 md:-left-10 md:w-[450px] hover:drop-shadow-[8px_8px_8px_rgba(0,0,0,0.5)] transition-all pointer-events-auto"
+            priority
+          />
+        </div>
       </div>
 
       <Header />
