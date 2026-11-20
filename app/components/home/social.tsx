@@ -74,8 +74,19 @@ export const Social: React.FC<SocialProps> = ({
 }) => {
     return (
         <div
-            className={`content-container border-l border-r border-black/20 divide-y divide-black/8 ${className}`.trim()}
+            className={`content-container relative divide-y divide-black/8 pb-0 ${className}`.trim()}
         >
+            {/* Fading Left Border */}
+            <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 left-0 w-px !border-t-0 bg-gradient-to-b from-black/20 from-65% to-transparent"
+            />
+            {/* Fading Right Border */}
+            <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 right-0 w-px !border-t-0 bg-gradient-to-b from-black/20 from-65% to-transparent"
+            />
+
             {items.map((item) => (
                 <a
                     key={item.id}
@@ -83,7 +94,7 @@ export const Social: React.FC<SocialProps> = ({
                     target={item.isExternal ? "_blank" : undefined}
                     rel={item.isExternal ? "noopener noreferrer" : undefined}
                     data-cursor-text={item.cursorText || item.name}
-                    className="group flex items-center justify-between gap-4 h-[58px]"
+                    className="group flex items-center justify-between gap-4 h-[58px] first:!border-t-0"
                 >
                     <div className="flex items-center gap-3">
                         <span className="text-[var(--secondary,#222222)] shrink-0 transition-transform duration-200 group-hover:scale-110">
