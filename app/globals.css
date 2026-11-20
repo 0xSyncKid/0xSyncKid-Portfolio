@@ -133,6 +133,7 @@ body {
   color: var(--secondary);
   font-family: var(--font-plus-jakarta-sans), sans-serif;
   transition: background-color 0.25s ease, color 0.25s ease;
+  box-sizing: border-box;
 }
 
 /* Suppress default browser scrollbars to save layout width and eliminate awkward gutters */
