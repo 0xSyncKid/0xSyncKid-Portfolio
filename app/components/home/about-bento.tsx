@@ -116,7 +116,7 @@ export const AboutBento: React.FC<AboutBentoProps> = ({
         <div
           data-cursor-kind="about"
           data-cursor-id="about-photo"
-          className="relative rounded-lg overflow-hidden bg-white shadow-[0px_2px_9px_0px_rgba(0,0,0,0.05)] border border-black/[0.06] aspect-[3/4] md:aspect-auto min-h-[300px] md:min-h-full"
+          className="relative rounded-lg overflow-hidden bg-white dark:bg-[#1a1a1f] shadow-[0px_2px_9px_0px_rgba(0,0,0,0.05)] border border-black/[0.06] dark:border-white/10 aspect-[3/4] md:aspect-auto min-h-[300px] md:min-h-full"
         >
           <Image
             src={imageSrc}
@@ -131,7 +131,7 @@ export const AboutBento: React.FC<AboutBentoProps> = ({
         {/* Info Card (Dark) */}
         <div
           data-cursor-kind="about"
-          className="rounded-lg bg-[var(--secondary,#222222)] text-white p-4 sm:p-5 flex flex-col justify-between shadow-[0px_2px_9px_0px_rgba(0,0,0,0.05)] overflow-hidden"
+          className="rounded-lg bg-[var(--secondary,#222222)] dark:bg-[#18181c] border border-black/10 dark:border-white/10 text-white p-4 sm:p-5 flex flex-col justify-between shadow-[0px_2px_9px_0px_rgba(0,0,0,0.05)] overflow-hidden"
         >
           {/* Details Grid */}
           <div className="grid grid-cols-2 gap-4">
@@ -270,15 +270,15 @@ export const AboutBento: React.FC<AboutBentoProps> = ({
             key={card.id}
             data-cursor-kind="info"
             data-cursor-id={card.id}
-            className="group bg-white rounded-lg p-4 sm:p-5 pb-5 flex flex-col gap-2 shadow-[0px_2px_9px_0px_rgba(0,0,0,0.05)] border border-black/[0.06] hover:-translate-y-1 hover:shadow-md transition-all duration-200"
+            className="group bg-white dark:bg-[#1a1a1f] rounded-lg p-4 sm:p-5 pb-5 flex flex-col gap-2 shadow-[0px_2px_9px_0px_rgba(0,0,0,0.05)] border border-black/[0.06] dark:border-white/10 hover:-translate-y-1 hover:shadow-md transition-all duration-200"
           >
             <div className="flex items-center gap-2">
-              <span className="shrink-0 group-hover:text-[var(--claude-color,#f4430c)] transition-colors duration-200">{card.icon}</span>
-              <span className="font-semibold text-[14px] sm:text-[16px] text-[var(--secondary,#222222)] group-hover:text-[var(--claude-color,#f4430c)] transition-colors duration-200">
+              <span className="shrink-0 text-[var(--secondary,#222222)] dark:text-white group-hover:text-[var(--claude-color,#f4430c)] transition-colors duration-200">{card.icon}</span>
+              <span className="font-semibold text-[14px] sm:text-[16px] text-[var(--secondary,#222222)] dark:text-white group-hover:text-[var(--claude-color,#f4430c)] transition-colors duration-200">
                 {card.title}
               </span>
             </div>
-            <p className="text-[14px] font-medium text-[#666666] leading-relaxed m-0">
+            <p className="text-[14px] font-medium text-[#666666] dark:text-[#a1a1aa] leading-relaxed m-0">
               {card.description}
             </p>
           </div>

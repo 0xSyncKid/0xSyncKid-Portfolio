@@ -1,5 +1,6 @@
 import { About } from "./components/home/about";
 import { Contact } from "./components/home/contact";
+import { Footer } from "./components/layout/footer";
 import { Header } from "./components/home/header";
 import { LogoMarquee } from "./components/home/logo-marquee";
 import { Social } from "./components/home/social";
@@ -115,6 +116,9 @@ export default function Home() {
       </div>
 
       <Contact />
+
+      {/* FOOTER */}
+      <Footer />
     </main>
   );
 }

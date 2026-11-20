@@ -48,7 +48,7 @@ export const Button = React.forwardRef<
     primary:
       "hm-hero-cta hm-hero-cta-primary shadow-sm bg-[var(--claude-color,#f4430c)] text-[var(--color-bg,#ffffff)]",
     secondary:
-      "hm-hero-cta hm-hero-cta-secondary bg-[#E5E5E5] text-[var(--secondary,#222222)]",
+      "hm-hero-cta hm-hero-cta-secondary bg-[#E5E5E5] dark:bg-white/10 text-[var(--secondary,#222222)] dark:text-white hover:bg-[#DCDCDC] dark:hover:bg-white/20",
   };
 
   const combinedClassName = `${baseClasses} ${variantClasses[variant]} ${className}`.trim();

@@ -20,7 +20,7 @@ export const About = () => {
         <div className="content-container border-l border-r border-black/20 !py-6">
             <div className="flex flex-col gap-4">
                 {profileData.about.map((paragraph, index) => (
-                    <p key={index} className="text-gray-700 leading-relaxed">
+                    <p key={index} className="text-gray-700 dark:text-gray-300 leading-relaxed">
                         {paragraph}
                     </p>
                 ))}

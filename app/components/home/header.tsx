@@ -40,7 +40,7 @@ export const Header = () => {
           </span>
         </h1>
 
-        <p className="mt-5 sm:mt-6 text-base sm:text-lg text-[#555555] leading-relaxed max-w-2xl font-normal">
+        <p className="mt-5 sm:mt-6 text-base sm:text-lg text-[#555555] dark:text-[#a1a1aa] leading-relaxed max-w-2xl font-normal">
           From figuring out what&apos;s worth solving to obsessing over the tiniest
           details. Previously a <b>Founding Software Engineer at a Real Estate startup with 4+ years of experience</b>
 

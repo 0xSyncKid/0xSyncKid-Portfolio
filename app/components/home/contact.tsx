@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { Button } from "../ui/button";
 
 const FUN_ALIASES = [
     "Curious Gopher 🐹",
@@ -106,7 +105,6 @@ export const Contact: React.FC = () => {
     const handleToggleAnonymous = () => {
         const nextMode = !isAnonymous;
         setIsAnonymous(nextMode);
-        // Revalidate for the new mode
         const newErrors = validate(formData, nextMode);
         setErrors(newErrors);
     };
@@ -130,13 +128,11 @@ export const Contact: React.FC = () => {
         setIsSubmitting(true);
 
         try {
-            // Simulate form submission delay
             await new Promise((resolve) => setTimeout(resolve, 800));
-
             setSubmittedType(isAnonymous ? "anonymous" : "standard");
             setIsSubmitted(true);
         } catch {
-            // Handle potential submission failure
+            // Handle error if needed
         } finally {
             setIsSubmitting(false);
         }
@@ -152,18 +148,18 @@ export const Contact: React.FC = () => {
     return (
         <div className="content-container border-l border-r border-black/20 !py-8 sm:!py-12">
             {isSubmitted ? (
-                <div className="bg-white rounded-2xl p-8 sm:p-10 border border-black/10 shadow-[0px_4px_20px_rgba(0,0,0,0.04)] text-center flex flex-col items-center max-w-xl mx-auto">
-                    <div className="w-16 h-16 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center text-3xl mb-5 shadow-sm">
+                <div className="bg-white dark:bg-[#1a1a1f] rounded-2xl p-8 sm:p-10 border border-black/10 dark:border-white/10 shadow-[0px_4px_20px_rgba(0,0,0,0.04)] text-center flex flex-col items-center max-w-xl mx-auto">
+                    <div className="w-16 h-16 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-3xl mb-5 shadow-sm">
                         {submittedType === "anonymous" ? "🕶️" : "🚀"}
                     </div>
 
-                    <h3 className="text-2xl font-bold text-[#222222] mb-2">
+                    <h3 className="text-2xl font-bold text-[#222222] dark:text-white mb-2">
                         {submittedType === "anonymous"
                             ? "Secret Note Dispatched!"
                             : "Message Sent Successfully!"}
                     </h3>
 
-                    <p className="text-[#666666] text-[15px] max-w-md leading-relaxed mb-6">
+                    <p className="text-[#666666] dark:text-[#a1a1aa] text-[15px] max-w-md leading-relaxed mb-6">
                         {submittedType === "anonymous" ? (
                             <>
                                 Your anonymous message as <b>{currentAlias}</b> was delivered
@@ -182,44 +178,46 @@ export const Contact: React.FC = () => {
                         type="button"
                         onClick={handleReset}
                         data-cursor-text="Reset"
-                        className="px-6 py-2.5 rounded-full bg-[#222222] hover:bg-black text-white text-[14px] font-medium transition-all shadow-sm active:scale-95"
+                        className="px-6 py-2.5 rounded-full bg-[#222222] hover:bg-black dark:bg-white dark:text-[#18181b] dark:hover:bg-gray-100 text-white text-[14px] font-medium transition-all shadow-sm active:scale-95"
                     >
                         Send Another Message
                     </button>
                 </div>
             ) : (
-                <div className="w-full max-w-2xl mx-auto">
-                    {/* Top Paragraph & Anonymous Mode Switch */}
-                    <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-6 sm:mb-8">
-                        <p className="text-[#555555] text-[15px] sm:text-[16px] leading-relaxed max-w-xl font-medium">
+                <div className="w-full">
+                    {/* Top Description */}
+                    <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-6">
+                        <p className="text-[#555555] dark:text-[#a1a1aa] text-[15px] sm:text-[16px] leading-relaxed max-w-xl font-normal">
                             Whether it&apos;s a collaboration, an opportunity, or just a
                             conversation, I&apos;m always open. Tell me what&apos;s on your
                             mind.
                         </p>
 
-                        {/* Fun Anonymous Mode Toggle Pill */}
+                        {/* Fun Anonymous Mode Toggle */}
                         <button
                             type="button"
                             onClick={handleToggleAnonymous}
                             data-cursor-text="Toggle"
-                            className={`w-max shrink-0 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[13px] font-medium transition-all duration-200 border ${isAnonymous
-                                ? "bg-[#222222] text-white border-[#222222] shadow-sm"
-                                : "bg-white text-[#666666] border-black/15 hover:border-black/30 hover:text-[#222222]"
-                                }`}
+                            className={`w-max shrink-0 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[12px] font-medium transition-all duration-200 border ${
+                                isAnonymous
+                                    ? "bg-[#222222] text-white border-[#222222] dark:bg-white dark:text-[#18181b] dark:border-white shadow-sm"
+                                    : "bg-white text-[#666666] border-black/15 hover:border-black/30 hover:text-[#222222] dark:bg-[#1a1a1f] dark:text-[#a1a1aa] dark:border-white/10 dark:hover:border-white/20 dark:hover:text-white"
+                            }`}
                             title="Toggle Anonymous Mode"
                         >
                             <span>{isAnonymous ? "🕶️" : "🎭"}</span>
-                            <span>Anonymous Mode</span>
+                            <span>{isAnonymous ? "Incognito Active" : "Anonymous Mode"}</span>
                             <span
-                                className={`w-2 h-2 rounded-full transition-colors ${isAnonymous ? "bg-emerald-400" : "bg-black/20"
-                                    }`}
+                                className={`w-1.5 h-1.5 rounded-full transition-colors ${
+                                    isAnonymous ? "bg-emerald-400" : "bg-black/20 dark:bg-white/30"
+                                }`}
                             />
                         </button>
                     </div>
 
                     {/* Anonymous Fun Banner when active */}
                     {isAnonymous && (
-                        <div className="mb-6 p-3.5 sm:p-4 rounded-xl bg-[#222222] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm border border-white/10 animate-fadeIn">
+                        <div className="mb-6 p-3.5 sm:p-4 rounded-xl bg-[#222222] dark:bg-[#18181b] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm border border-white/10 animate-fadeIn">
                             <div className="flex items-center gap-2.5">
                                 <span className="text-xl">🕵️‍♂️</span>
                                 <div>
@@ -252,15 +250,16 @@ export const Contact: React.FC = () => {
                     <form onSubmit={handleSubmit} noValidate className="space-y-5">
                         {/* NAME & EMAIL ROW */}
                         <div
-                            className={`grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 transition-opacity duration-200 ${isAnonymous ? "opacity-60" : "opacity-100"
-                                }`}
+                            className={`grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 transition-opacity duration-200 ${
+                                isAnonymous ? "opacity-60" : "opacity-100"
+                            }`}
                         >
                             {/* NAME FIELD */}
                             <div>
                                 <div className="flex items-center justify-between mb-2">
                                     <label
                                         htmlFor="contact-name"
-                                        className="text-[11px] sm:text-[12px] font-bold text-[#666666] tracking-[0.06em] uppercase block"
+                                        className="text-[11px] sm:text-[12px] font-bold text-[#666666] dark:text-[#a1a1aa] tracking-[0.06em] uppercase block"
                                     >
                                         Name
                                     </label>
@@ -279,13 +278,14 @@ export const Contact: React.FC = () => {
                                     onBlur={handleBlur}
                                     disabled={isAnonymous}
                                     placeholder={isAnonymous ? currentAlias : "Your name"}
-                                    className={`w-full bg-white rounded-lg px-4 py-3 sm:py-3.5 text-[15px] text-[#222222] placeholder:text-gray-400 border transition-all duration-150 outline-none ${errors.name
-                                        ? "border-[#ef4444] focus:border-[#ef4444] focus:ring-1 focus:ring-[#ef4444]"
-                                        : "border-black/15 hover:border-black/30 focus:border-[#222222] focus:ring-1 focus:ring-[#222222]"
-                                        } ${isAnonymous ? "bg-gray-50 cursor-not-allowed" : ""}`}
+                                    className={`w-full bg-white dark:bg-[#1a1a1f] rounded-md px-4 py-3 sm:py-3.5 text-[15px] text-[#222222] dark:text-white placeholder:text-[#9ca3af] dark:placeholder:text-zinc-500 border transition-colors duration-150 outline-none ${
+                                        errors.name
+                                            ? "border-[#f43f5e] dark:border-[#f43f5e] focus:border-[#f43f5e]"
+                                            : "border-black/15 dark:border-white/15 hover:border-black/30 dark:hover:border-white/30 focus:border-[#222222] dark:focus:border-white"
+                                    } ${isAnonymous ? "bg-gray-50 dark:bg-zinc-900 cursor-not-allowed" : ""}`}
                                 />
                                 {errors.name && (
-                                    <p className="mt-1.5 text-[13px] font-medium text-[#ef4444]">
+                                    <p className="mt-1.5 text-[13px] text-[#f43f5e] dark:text-[#f43f5e]">
                                         {errors.name}
                                     </p>
                                 )}
@@ -296,7 +296,7 @@ export const Contact: React.FC = () => {
                                 <div className="flex items-center justify-between mb-2">
                                     <label
                                         htmlFor="contact-email"
-                                        className="text-[11px] sm:text-[12px] font-bold text-[#666666] tracking-[0.06em] uppercase block"
+                                        className="text-[11px] sm:text-[12px] font-bold text-[#666666] dark:text-[#a1a1aa] tracking-[0.06em] uppercase block"
                                     >
                                         Email
                                     </label>
@@ -317,13 +317,14 @@ export const Contact: React.FC = () => {
                                     placeholder={
                                         isAnonymous ? "stealth@incognito.dev" : "you@company.com"
                                     }
-                                    className={`w-full bg-white rounded-lg px-4 py-3 sm:py-3.5 text-[15px] text-[#222222] placeholder:text-gray-400 border transition-all duration-150 outline-none ${errors.email
-                                        ? "border-[#ef4444] focus:border-[#ef4444] focus:ring-1 focus:ring-[#ef4444]"
-                                        : "border-black/15 hover:border-black/30 focus:border-[#222222] focus:ring-1 focus:ring-[#222222]"
-                                        } ${isAnonymous ? "bg-gray-50 cursor-not-allowed" : ""}`}
+                                    className={`w-full bg-white dark:bg-[#1a1a1f] rounded-md px-4 py-3 sm:py-3.5 text-[15px] text-[#222222] dark:text-white placeholder:text-[#9ca3af] dark:placeholder:text-zinc-500 border transition-colors duration-150 outline-none ${
+                                        errors.email
+                                            ? "border-[#f43f5e] dark:border-[#f43f5e] focus:border-[#f43f5e]"
+                                            : "border-black/15 dark:border-white/15 hover:border-black/30 dark:hover:border-white/30 focus:border-[#222222] dark:focus:border-white"
+                                    } ${isAnonymous ? "bg-gray-50 dark:bg-zinc-900 cursor-not-allowed" : ""}`}
                                 />
                                 {errors.email && (
-                                    <p className="mt-1.5 text-[13px] font-medium text-[#ef4444]">
+                                    <p className="mt-1.5 text-[13px] text-[#f43f5e] dark:text-[#f43f5e]">
                                         {errors.email}
                                     </p>
                                 )}
@@ -334,9 +335,9 @@ export const Contact: React.FC = () => {
                         <div>
                             <label
                                 htmlFor="contact-message"
-                                className="text-[11px] sm:text-[12px] font-bold text-[#666666] tracking-[0.06em] uppercase mb-2 block"
+                                className="text-[11px] sm:text-[12px] font-bold text-[#666666] dark:text-[#a1a1aa] tracking-[0.06em] uppercase mb-2 block"
                             >
-                                {isAnonymous ? "Anonymous Message" : "Project / Message"}
+                                {isAnonymous ? "Anonymous Message" : "PROJECT / MESSAGE"}
                             </label>
                             <textarea
                                 id="contact-message"
@@ -350,13 +351,14 @@ export const Contact: React.FC = () => {
                                         ? "Got a hot take, secret feedback, friendly roast, or random idea? Say whatever you want anonymously..."
                                         : "Tell me a bit about the project, role, or idea."
                                 }
-                                className={`w-full bg-white rounded-lg px-4 py-3 sm:py-3.5 text-[15px] text-[#222222] placeholder:text-gray-400 border transition-all duration-150 outline-none resize-y min-h-[140px] ${errors.message
-                                    ? "border-[#ef4444] focus:border-[#ef4444] focus:ring-1 focus:ring-[#ef4444]"
-                                    : "border-black/15 hover:border-black/30 focus:border-[#222222] focus:ring-1 focus:ring-[#222222]"
-                                    }`}
+                                className={`w-full bg-white dark:bg-[#1a1a1f] rounded-md px-4 py-3 sm:py-3.5 text-[15px] text-[#222222] dark:text-white placeholder:text-[#9ca3af] dark:placeholder:text-zinc-500 border transition-colors duration-150 outline-none resize-y min-h-[140px] ${
+                                    errors.message
+                                        ? "border-[#f43f5e] dark:border-[#f43f5e] focus:border-[#f43f5e]"
+                                        : "border-black/15 dark:border-white/15 hover:border-black/30 dark:hover:border-white/30 focus:border-[#222222] dark:focus:border-white"
+                                }`}
                             />
                             {errors.message && (
-                                <p className="mt-1.5 text-[13px] font-medium text-[#ef4444]">
+                                <p className="mt-1.5 text-[13px] text-[#f43f5e] dark:text-[#f43f5e]">
                                     {errors.message}
                                 </p>
                             )}
@@ -364,16 +366,16 @@ export const Contact: React.FC = () => {
 
                         {/* SUBMIT BUTTON */}
                         <div className="pt-2">
-                            <Button
+                            <button
                                 type="submit"
                                 disabled={isSubmitting}
                                 data-cursor-text={isSubmitting ? "Sending" : "Send"}
-                                className="w-full py-3.5 sm:py-4 px-6  hover:shadow active:scale-[0.99] disabled:opacity-70 disabled:cursor-not-allowed"
+                                className="w-full py-3.5 sm:py-4 px-6 rounded-full bg-[#222222] hover:bg-black dark:bg-white dark:text-[#18181b] dark:hover:bg-zinc-200 text-white font-medium text-[15px] transition-all duration-200 shadow-sm active:scale-[0.99] disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2 select-none"
                             >
                                 {isSubmitting ? (
                                     <>
                                         <svg
-                                            className="animate-spin -ml-1 mr-2 h-4 w-4 text-white"
+                                            className="animate-spin -ml-1 mr-2 h-4 w-4 text-white dark:text-[#18181b]"
                                             xmlns="http://www.w3.org/2000/svg"
                                             fill="none"
                                             viewBox="0 0 24 24"
@@ -399,7 +401,7 @@ export const Contact: React.FC = () => {
                                 ) : (
                                     <span>Send Message</span>
                                 )}
-                            </Button>
+                            </button>
                         </div>
                     </form>
                 </div>
