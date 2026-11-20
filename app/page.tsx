@@ -106,18 +106,18 @@ export default function Home() {
 
       <Projects />
 
-      {/* SKILLS */}
+      {/* TOOLKIT */}
       <div className="border-t border-b border-black/20">
         <section
           id="skills"
           className="content-container border-l border-r border-black/20"
         >
           <SectionHeader
-            eyebrow="WHAT I WORK WITH"
+            eyebrow="STACK & STRENGTHS"
             titlePrefix="My"
             icon="/site-material/PNG/How i work-1.png"
-            iconAlt="Skills"
-            titleSuffix="Skills"
+            iconAlt="My Toolkit"
+            titleSuffix="Toolkit"
           />
         </section>
       </div>
