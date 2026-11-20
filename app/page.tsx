@@ -3,7 +3,7 @@ import { Contact } from "./components/home/contact";
 import { Footer } from "./components/layout/footer";
 import { Header } from "./components/home/header";
 import { LogoMarquee } from "./components/home/logo-marquee";
-// import { Projects } from "./components/home/projects";
+import { Projects } from "./components/home/projects";
 import { Skills } from "./components/home/skills";
 import { Social } from "./components/home/social";
 import Image from "next/image";
@@ -85,22 +85,26 @@ export default function Home() {
       <About />
 
       {/* PROJECTS */}
-      {/* <div className="border-t border-b border-black/20">
+      <div className="border-t border-b border-black/20">
         <section
           id="projects"
           className="content-container border-l border-r border-black/20"
         >
-          <SectionHeader
-            eyebrow="SELECTED WORK"
-            titlePrefix={"Things I've"}
-            icon="/site-material/PNG/Feature project.png"
-            iconAlt="Featured project"
-            titleSuffix="Built"
-          />
+          <div className="flex items-center justify-between">
+            <SectionHeader
+              eyebrow="SELECTED WORK"
+              titlePrefix="Projects"
+              icon="/site-material/PNG/Feature project.png"
+              iconAlt="Featured project"
+            />
+            <span className="font-mono text-[13px] sm:text-[14px] font-semibold text-[var(--claude-color,#f4430c)] select-none">
+              04 / shipped
+            </span>
+          </div>
         </section>
       </div>
 
-      <Projects /> */}
+      <Projects />
 
       {/* SKILLS */}
       <div className="border-t border-b border-black/20">
