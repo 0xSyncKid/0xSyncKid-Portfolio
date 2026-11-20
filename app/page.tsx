@@ -83,24 +83,9 @@ export default function Home() {
       <About />
 
       {/* WORKED WITH */}
-      <div className=" border-black/20" id="experience">
+      <div className="border-black/20" id="experience">
         <LogoMarquee />
       </div>
-
-      {/* FIND ME ON SOCIAL */}
-      <div className="border-t border-black/20 border-b">
-        <section id="social" className="content-container border-l border-r border-black/20">
-          <SectionHeader
-            eyebrow="ELSEWHERE ON THE INTERNET"
-            titlePrefix="Find Me"
-            icon="/site-material/PNG/Globe.png"
-            iconAlt="contact me"
-            titleSuffix="Online"
-          />
-        </section>
-      </div>
-
-      <Social />
 
       {/* CONTACT ME */}
       <div className="border-t border-b border-black/20 ">
@@ -116,6 +101,21 @@ export default function Home() {
       </div>
 
       <Contact />
+
+      {/* FIND ME ON SOCIAL */}
+      <div className="border-t border-black/20 border-b">
+        <section id="social" className="content-container border-l border-r border-black/20">
+          <SectionHeader
+            eyebrow="ELSEWHERE ON THE INTERNET"
+            titlePrefix="Find Me"
+            icon="/site-material/PNG/Globe.png"
+            iconAlt="contact me"
+            titleSuffix="Online"
+          />
+        </section>
+      </div>
+
+      <Social />
 
       {/* FOOTER */}
       <Footer />

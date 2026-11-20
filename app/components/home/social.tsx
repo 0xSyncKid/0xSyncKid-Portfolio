@@ -42,7 +42,7 @@ export const DEFAULT_SOCIAL_ITEMS: SocialLinkItem[] = [
     {
         id: "linkedin",
         name: "LinkedIn",
-        handle: "in/joynal",
+        handle: "in/ibntofajjal",
         href: "https://linkedin.com/in/ibntofajjal",
         icon: <LinkedinIcon className="w-5 h-5" />,
         cursorText: "LinkedIn",

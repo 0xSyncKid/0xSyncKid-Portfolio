@@ -1,0 +1,20 @@
+<svg width="240" height="260" viewBox="0 0 240 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Die-cut white border + drop shadow -->
+  <filter id="shadow" x="0" y="0" width="240" height="260" filterUnits="userSpaceOnUse">
+    <feDropShadow dx="2" dy="5" stdDeviation="4" flood-color="#000000" flood-opacity="0.35"/>
+  </filter>
+
+  <g filter="url(#shadow)">
+    <!-- Black shadow/drip base -->
+    <path d="M70 20 H170 L220 70 V170 L170 220 H140 C140 235 136 248 132 250 C128 252 124 235 124 220 H105 C105 240 100 245 96 245 C92 245 88 230 88 220 H70 L20 170 V70 Z" fill="#111113" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+    
+    <!-- Red Octagon Body -->
+    <polygon points="72,25 168,25 215,72 215,168 168,215 72,215 25,168 25,72" fill="#E11D48"/>
+    
+    <!-- White Inner Octagon Ring -->
+    <polygon points="74,31 166,31 209,74 209,166 166,209 74,209 31,166 31,74" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round"/>
+    
+    <!-- START Text -->
+    <text x="120" y="136" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="44" letter-spacing="-1.5">START</text>
+  </g>
+</svg>

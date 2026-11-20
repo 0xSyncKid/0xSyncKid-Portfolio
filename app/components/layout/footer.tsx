@@ -4,117 +4,121 @@ import React from "react";
 import Image from "next/image";
 
 export const Footer: React.FC = () => {
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  };
-
   return (
-    <footer className="relative w-full overflow-hidden">
-
-      {/* 1. ANIMATED FOOTER CUTTING BOARD & STICKER SCENE */}
-      <div className="relative mx-auto w-full max-w-[900px] aspect-[2086/769] select-none pointer-events-none px-4">
+    <footer className="relative w-full pb-0 [clip-path:inset(-160px_0px_0px_0px)]">
+      {/* CUTTING BOARD SCENE */}
+      <div className="relative mx-auto w-full max-w-[880px] aspect-[2086/769] select-none pointer-events-none translate-y-3 sm:translate-y-4">
         {/* GREEN CUTTING BOARD BASE */}
         <div className="relative w-full h-full">
           <Image
             src="/site-material/PNG/footer-green-board-joynal-bin-tofajjal.png"
             alt="Footer cutting mat"
             fill
-            className="object-contain select-none pointer-events-none inline-block animate-float-idle will-change-transform"
+            className="object-contain object-bottom select-none pointer-events-none inline-block drop-shadow-sm"
             priority
           />
 
-          {/* VINTAGE / MODERN PHONE */}
-          <div className="absolute top-[8%] left-[10%] w-[18%] aspect-[457/674] pointer-events-auto cursor-pointer group">
-            <Image
-              src="/site-material/PNG/phone.png"
-              alt="Joynal's Phone"
-              fill
-              className="object-contain -rotate-12 group-hover:-rotate-6 group-hover:scale-105 transition-all duration-300 drop-shadow-md"
-            />
-          </div>
-
-          {/* POST-IT NOTE / PAPER */}
-          <div className="absolute top-[16%] left-[34%] w-[15%] aspect-[268/265] pointer-events-auto cursor-pointer group">
+          {/* 1. TORN NOTEBOOK PAPER (BOTTOM-LEFT UNDER PHONE) */}
+          <div className="absolute bottom-2 left-[-2%] sm:left-[0%] w-[40%] aspect-[718/531] pointer-events-auto z-10">
             <Image
               src="/site-material/PNG/paper.png"
-              alt="Sticky note"
+              alt="Ripped paper note"
               fill
-              className="object-contain rotate-6 group-hover:rotate-12 group-hover:scale-110 transition-all duration-300 drop-shadow-sm"
+              className="object-contain object-bottom -rotate-[3deg] drop-shadow-sm select-none"
             />
           </div>
 
-          {/* UNO CARDS (FANNED) */}
-          <div className="absolute top-[12%] right-[22%] w-[22%] aspect-[417/371] pointer-events-auto cursor-pointer group">
+          {/* 2. RED "START" OCTAGONAL STICKER (BEHIND TOP-RIGHT OF PHONE) */}
+          <div className="absolute top-[-22%] left-[17%] sm:left-[19%] w-[16%] aspect-[240/260] pointer-events-auto cursor-pointer group z-15">
+            <div className="relative w-full h-full rotate-[6deg] group-hover:rotate-[12deg] group-hover:scale-105 transition-transform duration-300">
+              <Image
+                src="/site-material/SVG/start-sticker.svg"
+                alt="Start sticker"
+                fill
+                className="object-contain drop-shadow-md"
+              />
+            </div>
+          </div>
+
+          {/* 3. NOKIA PHONE (RESTING ON TOP OF PAPER, TILTED RIGHT) */}
+          <div className="absolute bottom-[4%] left-[6%] sm:left-[8%] w-[20%] aspect-[457/674] pointer-events-auto cursor-pointer group z-20">
+            <div className="relative w-full h-full rotate-[6deg] group-hover:rotate-[2deg] group-hover:scale-105 transition-transform duration-300">
+              <Image
+                src="/site-material/PNG/phone.png"
+                alt="Joynal's Phone"
+                fill
+                className="object-contain drop-shadow-xl"
+              />
+            </div>
+          </div>
+
+          {/* 4. CENTER LOGO / MONOGRAM STICKER */}
+          <div className="absolute top-[28%] left-1/2 -translate-x-1/2 w-[12%] aspect-[1024/564] pointer-events-auto cursor-pointer group z-20">
+            <div className="relative w-full h-full group-hover:scale-110 transition-transform duration-300">
+              <Image
+                src="/site-material/PNG/j-joynal-bin-tofajjal.png"
+                alt="Joynal logo"
+                fill
+                className="object-contain drop-shadow-md"
+              />
+            </div>
+          </div>
+
+          {/* 5. WHITE COPYRIGHT LABEL STICKER (UNDER CENTER LOGO) */}
+          <div className="absolute bottom-[28%] left-1/2 -translate-x-1/2 z-20 pointer-events-auto">
+            <div className="bg-white text-[#18181b] px-3 sm:px-4 py-1 sm:py-1.5 rounded-[4px] border border-black/15 shadow-[0px_2px_8px_rgba(0,0,0,0.08)] select-none whitespace-nowrap">
+              <p className="text-[10px] sm:text-[11.5px] font-mono tracking-tight font-medium">
+                Copyright © {new Date().getFullYear()} Joynal Bin Tofajjal. All rights reserved.
+              </p>
+            </div>
+          </div>
+
+          {/* 6. UNO CARDS STACK (RIGHT SIDE, STANDING TALL & TILTED LEFT) */}
+          <div className="absolute top-[-26%] right-[14%] sm:right-[16%] w-[26%] aspect-[301/437] pointer-events-auto cursor-pointer group z-20">
             <div className="relative w-full h-full">
-              {/* Back card */}
-              <div className="absolute inset-0 -rotate-12 group-hover:-rotate-20 transition-transform duration-300">
+              {/* Black Uno Card (Back) */}
+              <div className="absolute inset-0 w-[80%] aspect-[301/437] -rotate-[16deg] group-hover:-rotate-[22deg] transition-transform duration-300 origin-bottom-right">
                 <Image
                   src="/site-material/PNG/uno-back.png"
                   alt="Uno card back"
                   fill
-                  className="object-contain drop-shadow-md"
+                  className="object-contain drop-shadow-lg"
                 />
               </div>
-              {/* Front card */}
-              <div className="absolute inset-0 rotate-6 group-hover:rotate-12 transition-transform duration-300">
+
+              {/* Blue Uno Reverse Card (Front) */}
+              <div className="absolute inset-0 w-[80%] aspect-[294/437] -rotate-[8deg] translate-x-[30%] translate-y-[15%] group-hover:translate-x-[36%] group-hover:-rotate-[4deg] transition-all duration-300 origin-bottom-left z-10">
                 <Image
                   src="/site-material/PNG/uno-front.png"
-                  alt="Uno wild card"
+                  alt="Uno reverse card"
                   fill
-                  className="object-contain drop-shadow-md"
+                  className="object-contain drop-shadow-2xl"
                 />
               </div>
             </div>
           </div>
-
-          {/* SPROUTS / GRASS (ANIMATED SWAY) */}
-          <div className="absolute bottom-[10%] left-[8%] w-[13%] aspect-[251/256] pointer-events-none">
-            <Image
-              src="/site-material/PNG/grass 1.png"
-              alt="Decorative grass"
-              fill
-              className="object-contain animate-sway will-change-transform drop-shadow-sm"
-            />
-          </div>
-
-          <div
-            className="absolute bottom-[8%] right-[10%] w-[12%] aspect-[246/242] pointer-events-none"
-            style={{ animationDelay: "-1.5s" }}
-          >
-            <Image
-              src="/site-material/PNG/grass 2.png"
-              alt="Decorative grass"
-              fill
-              className="object-contain animate-sway will-change-transform drop-shadow-sm"
-            />
-          </div>
-
-          {/* SIGN / SEAL STAMP */}
-          <div className="absolute bottom-[16%] right-[32%] w-[11%] aspect-[308/308] pointer-events-auto cursor-pointer group z-20">
-            <Image
-              src="/site-material/PNG/sign.png"
-              alt="Quality seal"
-              fill
-              className="object-contain drop-shadow-md group-hover:rotate-45 group-hover:scale-110 transition-all duration-500"
-            />
-          </div>
-
-          {/* FLAME STICKER */}
-          <div className="absolute bottom-[22%] left-[26%] w-[9%] aspect-[70/70] pointer-events-auto cursor-pointer group z-20">
-            <Image
-              src="/site-material/PNG/flame-joynal-bin-tofajjal.png"
-              alt="Flame sticker"
-              fill
-              className="object-contain drop-shadow-md animate-gentle-bounce will-change-transform group-hover:scale-125 transition-transform duration-200"
-            />
-          </div>
         </div>
       </div>
 
-
+      {/* 7. FEATURED ON WALL OF PORTFOLIOS BADGE (BOTTOM-RIGHT) */}
+      <div className="absolute right-4 sm:right-8 bottom-3 sm:bottom-4 z-30 pointer-events-auto">
+        <a
+          href="https://wallofportfolios.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-cursor-text="WOP"
+          title="Featured on Wall of Portfolios"
+          className="relative inline-block hover:scale-105 active:scale-95 transition-transform duration-200"
+        >
+          <Image
+            src="/site-material/SVG/WOP_Featured_Badge_White.svg"
+            alt="Featured on Wall of Portfolios"
+            width={106}
+            height={50}
+            className="w-[90px] sm:w-[102px] h-auto drop-shadow-sm"
+          />
+        </a>
+      </div>
     </footer>
   );
 };
