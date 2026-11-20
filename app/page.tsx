@@ -3,6 +3,8 @@ import { Contact } from "./components/home/contact";
 import { Footer } from "./components/layout/footer";
 import { Header } from "./components/home/header";
 import { LogoMarquee } from "./components/home/logo-marquee";
+// import { Projects } from "./components/home/projects";
+import { Skills } from "./components/home/skills";
 import { Social } from "./components/home/social";
 import Image from "next/image";
 import { SectionHeader } from "./components/ui/section-header";
@@ -81,6 +83,42 @@ export default function Home() {
       </div>
 
       <About />
+
+      {/* PROJECTS */}
+      {/* <div className="border-t border-b border-black/20">
+        <section
+          id="projects"
+          className="content-container border-l border-r border-black/20"
+        >
+          <SectionHeader
+            eyebrow="SELECTED WORK"
+            titlePrefix={"Things I've"}
+            icon="/site-material/PNG/Feature project.png"
+            iconAlt="Featured project"
+            titleSuffix="Built"
+          />
+        </section>
+      </div>
+
+      <Projects /> */}
+
+      {/* SKILLS */}
+      <div className="border-t border-b border-black/20">
+        <section
+          id="skills"
+          className="content-container border-l border-r border-black/20"
+        >
+          <SectionHeader
+            eyebrow="WHAT I WORK WITH"
+            titlePrefix="My"
+            icon="/site-material/PNG/How i work-1.png"
+            iconAlt="Skills"
+            titleSuffix="Skills"
+          />
+        </section>
+      </div>
+
+      <Skills />
 
       {/* WORKED WITH */}
       <div className="border-black/20" id="experience">
