@@ -186,7 +186,7 @@ export const Navbar = () => {
                 />
               </div>
               <span className="text-[12.5px] sm:text-[13px] font-semibold text-white tracking-tight">
-                ~/ Joynal {isDesktop && "✨"}
+                ~/ Joynal
               </span>
             </div>
 

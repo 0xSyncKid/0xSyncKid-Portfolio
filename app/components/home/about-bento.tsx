@@ -36,7 +36,7 @@ const DEFAULT_TOOLKIT: ToolkitItem[] = [
   { name: "Notion", icon: "/site-material/PNG/notion.png" },
   { name: "Claude", icon: "/site-material/PNG/ckaude.png" },
   { name: "Gemini", icon: "/site-material/PNG/gemini.png" },
-  { name: "Claude Code", icon: "/site-material/PNG/caude code.png" },
+  { name: "Claude Code", icon: "/site-material/PNG/caude-code.png" },
 ];
 
 export const AboutBento: React.FC<AboutBentoProps> = ({

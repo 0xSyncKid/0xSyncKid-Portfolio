@@ -121,7 +121,7 @@ export default function Home() {
           <SectionHeader
             eyebrow="STACK & STRENGTHS"
             titlePrefix="My"
-            icon="/site-material/PNG/How i work-1.png"
+            icon="/site-material/PNG/How-i-work-1.png"
             iconAlt="My Toolkit"
             titleSuffix="Toolkit"
           />
