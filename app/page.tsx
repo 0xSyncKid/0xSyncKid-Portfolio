@@ -8,6 +8,7 @@ import { Skills } from "./components/home/skills";
 import { Social } from "./components/home/social";
 import Image from "next/image";
 import { SectionHeader } from "./components/ui/section-header";
+import { DATA } from "@/app/data";
 
 export default function Home() {
   return (
@@ -104,7 +105,7 @@ export default function Home() {
               titleSuffix="Projects"
             />
             <span className="font-mono text-[13px] sm:text-[14px] font-semibold text-[var(--claude-color,#f4430c)] select-none">
-              04 / shipped
+              {DATA.projects.label}
             </span>
           </div>
         </section>

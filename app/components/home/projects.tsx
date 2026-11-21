@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { Plus, X, ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { DATA } from "@/app/data";
 
 export interface ProjectItem {
   id: string;
@@ -15,52 +16,7 @@ export interface ProjectItem {
   sourceUrl?: string;
 }
 
-export const PROJECTS_DATA: ProjectItem[] = [
-  {
-    id: "pagifye",
-    number: "01",
-    name: "Pagifye",
-    year: "2025",
-    description:
-      "Product engineering for a document-first web platform. Designed and shipped the real-time editor, collaboration workflows, and high-performance export pipelines.",
-    tags: ["Next.js", "TypeScript", "PostgreSQL", "AWS"],
-    liveUrl: "https://pagifye.com",
-    sourceUrl: "https://github.com/ibntofajjal",
-  },
-  {
-    id: "restify",
-    number: "02",
-    name: "Restify",
-    year: "2024",
-    description:
-      "Interfaces and full-stack features built to ship fast. High-performance RESTful services, typed API client generators, and developer productivity tools.",
-    tags: ["React", "Node.js", "Tailwind CSS", "Docker"],
-    liveUrl: "https://github.com/ibntofajjal",
-    sourceUrl: "https://github.com/ibntofajjal",
-  },
-  {
-    id: "wherever-vision",
-    number: "03",
-    name: "Wherever Vision",
-    year: "2023",
-    description:
-      "Creative digital platform and media portfolio. Built responsive media presentation galleries, asset optimization, and buttery-smooth micro-interactions.",
-    tags: ["Next.js", "TypeScript", "Prisma", "AWS"],
-    liveUrl: "https://github.com/ibntofajjal",
-    sourceUrl: "https://github.com/ibntofajjal",
-  },
-  {
-    id: "side-projects",
-    number: "04",
-    name: "Side projects",
-    year: "Ongoing",
-    description:
-      "A collection of open-source experiments, developer micro-tools, and UI interaction labs created while exploring new technologies.",
-    tags: ["AI agents", "Rust", "tRPC", "Figma"],
-    liveUrl: "https://github.com/ibntofajjal",
-    sourceUrl: "https://github.com/ibntofajjal",
-  },
-];
+export const PROJECTS_DATA = DATA.projects.items;
 
 export const Projects: React.FC = () => {
   const [openId, setOpenId] = useState<string | null>("pagifye");

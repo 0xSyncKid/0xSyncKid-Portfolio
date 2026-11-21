@@ -1,4 +1,5 @@
 import React from "react";
+import { DATA } from "@/app/data";
 import { ResumeIcon } from "../icons/resume";
 import { GithubLogoIcon } from "../icons/github";
 import { LinkedinIcon } from "../icons/linkedin";
@@ -20,53 +21,18 @@ export interface SocialProps {
     className?: string;
 }
 
-export const DEFAULT_SOCIAL_ITEMS: SocialLinkItem[] = [
-    {
-        id: "resume",
-        name: "Resume",
-        handle: "View Resume",
-        href: "#resume",
-        icon: <ResumeIcon className="w-5 h-5" />,
-        cursorText: "Resume",
-        isExternal: false,
-    },
-    {
-        id: "github",
-        name: "GitHub",
-        handle: "github.com/ibntofajjal",
-        href: "https://github.com/ibntofajjal",
-        icon: <GithubLogoIcon className="w-5 h-5" />,
-        cursorText: "GitHub",
-        isExternal: true,
-    },
-    {
-        id: "linkedin",
-        name: "LinkedIn",
-        handle: "in/ibntofajjal",
-        href: "https://linkedin.com/in/ibntofajjal",
-        icon: <LinkedinIcon className="w-5 h-5" />,
-        cursorText: "LinkedIn",
-        isExternal: true,
-    },
-    {
-        id: "x",
-        name: "X / Twitter",
-        handle: "@ibntofajjal",
-        href: "https://x.com/ibntofajjal",
-        icon: <XTwitterIcon className="w-5 h-5" />,
-        cursorText: "X",
-        isExternal: true,
-    },
-    {
-        id: "email",
-        name: "Email",
-        handle: "joynal.tsx@gmail.com",
-        href: "mailto:joynal.tsx@gmail.com",
-        icon: <MailIcon className="w-5 h-5" />,
-        cursorText: "Email",
-        isExternal: false,
-    },
-];
+const SOCIAL_ICON_MAP: Record<string, React.ReactNode> = {
+    resume: <ResumeIcon className="w-5 h-5" />,
+    github: <GithubLogoIcon className="w-5 h-5" />,
+    linkedin: <LinkedinIcon className="w-5 h-5" />,
+    x: <XTwitterIcon className="w-5 h-5" />,
+    email: <MailIcon className="w-5 h-5" />,
+};
+
+export const DEFAULT_SOCIAL_ITEMS: SocialLinkItem[] = DATA.social.map((item) => ({
+    ...item,
+    icon: SOCIAL_ICON_MAP[item.id] || <MailIcon className="w-5 h-5" />,
+}));
 
 export const Social: React.FC<SocialProps> = ({
     items = DEFAULT_SOCIAL_ITEMS,

@@ -1,5 +1,7 @@
 import Image from "next/image";
 import { Button } from "../ui/button";
+import { DATA } from "@/app/data";
+import { FormattedText } from "../ui/formatted-text";
 
 export const Header = () => {
   return (
@@ -7,7 +9,7 @@ export const Header = () => {
       <header className="w-full pt-44 sm:pt-64 md:pt-80 pb-10">
         <h1 className="text-4xl sm:text-5xl md:text-[56px] lg:text-5xl font-bold  text-[var(--secondary,#222222)] leading-[1.18] sm:leading-[1.40]">
           <span>
-            Hello{" "}
+            {DATA.hero.greeting}{" "}
             <span className="inline-block align-middle mx-1 -mt-1 sm:-mt-2">
               <Image
                 src="/site-material/PNG/hero-head-1.png"
@@ -18,11 +20,11 @@ export const Header = () => {
                 priority
               />
             </span>{" "}
-            I&apos;m Joynal, a
+            I&apos;m {DATA.personal.shortName}, a
           </span>{" "}
           <br className="hidden sm:inline" />
           <span>
-            Software Engineer{" "}
+            {DATA.hero.role}{" "}
             <span className="inline-block align-middle mx-1 -mt-1 sm:-mt-2">
               <Image
                 src="/site-material/PNG/hero-head-2.png"
@@ -34,28 +36,34 @@ export const Header = () => {
               />
             </span>{" "}
           </span>{" "}
-
           <span className="text-[var(--claude-color,#f4430c)]">
-            turning complexity into clarity.
+            {DATA.hero.punchline}
           </span>
         </h1>
 
         <p className="mt-5 sm:mt-6 text-base sm:text-lg text-[#555555] dark:text-[#a1a1aa] leading-relaxed max-w-2xl font-normal">
-          From figuring out what&apos;s worth solving to obsessing over the tiniest
-          details. Previously a <b>Founding Software Engineer at a Real Estate startup with 4+ years of experience</b>
-
+          <FormattedText text={DATA.hero.description} />
         </p>
 
         <div className="mt-8 sm:mt-10 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <Button href="#projects" cursorId="hero-work" cursorText="View" variant="primary">
-              View my Work
+            <Button
+              href={DATA.hero.cta.work.href}
+              cursorId="hero-work"
+              cursorText="View"
+              variant="primary"
+            >
+              {DATA.hero.cta.work.label}
             </Button>
-            <Button href="#resume" cursorId="hero-resume" cursorText="Resume" variant="secondary">
-              View Resume
+            <Button
+              href={DATA.hero.cta.resume.href}
+              cursorId="hero-resume"
+              cursorText="Resume"
+              variant="secondary"
+            >
+              {DATA.hero.cta.resume.label}
             </Button>
           </div>
-
         </div>
       </header>
     </div>

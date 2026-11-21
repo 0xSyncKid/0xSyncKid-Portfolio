@@ -13,52 +13,18 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { DATA } from "@/app/data";
 import { GithubLogoIcon } from "../icons/github";
 import { LinkedinIcon } from "../icons/linkedin";
 import { XTwitterIcon } from "../icons/x";
 
-const NAV_ITEMS = [
-  {
-    id: "projects",
-    label: "Projects",
-    sublabel: "Selected Work & Shipped Products",
-    href: "#projects",
-    number: "01",
-    icon: Sparkles,
-  },
-  {
-    id: "skills",
-    label: "Toolkit",
-    sublabel: "Tech Stack & Daily Drivers",
-    href: "#skills",
-    number: "02",
-    icon: Terminal,
-  },
-  {
-    id: "about",
-    label: "About Me",
-    sublabel: "Background & Philosophy",
-    href: "#about",
-    number: "03",
-    icon: User,
-  },
-  {
-    id: "experience",
-    label: "Experience",
-    sublabel: "Companies & Clients",
-    href: "#experience",
-    number: "04",
-    icon: Briefcase,
-  },
-  {
-    id: "contact",
-    label: "Contact",
-    sublabel: "Let's Build Together",
-    href: "#contact",
-    number: "05",
-    icon: Send,
-  },
-];
+const NAV_ICON_MAP: Record<string, typeof Sparkles> = {
+  projects: Sparkles,
+  skills: Terminal,
+  about: User,
+  experience: Briefcase,
+  contact: Send,
+};
 
 export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -178,15 +144,15 @@ export const Navbar = () => {
             <div className="flex items-center gap-2">
               <div className="relative w-5 h-5 rounded-full overflow-hidden shadow-sm ring-1 ring-white/20 shrink-0">
                 <Image
-                  src="/site-material/PNG/profile.png"
-                  alt="Joynal"
+                  src={DATA.personal.avatar}
+                  alt={DATA.personal.shortName}
                   fill
                   className="object-cover"
                   sizes="20px"
                 />
               </div>
               <span className="text-[12.5px] sm:text-[13px] font-semibold text-white tracking-tight">
-                ~/ Joynal
+                ~/ {DATA.personal.shortName} {isDesktop && "✨"}
               </span>
             </div>
 
@@ -198,7 +164,7 @@ export const Navbar = () => {
                   <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500"></span>
                 </span>
                 <span className="font-medium text-[11px]">
-                  {isDesktop ? "Available for work" : "Available"}
+                  {isDesktop ? DATA.personal.status.badge : DATA.personal.status.label}
                 </span>
               </div>
               <ChevronDown className="w-3.5 h-3.5 text-white/60" />
@@ -220,8 +186,8 @@ export const Navbar = () => {
               <div className="flex items-center gap-2.5 sm:gap-3">
                 <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden shadow-sm ring-2 ring-white/15 shrink-0 bg-white/5">
                   <Image
-                    src="/site-material/PNG/profile.png"
-                    alt="Joynal Bin Tofajjal"
+                    src={DATA.personal.avatar}
+                    alt={DATA.personal.name}
                     fill
                     className="object-cover"
                     sizes="40px"
@@ -229,10 +195,10 @@ export const Navbar = () => {
                 </div>
                 <div>
                   <div className="text-[14px] sm:text-[15px] font-semibold text-white tracking-tight leading-tight">
-                    Joynal Bin Tofajjal
+                    {DATA.personal.name}
                   </div>
                   <div className="text-[11px] sm:text-[11.5px] text-white/50 font-medium">
-                    Software Engineer · Full-Stack & UI
+                    {DATA.personal.subtitle}
                   </div>
                 </div>
               </div>
@@ -266,7 +232,7 @@ export const Navbar = () => {
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                 </span>
                 <span className="text-[11.5px] sm:text-[12px] font-medium text-white/90">
-                  Available for new roles & projects
+                  {DATA.personal.status.banner}
                 </span>
               </div>
               <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-semibold px-2 py-0.5 rounded-full bg-emerald-400/10">
@@ -276,8 +242,8 @@ export const Navbar = () => {
 
             {/* Full Menus Navigation Links */}
             <nav className="flex flex-col gap-1 sm:gap-1.5">
-              {NAV_ITEMS.map((item) => {
-                const Icon = item.icon;
+              {DATA.navigation.map((item) => {
+                const Icon = NAV_ICON_MAP[item.id] || Sparkles;
                 return (
                   <a
                     key={item.id}
@@ -323,7 +289,7 @@ export const Navbar = () => {
               </a>
               <div className="flex items-center gap-1">
                 <a
-                  href="https://github.com/ibntofajjal"
+                  href={DATA.social.find((s) => s.id === "github")?.href || "https://github.com/ibntofajjal"}
                   target="_blank"
                   rel="noreferrer"
                   aria-label="GitHub"
@@ -333,7 +299,7 @@ export const Navbar = () => {
                   <GithubLogoIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </a>
                 <a
-                  href="https://linkedin.com/in/ibntofajjal"
+                  href={DATA.social.find((s) => s.id === "linkedin")?.href || "https://linkedin.com/in/ibntofajjal"}
                   target="_blank"
                   rel="noreferrer"
                   aria-label="LinkedIn"
@@ -343,7 +309,7 @@ export const Navbar = () => {
                   <LinkedinIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </a>
                 <a
-                  href="https://x.com/ibntofajjal"
+                  href={DATA.social.find((s) => s.id === "x")?.href || "https://x.com/ibntofajjal"}
                   target="_blank"
                   rel="noreferrer"
                   aria-label="X / Twitter"

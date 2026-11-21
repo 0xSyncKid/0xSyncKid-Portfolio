@@ -5,6 +5,7 @@ import { CustomCursor } from "./components/ui/custom-cursor";
 import { CustomScrollbar } from "./components/ui/custom-scrollbar";
 import { Navbar } from "./components/layout/navbar";
 import { cn } from "@/lib/utils";
+import { DATA } from "@/app/data";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -20,22 +21,21 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://joynal.dev"
+    process.env.NEXT_PUBLIC_SITE_URL || DATA.personal.url
   ),
   title: {
-    default: "Joynal Bin Tofajjal — Software Engineer",
-    template: "%s | Joynal Bin Tofajjal",
+    default: `${DATA.personal.name} — ${DATA.personal.title}`,
+    template: `%s | ${DATA.personal.name}`,
   },
-  description:
-    "Software Engineer turning complexity into clarity. Crafting high-performance web applications, delightful user experiences, and scalable backend architecture.",
-  applicationName: "Joynal Bin Tofajjal Portfolio",
+  description: `${DATA.personal.title} ${DATA.personal.punchline} Crafting high-performance web applications, delightful user experiences, and scalable backend architecture.`,
+  applicationName: `${DATA.personal.name} Portfolio`,
   authors: [
-    { name: "Joynal Bin Tofajjal", url: "https://github.com/ibntofajjal" },
+    { name: DATA.personal.name, url: DATA.social.find((s) => s.id === "github")?.href || DATA.personal.url },
   ],
   generator: "Next.js",
   keywords: [
-    "Joynal Bin Tofajjal",
-    "Software Engineer",
+    DATA.personal.name,
+    DATA.personal.title,
     "Full-Stack Developer",
     "Frontend Engineer",
     "Next.js Developer",
@@ -48,8 +48,8 @@ export const metadata: Metadata = {
     "Web Developer",
     "UI/UX Design",
   ],
-  creator: "Joynal Bin Tofajjal",
-  publisher: "Joynal Bin Tofajjal",
+  creator: DATA.personal.name,
+  publisher: DATA.personal.name,
   formatDetection: {
     email: false,
     address: false,
@@ -62,26 +62,24 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "/",
-    siteName: "Joynal Bin Tofajjal — Software Engineer",
-    title: "Joynal Bin Tofajjal — Software Engineer",
-    description:
-      "Software Engineer turning complexity into clarity. Crafting high-performance web applications, delightful user experiences, and scalable systems.",
+    siteName: `${DATA.personal.name} — ${DATA.personal.title}`,
+    title: `${DATA.personal.name} — ${DATA.personal.title}`,
+    description: `${DATA.personal.title} ${DATA.personal.punchline} Crafting high-performance web applications, delightful user experiences, and scalable systems.`,
     images: [
       {
-        url: "/site-material/PNG/profile.png",
+        url: DATA.personal.avatar,
         width: 800,
         height: 800,
-        alt: "Joynal Bin Tofajjal — Software Engineer",
+        alt: `${DATA.personal.name} — ${DATA.personal.title}`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Joynal Bin Tofajjal — Software Engineer",
-    description:
-      "Software Engineer turning complexity into clarity. Crafting high-performance web applications, delightful user experiences, and scalable systems.",
+    title: `${DATA.personal.name} — ${DATA.personal.title}`,
+    description: `${DATA.personal.title} ${DATA.personal.punchline} Crafting high-performance web applications, delightful user experiences, and scalable systems.`,
     creator: "@ibntofajjal",
-    images: ["/site-material/PNG/profile.png"],
+    images: [DATA.personal.avatar],
   },
   robots: {
     index: true,
@@ -97,7 +95,7 @@ export const metadata: Metadata = {
   icons: {
     icon: "/favicon.ico",
     shortcut: "/favicon.ico",
-    apple: "/site-material/PNG/profile.png",
+    apple: DATA.personal.avatar,
   },
 };
 
@@ -106,16 +104,16 @@ const JSON_LD = {
   "@graph": [
     {
       "@type": "Person",
-      "@id": "https://joynal.dev/#person",
-      name: "Joynal Bin Tofajjal",
-      url: "https://joynal.dev",
-      image: "https://joynal.dev/site-material/PNG/profile.png",
-      jobTitle: "Software Engineer",
+      "@id": `${DATA.personal.url}/#person`,
+      name: DATA.personal.name,
+      url: DATA.personal.url,
+      image: `${DATA.personal.url}${DATA.personal.avatar}`,
+      jobTitle: DATA.personal.title,
       sameAs: [
-        "https://github.com/ibntofajjal",
-        "https://linkedin.com/in/ibntofajjal",
-        "https://x.com/ibntofajjal",
-      ],
+        DATA.social.find((s) => s.id === "github")?.href || "",
+        DATA.social.find((s) => s.id === "linkedin")?.href || "",
+        DATA.social.find((s) => s.id === "x")?.href || "",
+      ].filter(Boolean),
       knowsAbout: [
         "TypeScript",
         "React",
@@ -129,11 +127,11 @@ const JSON_LD = {
     },
     {
       "@type": "WebSite",
-      "@id": "https://joynal.dev/#website",
-      url: "https://joynal.dev",
-      name: "Joynal Bin Tofajjal — Software Engineer",
+      "@id": `${DATA.personal.url}/#website`,
+      url: DATA.personal.url,
+      name: `${DATA.personal.name} — ${DATA.personal.title}`,
       publisher: {
-        "@id": "https://joynal.dev/#person",
+        "@id": `${DATA.personal.url}/#person`,
       },
     },
   ],

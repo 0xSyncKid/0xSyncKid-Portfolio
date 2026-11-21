@@ -2,93 +2,11 @@
 
 import React from "react";
 import { cn } from "@/lib/utils";
+import { DATA } from "@/app/data";
 
-interface SkillPill {
-  name: string;
-  isDailyDriver?: boolean;
-}
-
-interface ToolkitGroup {
-  number: string;
-  title: string;
-  icon: string;
-  items: SkillPill[];
-}
-
-const TOOLKIT_DATA: {
-  frontend: ToolkitGroup;
-  backend: ToolkitGroup;
-  cloud: ToolkitGroup;
-  design: ToolkitGroup;
-} = {
-  frontend: {
-    number: "01",
-    title: "Frontend",
-    icon: "🎨",
-    items: [
-      { name: "TypeScript", isDailyDriver: true },
-      { name: "Next.js", isDailyDriver: true },
-      { name: "tanStack", isDailyDriver: true },
-      { name: "React", isDailyDriver: true },
-      { name: "Tailwind", isDailyDriver: true },
-      { name: "Framer Motion", isDailyDriver: false },
-      { name: "Zustand", isDailyDriver: false },
-    ],
-  },
-  backend: {
-    number: "02",
-    title: "Backend",
-    icon: "⚙️",
-    items: [
-      { name: "Node.js", isDailyDriver: true },
-      { name: "Golang", isDailyDriver: true },
-      { name: "PostgreSQL", isDailyDriver: true },
-      { name: "Prisma", isDailyDriver: true },
-      { name: "Mongodb", isDailyDriver: false },
-      { name: "tRPC", isDailyDriver: false },
-      { name: "Redis", isDailyDriver: false },
-      { name: "REST", isDailyDriver: false },
-    ],
-  },
-  cloud: {
-    number: "03",
-    title: "Cloud & Infra",
-    icon: "☁️",
-    items: [
-      { name: "AWS", isDailyDriver: false },
-      { name: "Docker", isDailyDriver: false },
-      { name: "Vercel", isDailyDriver: false },
-      { name: "CI/CD", isDailyDriver: false },
-    ],
-  },
-  design: {
-    number: "04",
-    title: "Design",
-    icon: "✨",
-    items: [{ name: "Claude", isDailyDriver: true }, { name: "Figma", isDailyDriver: false }],
-  },
-};
-
-const EXPLORING_ITEMS = ["AI agents", "Rust", "Edge runtimes"];
-
-const MARQUEE_TECH_NAMES = [
-  "React",
-  "TypeScript",
-  "Node.js",
-  "PostgreSQL",
-  "AWS",
-  "Docker",
-  "Tailwind",
-  "Next.js",
-  "Golang",
-  "Prisma",
-  "GraphQL",
-  "Redis",
-  "tRPC",
-  "Figma",
-  "Zustand",
-  "Framer Motion",
-];
+const TOOLKIT_DATA = DATA.toolkit;
+const EXPLORING_ITEMS = DATA.toolkit.exploring;
+const MARQUEE_TECH_NAMES = DATA.toolkit.marquee;
 
 export const Skills: React.FC = () => {
   return (

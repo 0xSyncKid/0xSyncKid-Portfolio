@@ -1,43 +1,8 @@
 
 import Image from "next/image";
+import { DATA } from "@/app/data";
 
-const LOGOS = [
-  {
-    name: "Believers Vision",
-    src: "/site-material/PNG/Believers-Vision-Logo-joynal-bin-tofajjal.png",
-    alt: "Believers Vision Logo",
-    width: 1024,
-    height: 222,
-  },
-  {
-    name: "Pagifye",
-    src: "/site-material/PNG/pagifye-joynal-bin-tofajjal.png",
-    alt: "Pagifye Logo",
-    width: 256,
-    height: 68,
-  },
-  {
-    name: "Reestify",
-    src: "/site-material/PNG/reestify-logo-joynal-bin-tofajjal.png",
-    alt: "Reestify Logo",
-    width: 344,
-    height: 104,
-  },
-  {
-    name: "SCO",
-    src: "/site-material/PNG/sco-joynal-bin-tofajjal.png",
-    alt: "SCO Logo",
-    width: 260,
-    height: 93,
-  },
-  {
-    name: "Siftr",
-    src: "/site-material/PNG/siftr-joynal-bin-tofajjal.png",
-    alt: "Siftr Logo",
-    width: 2048,
-    height: 936,
-  },
-];
+const LOGOS = DATA.companies;
 
 // Duplicate 4x to ensure smooth seamless infinite loop on any screen resolution up to ultra-wide
 const MARQUEE_ITEMS = [...LOGOS, ...LOGOS, ...LOGOS, ...LOGOS];

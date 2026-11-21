@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import { DATA } from "@/app/data";
 
 export interface ToolkitItem {
   name: string;
@@ -12,7 +13,7 @@ export interface AboutCardItem {
   id: string;
   title: string;
   description: string;
-  icon: React.ReactNode;
+  icon?: React.ReactNode;
 }
 
 export interface AboutBentoProps {
@@ -29,26 +30,16 @@ export interface AboutBentoProps {
   className?: string;
 }
 
-const DEFAULT_TOOLKIT: ToolkitItem[] = [
-  { name: "Figma", icon: "/site-material/PNG/figma.png" },
-  { name: "VS Code", icon: "/site-material/PNG/vs-code.png" },
-  { name: "Figr", icon: "/site-material/PNG/figr.png" },
-  { name: "Notion", icon: "/site-material/PNG/notion.png" },
-  { name: "Claude", icon: "/site-material/PNG/ckaude.png" },
-  { name: "Gemini", icon: "/site-material/PNG/gemini.png" },
-  { name: "Claude Code", icon: "/site-material/PNG/caude-code.png" },
-];
-
 export const AboutBento: React.FC<AboutBentoProps> = ({
-  imageSrc = "/site-material/PNG/joynal_bin_tofajjal-picture.png",
-  imageAlt = "Joynal Bin Tofajjal",
-  designation = "Software Engineer",
-  experience = "4+ Years",
-  location = "Bangladesh",
-  education = "Islamic Studies",
+  imageSrc = DATA.personal.photo,
+  imageAlt = DATA.personal.name,
+  designation = DATA.about.details.designation,
+  experience = DATA.about.details.experience,
+  location = DATA.about.details.location,
+  education = DATA.about.details.education,
   educationNote = "",
-  email = "joynal.tsx@gmail.com",
-  toolkit = DEFAULT_TOOLKIT,
+  email = DATA.about.details.email,
+  toolkit = DATA.about.toolkit,
   cards,
   className = "",
 }) => {

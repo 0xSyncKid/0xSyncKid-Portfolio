@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { DATA } from "@/app/data";
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -6,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://joynal.bintofajjal.com/sitemap.xml",
+    sitemap: `${DATA.personal.url}/sitemap.xml`,
   };
 }

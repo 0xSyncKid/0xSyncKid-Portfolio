@@ -1,21 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
+import { DATA } from "@/app/data";
 
-const FUN_ALIASES = [
-    "Curious Gopher 🐹",
-    "Midnight Coder ☕",
-    "Secret Architect 📐",
-    "Friendly Phantom 👻",
-    "Stealth Ninja 🥷",
-    "Anonymous Pelican 🦢",
-    "Quantum Debugger 🐛",
-    "Silent Optimizer ⚡",
-    "Pixel Magician 🪄",
-    "Time Traveler ⏳",
-    "Mysterious Terminal 💻",
-    "Coffee Connoisseur ☕",
-];
+const FUN_ALIASES = DATA.contact.aliases;
 
 export const Contact: React.FC = () => {
     const [isAnonymous, setIsAnonymous] = useState(false);
