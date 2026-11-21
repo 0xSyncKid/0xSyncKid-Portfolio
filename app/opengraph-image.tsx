@@ -1,7 +1,6 @@
 import { ImageResponse } from "next/og";
 import { DATA } from "@/app/data";
 
-export const runtime = "edge";
 export const alt = `${DATA.personal.name} — ${DATA.personal.title}`;
 export const size = {
   width: 1200,
