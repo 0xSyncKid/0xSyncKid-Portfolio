@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Geist_Mono, Geist } from "next/font/google";
 import "./globals.css";
 import { CustomCursor } from "./components/ui/custom-cursor";
@@ -19,6 +19,16 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f8f7f3" },
+    { media: "(prefers-color-scheme: dark)", color: "#111113" },
+  ],
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL || DATA.personal.url
@@ -29,6 +39,9 @@ export const metadata: Metadata = {
   },
   description: `${DATA.personal.title} ${DATA.personal.punchline} Crafting high-performance web applications, delightful user experiences, and scalable backend architecture.`,
   applicationName: `${DATA.personal.name} Portfolio`,
+  category: "technology",
+  classification: "Software Engineering Portfolio",
+  referrer: "origin-when-cross-origin",
   authors: [
     { name: DATA.personal.name, url: DATA.social.find((s) => s.id === "github")?.href || DATA.personal.url },
   ],
@@ -36,6 +49,7 @@ export const metadata: Metadata = {
   keywords: [
     DATA.personal.name,
     DATA.personal.title,
+    "Software Engineer Portfolio",
     "Full-Stack Developer",
     "Frontend Engineer",
     "Next.js Developer",
@@ -44,9 +58,11 @@ export const metadata: Metadata = {
     "Node.js",
     "PostgreSQL",
     "Tailwind CSS",
-    "Creative Portfolio",
+    "Creative Developer",
     "Web Developer",
     "UI/UX Design",
+    "Bangladesh Developer",
+    "Software Architecture",
   ],
   creator: DATA.personal.name,
   publisher: DATA.personal.name,
@@ -67,9 +83,9 @@ export const metadata: Metadata = {
     description: `${DATA.personal.title} ${DATA.personal.punchline} Crafting high-performance web applications, delightful user experiences, and scalable systems.`,
     images: [
       {
-        url: DATA.personal.avatar,
-        width: 800,
-        height: 800,
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
         alt: `${DATA.personal.name} — ${DATA.personal.title}`,
       },
     ],
@@ -79,14 +95,16 @@ export const metadata: Metadata = {
     title: `${DATA.personal.name} — ${DATA.personal.title}`,
     description: `${DATA.personal.title} ${DATA.personal.punchline} Crafting high-performance web applications, delightful user experiences, and scalable systems.`,
     creator: "@ibntofajjal",
-    images: [DATA.personal.avatar],
+    images: ["/opengraph-image"],
   },
   robots: {
     index: true,
     follow: true,
+    nocache: false,
     googleBot: {
       index: true,
       follow: true,
+      noimageindex: false,
       "max-video-preview": -1,
       "max-image-preview": "large",
       "max-snippet": -1,
@@ -97,6 +115,7 @@ export const metadata: Metadata = {
     shortcut: "/favicon.ico",
     apple: DATA.personal.avatar,
   },
+  manifest: "/manifest.webmanifest",
 };
 
 const JSON_LD = {
@@ -106,9 +125,13 @@ const JSON_LD = {
       "@type": "Person",
       "@id": `${DATA.personal.url}/#person`,
       name: DATA.personal.name,
+      givenName: "Joynal",
+      familyName: "Bin Tofajjal",
       url: DATA.personal.url,
       image: `${DATA.personal.url}${DATA.personal.avatar}`,
       jobTitle: DATA.personal.title,
+      description: `${DATA.personal.title} ${DATA.personal.punchline}`,
+      email: DATA.personal.email,
       sameAs: [
         DATA.social.find((s) => s.id === "github")?.href || "",
         DATA.social.find((s) => s.id === "linkedin")?.href || "",
@@ -124,15 +147,49 @@ const JSON_LD = {
         "Cloud & Infrastructure",
         "Full-Stack Web Development",
       ],
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Dhaka",
+        addressCountry: "BD",
+      },
     },
     {
       "@type": "WebSite",
       "@id": `${DATA.personal.url}/#website`,
       url: DATA.personal.url,
       name: `${DATA.personal.name} — ${DATA.personal.title}`,
+      description: `${DATA.personal.title} ${DATA.personal.punchline}`,
       publisher: {
         "@id": `${DATA.personal.url}/#person`,
       },
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": `${DATA.personal.url}/#profile`,
+      url: DATA.personal.url,
+      name: `${DATA.personal.name} Profile`,
+      isPartOf: {
+        "@id": `${DATA.personal.url}/#website`,
+      },
+      mainEntity: {
+        "@id": `${DATA.personal.url}/#person`,
+      },
+    },
+    {
+      "@type": "ItemList",
+      "@id": `${DATA.personal.url}/#projects`,
+      name: "Featured Projects & Selected Work",
+      itemListElement: DATA.projects.items.map((project, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        item: {
+          "@type": "CreativeWork",
+          name: project.name,
+          description: project.description,
+          url: project.liveUrl || DATA.personal.url,
+          keywords: project.tags.join(", "),
+        },
+      })),
     },
   ],
 };
