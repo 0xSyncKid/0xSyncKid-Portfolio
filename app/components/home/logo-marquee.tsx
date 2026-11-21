@@ -50,7 +50,7 @@ export const LogoMarquee = () => {
       <div className="absolute inset-y-0 right-0 w-12 sm:w-24 bg-gradient-to-l from-[var(--primary,#f8f7f3)] to-transparent z-10 pointer-events-none" />
 
       {/* Infinite Horizontal Sliding Track */}
-      <div className="animate-marquee flex items-center gap-12 sm:gap-16 md:gap-20 py-6">
+      <div className="animate-marquee flex items-center gap-12 sm:gap-16 md:gap-20 py-6 motion-reduce:animate-none">
         {MARQUEE_ITEMS.map((logo, index) => (
           <div
             key={index}

@@ -84,6 +84,11 @@ export default function Home() {
 
       <About />
 
+      {/* WORKED WITH */}
+      <div className="border-black/20" id="experience">
+        <LogoMarquee />
+      </div>
+
       {/* PROJECTS */}
       <div className="border-t border-b border-black/20">
         <section
@@ -93,9 +98,10 @@ export default function Home() {
           <div className="flex items-center justify-between">
             <SectionHeader
               eyebrow="SELECTED WORK"
-              titlePrefix="Projects"
-              icon="/site-material/PNG/Feature project.png"
+              titlePrefix="Selected"
+              icon="/site-material/PNG/selected-project.png"
               iconAlt="Featured project"
+              titleSuffix="Projects"
             />
             <span className="font-mono text-[13px] sm:text-[14px] font-semibold text-[var(--claude-color,#f4430c)] select-none">
               04 / shipped
@@ -124,10 +130,7 @@ export default function Home() {
 
       <Skills />
 
-      {/* WORKED WITH */}
-      <div className="border-black/20" id="experience">
-        <LogoMarquee />
-      </div>
+
 
       {/* CONTACT ME */}
       <div className="border-t border-b border-black/20 ">

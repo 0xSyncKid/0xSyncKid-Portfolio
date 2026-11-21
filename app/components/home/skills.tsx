@@ -71,6 +71,25 @@ const TOOLKIT_DATA: {
 
 const EXPLORING_ITEMS = ["AI agents", "Rust", "Edge runtimes"];
 
+const MARQUEE_TECH_NAMES = [
+  "React",
+  "TypeScript",
+  "Node.js",
+  "PostgreSQL",
+  "AWS",
+  "Docker",
+  "Tailwind",
+  "Next.js",
+  "Golang",
+  "Prisma",
+  "GraphQL",
+  "Redis",
+  "tRPC",
+  "Figma",
+  "Zustand",
+  "Framer Motion",
+];
+
 export const Skills: React.FC = () => {
   return (
     <div className="content-container border-l border-r border-black/20">
@@ -250,6 +269,40 @@ export const Skills: React.FC = () => {
               aria-hidden="true"
             />
             <span>filled chips = daily drivers</span>
+          </div>
+        </div>
+      </div>
+
+      {/* FADING TECH NAMES MARQUEE */}
+      <div
+        className="-mx-6 px-6 border-t border-black/20 relative overflow-hidden select-none py-4 sm:py-5 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] [-webkit-mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
+        aria-label="Technologies"
+      >
+        <div className="animate-marquee flex items-center shrink-0 motion-reduce:animate-none">
+          <div className="flex items-center shrink-0 gap-8 sm:gap-12 md:gap-14 pr-8 sm:pr-12 md:pr-14">
+            {MARQUEE_TECH_NAMES.map((tech, index) => (
+              <span
+                key={index}
+                data-cursor-text={tech}
+                className="text-lg sm:text-xl font-extrabold text-[var(--color-text-3)] hover:text-[var(--color-text-1)] dark:hover:text-white transition-colors duration-200 shrink-0 cursor-default"
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
+          <div
+            className="flex items-center shrink-0 gap-8 sm:gap-12 md:gap-14 pr-8 sm:pr-12 md:pr-14"
+            aria-hidden="true"
+          >
+            {MARQUEE_TECH_NAMES.map((tech, index) => (
+              <span
+                key={index}
+                data-cursor-text={tech}
+                className="text-lg sm:text-xl font-extrabold text-[var(--color-text-3)] hover:text-[var(--color-text-1)] dark:hover:text-white transition-colors duration-200 shrink-0 cursor-default"
+              >
+                {tech}
+              </span>
+            ))}
           </div>
         </div>
       </div>
