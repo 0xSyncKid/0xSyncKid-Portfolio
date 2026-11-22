@@ -60,6 +60,8 @@ export const Header = () => {
               cursorId="hero-resume"
               cursorText="Resume"
               variant="secondary"
+              target="_blank"
+              rel="noopener noreferrer"
             >
               {DATA.hero.cta.resume.label}
             </Button>

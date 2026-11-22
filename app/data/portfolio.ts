@@ -58,6 +58,8 @@ export interface AboutCard {
   description: string;
 }
 
+export const RESUME_URL = "https://drive.google.com/file/d/1Qk7S-x5rWcSrT5MIdyNyQT9FdULNrmT3/view?usp=sharing"
+
 export const DATA = {
   personal: {
     name: "Joynal Bin Tofajjal",
@@ -75,6 +77,7 @@ export const DATA = {
     email: "joynal.tsx@gmail.com",
     tel: "+8801784122264",
     url: "https://joynal.bintofajjal.com",
+    resumeUrl: RESUME_URL,
     status: {
       available: true,
       label: "Available",
@@ -92,7 +95,10 @@ export const DATA = {
       "From figuring out what's worth solving to obsessing over the tiniest details. Previously a **Founding Software Engineer at a Real Estate startup with 4+ years of experience**",
     cta: {
       work: { label: "View my Work", href: "#projects" },
-      resume: { label: "View Resume", href: "#resume" },
+      resume: {
+        label: "View Resume",
+        href: RESUME_URL,
+      },
     },
   },
 
@@ -433,10 +439,10 @@ BuyerFinder is a data-driven real estate marketing platform that automates locat
     {
       id: "resume",
       name: "Resume",
-      handle: "View Resume",
-      href: "#resume",
+      handle: "Google Docs",
+      href: RESUME_URL,
       cursorText: "Resume",
-      isExternal: false,
+      isExternal: true,
     },
     {
       id: "github",

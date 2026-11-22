@@ -18,6 +18,7 @@ import { DATA } from "@/app/data";
 import { GithubLogoIcon } from "../icons/github";
 import { LinkedinIcon } from "../icons/linkedin";
 import { XTwitterIcon } from "../icons/x";
+import { ResumeIcon } from "../icons/resume";
 
 const NAV_ICON_MAP: Record<string, typeof Sparkles> = {
   projects: Sparkles,
@@ -290,6 +291,16 @@ export const Navbar = () => {
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
               <div className="flex items-center gap-1">
+                <a
+                  href={DATA.personal.resumeUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Resume"
+                  data-cursor-text="Resume"
+                  className="w-8 h-8 sm:w-8.5 sm:h-8.5 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-white/70 hover:text-white transition-colors cursor-pointer"
+                >
+                  <ResumeIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                </a>
                 <a
                   href={DATA.social.find((s) => s.id === "github")?.href || "https://github.com/ibntofajjal"}
                   target="_blank"
