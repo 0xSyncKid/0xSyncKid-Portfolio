@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { About } from "./components/home/about";
 import { Contact } from "./components/home/contact";
 import { Footer } from "./components/layout/footer";
@@ -5,6 +6,7 @@ import { Header } from "./components/home/header";
 import { LogoMarquee } from "./components/home/logo-marquee";
 import { Projects } from "./components/home/projects";
 import { Skills } from "./components/home/skills";
+import { GithubContributions } from "./components/home/github-contributions";
 import { Social } from "./components/home/social";
 import Image from "next/image";
 import { SectionHeader } from "./components/ui/section-header";
@@ -130,6 +132,37 @@ export default function Home() {
       </div>
 
       <Skills />
+
+      {/* GITHUB ACTIVITY & SKYLINE */}
+      <div className="border-t border-b border-black/20">
+        <section
+          id="activity"
+          className="content-container border-l border-r border-black/20"
+        >
+          <div className="flex items-center justify-between">
+            <SectionHeader
+              eyebrow="OPEN SOURCE & ACTIVITY"
+              titlePrefix="GitHub"
+              icon="/site-material/PNG/grass-1.png"
+              iconAlt="GitHub Skyline Activity"
+              titleSuffix="Skyline"
+            />
+            <span className="font-mono text-[13px] sm:text-[14px] font-semibold text-[var(--claude-color,#f4430c)] select-none">
+              3D Heatmap
+            </span>
+          </div>
+        </section>
+      </div>
+
+      <Suspense
+        fallback={
+          <div className="content-container border-l border-r border-black/20 py-8">
+            <div className="h-[280px] w-full animate-pulse rounded-[22px] bg-black/5 dark:bg-white/5" />
+          </div>
+        }
+      >
+        <GithubContributions />
+      </Suspense>
 
 
 

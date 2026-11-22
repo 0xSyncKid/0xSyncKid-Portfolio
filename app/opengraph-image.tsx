@@ -86,6 +86,8 @@ export default async function Image() {
         <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
           <div
             style={{
+              display: "flex",
+              flexWrap: "wrap",
               fontSize: "62px",
               fontWeight: 800,
               color: "#ffffff",
@@ -93,7 +95,7 @@ export default async function Image() {
               letterSpacing: "-0.03em",
             }}
           >
-            Software Engineer{" "}
+            <span style={{ marginRight: "16px" }}>Software Engineer</span>
             <span style={{ color: "#f4430c" }}>
               turning complexity into clarity.
             </span>

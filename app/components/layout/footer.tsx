@@ -54,7 +54,7 @@ export const Footer: React.FC = () => {
           <div className="absolute bottom-[24%] sm:bottom-[26%] left-1/2 -translate-x-1/2 pointer-events-auto select-none z-10">
             <div className="bg-white text-[#18181b] px-3 sm:px-4 py-1 sm:py-1.5 rounded-[4px] border border-black/15 shadow-[0px_2px_8px_rgba(0,0,0,0.08)] hover:drop-shadow-[4px_4px_6px_rgba(0,0,0,0.25)] transition-all">
               <p className="text-[9px] sm:text-[11.5px] font-mono tracking-tight font-medium whitespace-nowrap">
-                {DATA.footer.copyright.replace("2026", new Date().getFullYear().toString())}
+                {DATA.footer.copyright}
               </p>
             </div>
           </div>
