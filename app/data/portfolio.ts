@@ -19,6 +19,7 @@ export interface ProjectItem {
   tags: string[];
   liveUrl?: string;
   sourceUrl?: string;
+  logo?: string;
 }
 
 export interface CompanyLogo {
@@ -211,49 +212,136 @@ export const DATA = {
   projects: {
     label: "04 / shipped",
     items: [
+
+      {
+        id: "al-balagah",
+        number: "01",
+        name: "Al-Balagah",
+        year: "2026",
+        description: `**Application:**
+A full-stack, gamified Arabic language acquisition platform tailored for Bengali and English speakers to master Classical and Quranic Arabic through its architectural root-and-pattern (Ishtiqaq & Sarf) morphology, habit-building daily sessions, interactive readers, and adaptive assessments.
+
+**Contributions:**
+- **Phased Root-Word Learning Engine:** Architected the phased engine (Phases 1–4) with daily study quotas, dynamic root-letter family derivations, and interactive cards connecting 3-letter roots to their real-world usages.
+- **Automated Assessment & Quiz Pipeline:** Built dynamic question generation (root-to-meaning, derivative identification, Arabic-to-Bengali/English) enforcing a 75% passing threshold, daily retry limits, and automated status transitions (Studied, Passed, Needs Revision).
+- **Gamification & Streak Ledger:** Designed a transaction-safe XP points ledger and timezone-aware streak tracking (UserStreak) in PostgreSQL to enforce daily consistency and eliminate double-claim exploits.
+- **Morphological Verb (Abwaab) Paradigm Engine:** Systematically modeled classical Arabic verb forms (Fataha, Nasara, Daraba, etc.) with real-time conjugation tables across Madi, Mudari, Masdar, Amr, Nahi, and participles.
+- **Interactive Dual-Language Reader:** Engineered parallel sentence-by-sentence alignment between Arabic, Bengali, and English for thematic stories and classical texts (Kutub), paired with inline vocabulary lookups.
+- **Cross-Domain Reverse-Proxy & Auth:** Solved cross-domain auth and cookie isolation by building a dedicated Next.js App Router reverse-proxy layer (/api/auth/[...all]) to bridge the frontend with the Express backend, normalizing session tokens across HTTP/HTTPS and sanitizing hop-by-hop headers.
+- **Trilingual Dictionary & Spaced Flashcards:** Built a high-performance dictionary and spaced flashcards system, indexing thousands of roots, definitions, and morphological categories with instant client-side filtering.
+- **Bidirectional Responsive UI:** Crafted a fluid, bidirectional UI using Tailwind CSS v4 and Framer Motion, resolving complex RTL/LTR layout alignments between classical Arabic calligraphy typefaces and Bengali fonts.`,
+        tags: [
+          "TypeScript",
+          "Next.js",
+          "React",
+          "Express.js",
+          "PostgreSQL",
+          "Prisma",
+          "Better Auth",
+          "Tailwind CSS",
+          "Framer Motion",
+          "Zod",
+          "Full-Stack",
+          "Gamification",
+          "EdTech",
+          "Product Work",
+        ],
+        liveUrl: "https://al-balagah.vercel.app/",
+        logo: "/site-material/PNG/al-balagah-joynal-bin-tofajjal.png",
+      },
+
       {
         id: "pagifye",
-        number: "01",
-        name: "Pagifye",
-        year: "2025",
-        description:
-          "Product engineering for a document-first web platform. Designed and shipped the real-time editor, collaboration workflows, and high-performance export pipelines.",
-        tags: ["Next.js", "TypeScript", "PostgreSQL", "AWS"],
-        liveUrl: "https://pagifye.com",
-        sourceUrl: "https://github.com/ibntofajjal",
-      },
-      {
-        id: "restify",
         number: "02",
-        name: "Restify",
-        year: "2024",
-        description:
-          "Interfaces and full-stack features built to ship fast. High-performance RESTful services, typed API client generators, and developer productivity tools.",
-        tags: ["React", "Node.js", "Tailwind CSS", "Docker"],
-        liveUrl: "https://github.com/ibntofajjal",
-        sourceUrl: "https://github.com/ibntofajjal",
+        name: "Pagifye",
+        year: "2025 – 2026",
+        description: `**Application:**
+Pagifye is a high-performance website builder and digital platform designed to streamline landing page creation, marketing funnels, and component-driven web storefronts.
+
+**Contributions:**
+- **Custom Component Library:** Architected and built a reusable Tailwind CSS component library that enforced UI/UX consistency across both the main platform and marketing site.
+- **Full Delivery Cycle:** Partnered closely with designers and frontend/backend developers throughout the full delivery cycle, writing clean, maintainable, and scalable frontend code.
+- **Responsive Architecture & Performance:** Streamlined frontend state and asset loading to ensure fast initial page loads and responsive cross-device interactions.`,
+        tags: [
+          "Product Work",
+          "Next.js",
+          "React",
+          "SaaS",
+          "Hono.js",
+          "Redis",
+          "TypeScript",
+          "Tailwind CSS",
+          "PostgreSQL",
+          "Marketing Website",
+        ],
+        liveUrl: "https://pagifye.com/",
+        logo: "",
       },
       {
-        id: "wherever-vision",
+        id: "siftr",
         number: "03",
-        name: "Wherever Vision",
-        year: "2023",
-        description:
-          "Creative digital platform and media portfolio. Built responsive media presentation galleries, asset optimization, and buttery-smooth micro-interactions.",
-        tags: ["Next.js", "TypeScript", "Prisma", "AWS"],
-        liveUrl: "https://github.com/ibntofajjal",
-        sourceUrl: "https://github.com/ibntofajjal",
+        name: "Siftr",
+        year: "2026",
+        description: `**Application:**
+A full-stack SaaS real-estate marketing platform that lets investors and property owners build targeted prospect lists, run skip-traced outreach campaigns, and send direct mail all from a single credit-powered dashboard.
+
+**Contributions:**
+- **End-to-End Type Safety:** Wired up end-to-end type safety across the API layer using Nestia for controller typing, Kubb for client codegen, and Typia for runtime validation.
+- **Direct-Mail Template Editor:** Built the visual editor using TipTap with rich text, visual editing, custom nodes and extensions, and a template library covering postcards, letters, and flyers.
+- **Billing & Subscription Engine:** Handled the full billing integration with Paddle including subscriptions, credit allocation, top-ups, webhook reconciliation, volume discounts, and coupons.
+- **GoHighLevel CRM Integration:** Integrated GoHighLevel CRM end-to-end covering the OAuth flow, contact sync, and pipeline management running through BullMQ background workers.
+- **Embeddable SDK (@sco/sdk):** Shipped an iframe-isolated React app with a class-based JavaScript API so third parties can embed the product cleanly.
+- **CI/CD & Deployment Pipeline:** Set up automated GitHub Actions workflows for staging and production using rsync deploys and PM2 for process management.
+- **Super-Admin Panel:** Built administrative dashboards covering user management, pricing config, campaign oversight, coupons, credit settings, and AI prompt management.
+- **AI Integrations:** Integrated OpenAI and AWS Bedrock for AI-powered template generation and an in-app assistant.`,
+        tags: [
+          "TypeScript",
+          "TanStack",
+          "React",
+          "Tailwind CSS",
+          "ShadCN",
+          "NestJS",
+          "MongoDB",
+          "Redis",
+          "Prisma",
+          "Paddle",
+          "GoHighLevel",
+          "OpenAI",
+          "AWS Bedrock",
+          "SaaS",
+          "Product Work",
+          "Marketing Website",
+        ],
+        liveUrl: "https://siftr.net/",
+        logo: "/site-material/PNG/siftr-joynal-bin-tofajjal.png",
       },
       {
-        id: "side-projects",
+        id: "buyerfinder",
         number: "04",
-        name: "Side projects",
-        year: "Ongoing",
-        description:
-          "A collection of open-source experiments, developer micro-tools, and UI interaction labs created while exploring new technologies.",
-        tags: ["AI agents", "Rust", "tRPC", "Figma"],
-        liveUrl: "https://github.com/ibntofajjal",
-        sourceUrl: "https://github.com/ibntofajjal",
+        name: "BuyerFinder",
+        year: "2023 – 2024",
+        description: `**Application:**
+BuyerFinder is a data-driven real estate marketing platform that automates locating cash buyers and property neighbors for targeted outreach. Leveraging large-scale property databases and Automated Valuation Models (AVM), it delivers accurate property valuations, comparable analyses, and automated direct mail campaigns for high-velocity real estate dealmakers.
+
+**Contributions:**
+- **Frontend Architecture:** Designed and built the frontend with a focus on making complex property data simple to navigate, from valuations and comparables to mailing list management.
+- **Real-Time Data Updates:** Optimized data fetching and state management to keep property information and offer data feeling instant even under heavy load.
+- **Print & Direct Mail Editor:** Built the real-time editing panel for flyers, letters, and postcards with immediate visual feedback, custom layouts, and print-ready delivery.
+- **Direct Mail Pipeline:** Wired up the frontend to backend for the direct mail flow, ensuring finalized designs are submitted, routed to right addresses, and processed without data loss.
+- **Live Preview & Persistence:** Implemented live preview and save mechanisms ensuring accurate print representation and reliable data persistence.`,
+        tags: [
+          "Vue.js",
+          "Blade",
+          "Laravel",
+          "PHP",
+          "MySQL",
+          "Redis",
+          "GoHighLevel",
+          "Product Work",
+          "Marketing Website",
+        ],
+        liveUrl: "https://buyefinder.io/",
+        logo: "/buyerfinder.jpeg",
       },
     ] as ProjectItem[],
   },

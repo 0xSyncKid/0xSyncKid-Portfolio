@@ -12,14 +12,14 @@ import ContributionSkyline, {
   generateContributions,
 } from "@/components/ui/contribution-skyline";
 import { DATA } from "@/app/data";
-import { ArrowUpRight, Flame, Sparkles, TrendingUp, Zap } from "lucide-react";
+import { ArrowUpRight, Flame, TrendingUp, Zap } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 // Fixed anchor date for deterministic SSR and static page prerender
 const ANCHOR_DATE = "2026-11-22";
 
 export const GithubContributions: React.FC = () => {
-  const [palette, setPalette] = useState<PaletteName>("forest");
+  const [palette, setPalette] = useState<PaletteName>("claude");
 
   // GitHub user profile information from centralized DATA
   const githubSocial = DATA.social.find((s) => s.id === "github");
@@ -44,7 +44,7 @@ export const GithubContributions: React.FC = () => {
   };
 
   const paletteOptions: { id: PaletteName; label: string; dot: string }[] = [
-    { id: "claude", label: "Flame", dot: "#f4430c" },
+    { id: "claude", label: "Claude", dot: "#f4430c" },
     { id: "forest", label: "Grass", dot: "#2e7d56" },
     { id: "mono", label: "Mono", dot: "#52525b" },
   ];
@@ -56,7 +56,7 @@ export const GithubContributions: React.FC = () => {
             CARD 01: MAIN 3D SKYLINE ARENA (8 COLS ON DESKTOP)
            ======================================================== */}
         <section
-          data-cursor-text="Orbit 3D"
+          data-cursor-text="Skyline"
           className="md:col-span-12 lg:col-span-8 rounded-[20px] sm:rounded-[22px] border border-black/10 dark:border-white/10 bg-[var(--card-bg)] p-5 sm:p-6 transition-all duration-200 hover:border-black/20 dark:hover:border-white/20 shadow-sm flex flex-col justify-between"
         >
           {/* Card Header */}
@@ -113,7 +113,7 @@ export const GithubContributions: React.FC = () => {
               endDate={ANCHOR_DATE}
               cardWrapper={false}
               palette={palette}
-              defaultView="3d"
+              defaultView="2d"
               orbit={true}
               showStats={false}
               className="bg-transparent"

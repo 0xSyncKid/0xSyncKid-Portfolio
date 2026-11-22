@@ -148,7 +148,7 @@ export default function Home() {
               titleSuffix="Activity"
             />
             <span className="font-mono text-[13px] sm:text-[14px] font-semibold text-[var(--claude-color,#f4430c)] select-none">
-              3D Skyline
+              Heatmap & 3D
             </span>
           </div>
         </section>
