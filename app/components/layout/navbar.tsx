@@ -8,6 +8,7 @@ import {
   User,
   Briefcase,
   Send,
+  GitCommit,
   X,
   ChevronDown,
   ArrowUpRight,
@@ -21,6 +22,7 @@ import { XTwitterIcon } from "../icons/x";
 const NAV_ICON_MAP: Record<string, typeof Sparkles> = {
   projects: Sparkles,
   skills: Terminal,
+  activity: GitCommit,
   about: User,
   experience: Briefcase,
   contact: Send,

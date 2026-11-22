@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { cn } from "@/lib/utils"
 
 /**
  * Contribution Skyline — a year of activity as a GitHub-style heat map that
@@ -235,7 +236,7 @@ export const depthOf = (c: Cam, x: number, y: number): number => x * c.sn + y * 
 export const mixRGB = (a: RGB, b: RGB, t: number): RGB => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]
 export const luminance = (c: RGB): number => (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255
 
-export type PaletteName = "github" | "halloween" | "ocean" | "ember" | "grape" | "mono"
+export type PaletteName = "github" | "halloween" | "ocean" | "ember" | "grape" | "mono" | "claude" | "forest"
 export type PaletteInput = PaletteName | string[] | { light: string[]; dark: string[] }
 
 /** Four colours per theme, lightest activity → heaviest. */
@@ -245,7 +246,9 @@ export const PALETTES: Record<PaletteName, { light: string[]; dark: string[] }> 
   ocean: { light: ["#b8e3f5", "#6ec3eb", "#2a8fd1", "#0b4f8a"], dark: ["#0c2d4a", "#12508a", "#2a88d8", "#7cc7ff"] },
   ember: { light: ["#fde2c4", "#fbad6e", "#f06b3a", "#b3261e"], dark: ["#4a1a10", "#8f2f16", "#e0572a", "#ffa46b"] },
   grape: { light: ["#e4d4fb", "#b794f4", "#805ad5", "#44337a"], dark: ["#2d1f4f", "#553c9a", "#8b5cf6", "#c4b5fd"] },
-  mono: { light: ["#d4d4d4", "#a3a3a3", "#525252", "#171717"], dark: ["#333333", "#5c5c5c", "#a3a3a3", "#fafafa"] },
+  mono: { light: ["#e4e4e7", "#a1a1aa", "#52525b", "#18181b"], dark: ["#27272a", "#52525b", "#a1a1aa", "#f4f4f5"] },
+  claude: { light: ["#ffd9ca", "#fb8c58", "#f4430c", "#a82b06"], dark: ["#4a1908", "#9a3412", "#f4430c", "#ff9d7b"] },
+  forest: { light: ["#c7e6d4", "#76b896", "#2e7d56", "#17482f"], dark: ["#143a27", "#235c3e", "#3da16e", "#a8e5c4"] },
 }
 
 export const resolvePalette = (p: PaletteInput | undefined, dark: boolean): string[] => {
@@ -289,6 +292,10 @@ export interface ContributionSkylineProps {
   /** Replaces the hint under the chart. `null` renders none. */
   footer?: React.ReactNode
   locale?: string
+  /** Whether to render an outer bordered card wrapper. Default true. */
+  cardWrapper?: boolean
+  /** Callback triggered when computed stats are ready or update. */
+  onStatsChange?: (stats: ContributionStats) => void
   /** Seed for the generated sample year. */
   seed?: number
   onCellClick?: (day: ContributionDay) => void
@@ -351,24 +358,6 @@ const quadPath = (ctx: CanvasRenderingContext2D, p: Float32Array, o: number, r: 
   ctx.closePath()
 }
 
-const GridIcon = () => (
-  <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" style={{ maxWidth: "none" }}>
-    <rect x="1.5" y="1.5" width="5.5" height="5.5" rx="1" fill="currentColor" />
-    <rect x="9" y="1.5" width="5.5" height="5.5" rx="1" fill="currentColor" />
-    <rect x="1.5" y="9" width="5.5" height="5.5" rx="1" fill="currentColor" />
-    <rect x="9" y="9" width="5.5" height="5.5" rx="1" fill="currentColor" />
-  </svg>
-)
-
-const CubeIcon = () => (
-  <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" style={{ maxWidth: "none" }}>
-    <path d="M8 1.2 14.2 4.6v6.8L8 14.8 1.8 11.4V4.6Z" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-    <path d="M1.8 4.6 8 8l6.2-3.4M8 8v6.8" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-  </svg>
-)
-
-const MUTED = "var(--color-muted-foreground, #737373)"
-
 function Stat({
   label,
   value,
@@ -389,19 +378,19 @@ function Stat({
   if (align === "stack") {
     return (
       <div className="min-w-0">
-        <div className="text-[13px] leading-tight" style={{ color: MUTED }}>
+        <div className="text-[11px] font-mono uppercase tracking-wider text-[var(--color-text-3)]">
           {label}
         </div>
         <div className="mt-1 flex items-baseline gap-1.5">
           <span
-            className="font-semibold tabular-nums transition-colors duration-500 motion-reduce:transition-none"
+            className="font-mono font-bold tabular-nums transition-colors duration-500 motion-reduce:transition-none"
             style={{ color: accent, fontSize: size, lineHeight: 1, letterSpacing: "-0.02em" }}
           >
             {value}
           </span>
-          <span className="text-[14px]">{unit}</span>
+          <span className="text-[13px] font-mono text-[var(--color-text-3)]">{unit}</span>
         </div>
-        <div className="mt-0.5 truncate text-[12px]" style={{ color: MUTED }}>
+        <div className="mt-0.5 truncate text-[11px] font-mono text-[var(--color-text-3)]">
           {sub}
         </div>
       </div>
@@ -411,25 +400,25 @@ function Stat({
     <div className="grid grid-cols-[auto_auto] items-end gap-x-2" style={{ justifyContent: align }}>
       {align === "end" ? (
         <>
-          <div className="text-right text-[13px] leading-tight" style={{ color: MUTED }}>
+          <div className="text-right text-[11px] font-mono uppercase tracking-wider text-[var(--color-text-3)]">
             {label}
           </div>
           <div />
         </>
       ) : (
-        <div className="col-span-2 text-[13px] leading-tight" style={{ color: MUTED }}>
+        <div className="col-span-2 text-[11px] font-mono uppercase tracking-wider text-[var(--color-text-3)]">
           {label}
         </div>
       )}
       <div
-        className="text-right font-semibold tabular-nums transition-colors duration-500 motion-reduce:transition-none"
+        className="text-right font-mono font-bold tabular-nums transition-colors duration-500 motion-reduce:transition-none"
         style={{ color: accent, fontSize: size, lineHeight: 0.95, letterSpacing: "-0.02em" }}
       >
         {value}
       </div>
       <div className="pb-[0.15em] leading-tight">
-        <div className="text-[15px]">{unit}</div>
-        <div className="whitespace-nowrap text-[13px]" style={{ color: MUTED }}>
+        <div className="text-[13px] font-mono text-[var(--color-text-1)]">{unit}</div>
+        <div className="whitespace-nowrap text-[11px] font-mono text-[var(--color-text-3)]">
           {sub}
         </div>
       </div>
@@ -443,7 +432,7 @@ export default function ContributionSkyline({
   view: viewProp,
   defaultView = "3d",
   onViewChange,
-  palette = "github",
+  palette = "forest",
   title,
   unit = "contribution",
   unitPlural,
@@ -454,10 +443,12 @@ export default function ContributionSkyline({
   showStats = true,
   showLegend = true,
   showToggle = true,
+  cardWrapper = true,
   footer,
   locale = "en-US",
   seed = 7,
   onCellClick,
+  onStatsChange,
   className = "",
 }: ContributionSkylineProps) {
   const endKey = endDate == null ? null : dayMs(endDate)
@@ -468,6 +459,10 @@ export default function ContributionSkyline({
     const grid = buildGrid(days, end, weekStart)
     return { ...grid, stats: computeStats(grid.cells), months: monthLabels(grid.cells, grid.weeks, locale) }
   }, [data, endKey, seed, weekStart, locale])
+
+  React.useEffect(() => {
+    onStatsChange?.(model.stats)
+  }, [model.stats, onStatsChange])
 
   const [innerView, setInnerView] = React.useState<View>(defaultView)
   const view = viewProp ?? innerView
@@ -1179,64 +1174,76 @@ export default function ContributionSkyline({
   return (
     <section
       ref={rootRef}
-      className={"relative w-full rounded-xl border p-4 font-sans sm:p-5 " + className}
+      className={cn(
+        "relative w-full font-sans",
+        cardWrapper
+          ? "rounded-[20px] sm:rounded-[22px] border border-black/10 dark:border-white/10 bg-[var(--card-bg)] p-4 sm:p-6 shadow-sm transition-all duration-200"
+          : "p-0 bg-transparent border-0 shadow-none",
+        className
+      )}
       style={{
-        background: "var(--color-background, #ffffff)",
-        color: "var(--color-foreground, #171717)",
-        borderColor: "var(--color-border, #e5e5e5)",
+        color: "var(--color-foreground, #18181b)",
       }}
     >
-      <header className="mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-        <h3 className="m-0 text-[15px] font-normal leading-snug">
-          {title ?? (
-            <>
-              <span className="font-semibold tabular-nums">{nf.format(stats.total)}</span> {noun(stats.total)} in the last year
-            </>
+      {(title !== null || showToggle) && (
+        <header className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          {title !== null && (
+            <div className="flex items-center gap-2">
+              <span className="font-mono text-[12px] text-[var(--color-text-3)] font-medium">01</span>
+              <h3 className="m-0 text-[15px] sm:text-[16px] font-semibold text-[var(--color-text-1)] tracking-tight leading-snug">
+                {title ?? (
+                  <>
+                    <span className="font-mono font-bold tabular-nums text-[var(--claude-color,#f4430c)]">{nf.format(stats.total)}</span>{" "}
+                    {noun(stats.total)} in the last year
+                  </>
+                )}
+              </h3>
+            </div>
           )}
-        </h3>
-        {showToggle && (
-          <div
-            role="group"
-            aria-label="Chart view"
-            className="relative inline-flex rounded-md border p-0.5"
-            style={{ borderColor: "var(--color-border, #e5e5e5)" }}
-          >
-            <span
-              aria-hidden="true"
-              className="absolute top-0.5 bottom-0.5 left-0.5 w-8 rounded transition-transform duration-500 motion-reduce:transition-none"
-              style={{
-                background: "var(--color-foreground, #171717)",
-                transform: is3d ? "translateX(100%)" : "translateX(0)",
-                transitionTimingFunction: ease,
-              }}
-            />
-            {(["2d", "3d"] as const).map((v) => (
-              <button
-                key={v}
-                type="button"
-                aria-pressed={view === v}
-                aria-label={v === "2d" ? "Flat heat map" : "3D skyline"}
-                title={v === "2d" ? "Flat heat map" : "3D skyline"}
-                onClick={() => setView(v)}
-                className="relative z-10 grid h-7 w-8 cursor-pointer place-items-center rounded border-0 bg-transparent p-0 transition-colors duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none"
+          {showToggle && (
+            <div
+              role="group"
+              aria-label="Chart view"
+              className="relative inline-flex rounded-full border border-black/15 dark:border-white/15 bg-black/[0.04] dark:bg-white/[0.06] p-1"
+            >
+              <span
+                aria-hidden="true"
+                className="absolute top-1 bottom-1 left-1 w-9 rounded-full bg-[#18181b] dark:bg-white transition-transform duration-500 motion-reduce:transition-none shadow-sm"
                 style={{
-                  color: view === v ? "var(--color-background, #ffffff)" : MUTED,
-                  outlineColor: "var(--color-foreground, #171717)",
+                  transform: is3d ? "translateX(100%)" : "translateX(0)",
+                  transitionTimingFunction: ease,
                 }}
-              >
-                {v === "2d" ? <GridIcon /> : <CubeIcon />}
-              </button>
-            ))}
-          </div>
-        )}
-      </header>
+              />
+              {(["2d", "3d"] as const).map((v) => (
+                <button
+                  key={v}
+                  type="button"
+                  aria-pressed={view === v}
+                  aria-label={v === "2d" ? "Flat heat map" : "3D skyline"}
+                  title={v === "2d" ? "Flat heat map" : "3D skyline"}
+                  onClick={() => setView(v)}
+                  data-cursor-text={v === "2d" ? "2D Map" : "3D Orbit"}
+                  className={cn(
+                    "relative z-10 grid h-7 w-9 cursor-pointer place-items-center rounded-full text-[12px] font-mono font-semibold transition-colors duration-500 select-none",
+                    view === v
+                      ? "text-white dark:text-[#18181b]"
+                      : "text-[var(--color-text-3)] hover:text-[var(--color-text-1)]"
+                  )}
+                >
+                  {v === "2d" ? "2D" : "3D"}
+                </button>
+              ))}
+            </div>
+          )}
+        </header>
+      )}
 
-      <div className="relative rounded-lg border" style={{ borderColor: "var(--color-border, #e5e5e5)" }}>
+      <div className="relative rounded-[16px] sm:rounded-[18px] border border-black/10 dark:border-white/10 bg-black/[0.015] dark:bg-white/[0.02] overflow-hidden">
         <div className="relative px-3 pt-3 sm:px-4 sm:pt-4">
           <div
             ref={stageRef}
-            className="relative w-full overflow-hidden rounded-md outline-offset-4 has-[:focus-visible]:outline-2"
-            style={{ height: 150, outlineColor: "var(--color-foreground, #171717)" }}
+            className="relative w-full overflow-hidden rounded-[12px] outline-offset-4 has-[:focus-visible]:outline-2"
+            style={{ height: 160, outlineColor: "var(--color-foreground, #18181b)" }}
           >
             <canvas
               ref={canvasRef}
@@ -1254,7 +1261,7 @@ export default function ContributionSkyline({
               <>
                 <div
                   aria-hidden={!is3d}
-                  className="pointer-events-none absolute top-1 right-1 flex flex-col items-end gap-5 transition-[opacity,transform] motion-reduce:transition-none"
+                  className="pointer-events-none absolute top-2 right-2 flex flex-col items-end gap-4 transition-[opacity,transform] motion-reduce:transition-none"
                   style={{
                     opacity: is3d ? 1 : 0,
                     transform: is3d ? "translateY(0)" : "translateY(-10px)",
@@ -1268,7 +1275,7 @@ export default function ContributionSkyline({
                 </div>
                 <div
                   aria-hidden={!is3d}
-                  className="pointer-events-none absolute bottom-1 left-1 flex flex-col items-start gap-5 transition-[opacity,transform] motion-reduce:transition-none"
+                  className="pointer-events-none absolute bottom-2 left-2 flex flex-col items-start gap-4 transition-[opacity,transform] motion-reduce:transition-none"
                   style={{
                     opacity: is3d ? 1 : 0,
                     transform: is3d ? "translateY(0)" : "translateY(10px)",
@@ -1288,22 +1295,20 @@ export default function ContributionSkyline({
             ref={tipRef}
             role="tooltip"
             aria-hidden={active < 0}
-            className="pointer-events-none absolute top-3 left-3 z-20 whitespace-nowrap rounded-md px-2.5 py-1.5 text-[12px] leading-none shadow-lg transition-opacity duration-150 sm:top-4 sm:left-4 motion-reduce:transition-none"
+            className="pointer-events-none absolute top-3 left-3 z-20 whitespace-nowrap rounded-[8px] border border-black/15 bg-[#18181b] px-3 py-1.5 text-[12px] font-mono text-white leading-none shadow-[0_4px_16px_rgba(0,0,0,0.25)] transition-opacity duration-150 sm:top-4 sm:left-4 motion-reduce:transition-none"
             style={{
               opacity: active >= 0 ? 1 : 0,
-              background: "var(--color-foreground, #171717)",
-              color: "var(--color-background, #ffffff)",
             }}
           >
             {active >= 0 && model.cells[active] ? (
               <>
-                <strong className="font-semibold">
+                <strong className="font-semibold text-[var(--claude-color,#f4430c)]">
                   {model.cells[active].count ? nf.format(model.cells[active].count) + " " + noun(model.cells[active].count) : "No " + plural}
                 </strong>
-                <span className="opacity-75"> on {dfy.format(dayMs(model.cells[active].date))}</span>
+                <span className="opacity-80 text-white/90"> on {dfy.format(dayMs(model.cells[active].date))}</span>
               </>
             ) : (
-              " "
+              " "
             )}
             <span
               aria-hidden="true"
@@ -1313,7 +1318,7 @@ export default function ContributionSkyline({
                 marginLeft: -5,
                 borderLeft: "5px solid transparent",
                 borderRight: "5px solid transparent",
-                borderTop: "5px solid var(--color-foreground, #171717)",
+                borderTop: "5px solid #18181b",
               }}
             />
           </div>
@@ -1331,7 +1336,7 @@ export default function ContributionSkyline({
             }}
           >
             <div className="min-h-0 overflow-hidden">
-              <div className="grid grid-cols-2 gap-x-4 gap-y-4 px-3 pt-4 pb-1 sm:px-4 md:grid-cols-4">
+              <div className="grid grid-cols-2 gap-x-4 gap-y-4 px-3 pt-4 pb-2 sm:px-4 md:grid-cols-4 border-t border-black/[0.06] dark:border-white/[0.08]">
                 {statBlocks.map((b) => (
                   <Stat key={b.label} {...b} accent={theme.accent} size={28} align="stack" />
                 ))}
@@ -1340,9 +1345,9 @@ export default function ContributionSkyline({
           </div>
         )}
 
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-3 pt-3 pb-3 text-[12px] sm:px-4" style={{ color: MUTED }}>
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-black/[0.06] dark:border-white/[0.08] px-3.5 py-3 text-[12px] font-mono text-[var(--color-text-3)] sm:px-4">
           {footer === undefined ? (
-            <span className="relative grid flex-1">
+            <span className="relative grid flex-1 text-[12px]">
               {hints.map((h) => (
                 <span
                   key={h}
@@ -1358,8 +1363,8 @@ export default function ContributionSkyline({
             <span className="flex-1">{footer}</span>
           )}
           {showLegend && (
-            <div className="flex items-center gap-1.5" onMouseLeave={() => setLegendLevel(-1)}>
-              <span className="mr-0.5">Less</span>
+            <div className="flex items-center gap-1.5 select-none" onMouseLeave={() => setLegendLevel(-1)}>
+              <span className="mr-0.5 text-[11px] uppercase tracking-wider text-[var(--color-text-3)]">Less</span>
               {theme.swatches.map((c, i) => (
                 <button
                   key={i}
@@ -1371,15 +1376,15 @@ export default function ContributionSkyline({
                   onFocus={() => setLegendLevel(i)}
                   onBlur={() => setLegendLevel(-1)}
                   onClick={() => setLegendLevel((l) => (l === i ? -1 : i))}
-                  className="h-[11px] w-[11px] cursor-pointer rounded-[2px] border-0 p-0 transition-[background-color,transform] duration-500 hover:scale-125 focus-visible:outline-2 focus-visible:outline-offset-1 motion-reduce:transition-none"
+                  className="h-[12px] w-[12px] cursor-pointer rounded-[3px] border-0 p-0 transition-transform duration-300 hover:scale-125 focus-visible:outline-2 focus-visible:outline-offset-1 motion-reduce:transition-none"
                   style={{
                     background: c,
-                    outlineColor: "var(--color-foreground, #171717)",
-                    boxShadow: "inset 0 0 0 1px rgba(127,127,127,0.12)",
+                    outlineColor: "var(--color-foreground, #18181b)",
+                    boxShadow: "inset 0 0 0 1px rgba(0,0,0,0.1)",
                   }}
                 />
               ))}
-              <span className="ml-0.5">More</span>
+              <span className="ml-0.5 text-[11px] uppercase tracking-wider text-[var(--color-text-3)]">More</span>
             </div>
           )}
         </div>

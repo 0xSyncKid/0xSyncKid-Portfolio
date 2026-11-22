@@ -141,14 +141,14 @@ export default function Home() {
         >
           <div className="flex items-center justify-between">
             <SectionHeader
-              eyebrow="OPEN SOURCE & ACTIVITY"
-              titlePrefix="GitHub"
+              eyebrow="CONSISTENCY & ACTIVITY"
+              titlePrefix="Code"
               icon="/site-material/PNG/grass-1.png"
               iconAlt="GitHub Skyline Activity"
-              titleSuffix="Skyline"
+              titleSuffix="Activity"
             />
             <span className="font-mono text-[13px] sm:text-[14px] font-semibold text-[var(--claude-color,#f4430c)] select-none">
-              3D Heatmap
+              3D Skyline
             </span>
           </div>
         </section>
