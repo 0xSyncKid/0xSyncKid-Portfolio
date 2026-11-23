@@ -4,33 +4,36 @@ import React from "react";
 import { cn } from "@/lib/utils";
 import { DATA } from "@/app/data";
 
-const TOOLKIT_DATA = DATA.toolkit;
-const EXPLORING_ITEMS = DATA.toolkit.exploring;
-const MARQUEE_TECH_NAMES = DATA.toolkit.marquee;
+interface SkillsProps {
+  toolkit?: typeof DATA.toolkit;
+}
 
-export const Skills: React.FC = () => {
+export const Skills: React.FC<SkillsProps> = ({ toolkit = DATA.toolkit }) => {
+  const TOOLKIT_DATA = toolkit;
+  const EXPLORING_ITEMS = toolkit.exploring;
+  const MARQUEE_TECH_NAMES = toolkit.marquee;
   return (
     <div className="content-container border-l border-r border-black/20">
       <div className="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 py-6 sm:py-8">
-        {/* 01. FRONTEND */}
+        {/* 01. LANGUAGES */}
         <section
-          data-cursor-text="Frontend"
-          className="md:col-span-6 rounded-[20px] sm:rounded-[22px] border border-black/10 dark:border-white/10 bg-[var(--card-bg)] p-5 sm:p-6 transition-all duration-200 hover:border-black/20 dark:hover:border-white/20"
+          data-cursor-text="Languages"
+          className="md:col-span-5 rounded-[20px] sm:rounded-[22px] border border-black/10 dark:border-white/10 bg-[var(--card-bg)] p-5 sm:p-6 transition-all duration-200 hover:border-black/20 dark:hover:border-white/20"
         >
           <div className="flex items-center gap-2 mb-4">
             <span className="font-mono text-[12px] text-[var(--color-text-3)] font-medium">
-              {TOOLKIT_DATA.frontend.number}
+              {TOOLKIT_DATA.languages.number}
             </span>
             <span className="text-[16px] select-none" aria-hidden="true">
-              {TOOLKIT_DATA.frontend.icon}
+              {TOOLKIT_DATA.languages.icon}
             </span>
             <h3 className="text-[16px] sm:text-[17px] font-semibold text-[var(--color-text-1)] tracking-tight">
-              {TOOLKIT_DATA.frontend.title}
+              {TOOLKIT_DATA.languages.title}
             </h3>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            {TOOLKIT_DATA.frontend.items.map((item) => (
+            {TOOLKIT_DATA.languages.items.map((item) => (
               <span
                 key={item.name}
                 data-cursor-text={item.isDailyDriver ? "Daily driver" : item.name}
@@ -47,25 +50,95 @@ export const Skills: React.FC = () => {
           </div>
         </section>
 
-        {/* 02. BACKEND */}
+        {/* 02. FRAMEWORKS & RUNTIMES */}
         <section
-          data-cursor-text="Backend"
-          className="md:col-span-6 rounded-[20px] sm:rounded-[22px] border border-black/10 dark:border-white/10 bg-[var(--card-bg)] p-5 sm:p-6 transition-all duration-200 hover:border-black/20 dark:hover:border-white/20"
+          data-cursor-text="Frameworks"
+          className="md:col-span-7 rounded-[20px] sm:rounded-[22px] border border-black/10 dark:border-white/10 bg-[var(--card-bg)] p-5 sm:p-6 transition-all duration-200 hover:border-black/20 dark:hover:border-white/20"
         >
           <div className="flex items-center gap-2 mb-4">
             <span className="font-mono text-[12px] text-[var(--color-text-3)] font-medium">
-              {TOOLKIT_DATA.backend.number}
+              {TOOLKIT_DATA.frameworks.number}
             </span>
             <span className="text-[16px] select-none" aria-hidden="true">
-              {TOOLKIT_DATA.backend.icon}
+              {TOOLKIT_DATA.frameworks.icon}
             </span>
             <h3 className="text-[16px] sm:text-[17px] font-semibold text-[var(--color-text-1)] tracking-tight">
-              {TOOLKIT_DATA.backend.title}
+              {TOOLKIT_DATA.frameworks.title}
             </h3>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            {TOOLKIT_DATA.backend.items.map((item) => (
+            {TOOLKIT_DATA.frameworks.items.map((item) => (
+              <span
+                key={item.name}
+                data-cursor-text={item.isDailyDriver ? "Daily driver" : item.name}
+                className={cn(
+                  "px-3.5 py-1.5 rounded-full text-[13px] select-none transition-transform hover:scale-105",
+                  item.isDailyDriver
+                    ? "bg-[#18181b] text-white dark:bg-white dark:text-[#18181b] font-semibold shadow-sm"
+                    : "bg-transparent border border-black/15 dark:border-white/15 text-[var(--color-text-3)] hover:text-[var(--color-text-1)] hover:border-black/30 dark:hover:border-white/30 font-medium"
+                )}
+              >
+                {item.name}
+              </span>
+            ))}
+          </div>
+        </section>
+
+        {/* 03. DATABASES */}
+        <section
+          data-cursor-text="Databases"
+          className="md:col-span-5 rounded-[20px] sm:rounded-[22px] border border-black/10 dark:border-white/10 bg-[var(--card-bg)] p-5 sm:p-6 transition-all duration-200 hover:border-black/20 dark:hover:border-white/20"
+        >
+          <div className="flex items-center gap-2 mb-4">
+            <span className="font-mono text-[12px] text-[var(--color-text-3)] font-medium">
+              {TOOLKIT_DATA.databases.number}
+            </span>
+            <span className="text-[16px] select-none" aria-hidden="true">
+              {TOOLKIT_DATA.databases.icon}
+            </span>
+            <h3 className="text-[16px] sm:text-[17px] font-semibold text-[var(--color-text-1)] tracking-tight">
+              {TOOLKIT_DATA.databases.title}
+            </h3>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            {TOOLKIT_DATA.databases.items.map((item) => (
+              <span
+                key={item.name}
+                data-cursor-text={item.isDailyDriver ? "Daily driver" : item.name}
+                className={cn(
+                  "px-3.5 py-1.5 rounded-full text-[13px] select-none transition-transform hover:scale-105",
+                  item.isDailyDriver
+                    ? "bg-[#18181b] text-white dark:bg-white dark:text-[#18181b] font-semibold shadow-sm"
+                    : "bg-transparent border border-black/15 dark:border-white/15 text-[var(--color-text-3)] hover:text-[var(--color-text-1)] hover:border-black/30 dark:hover:border-white/30 font-medium"
+                )}
+              >
+                {item.name}
+              </span>
+            ))}
+          </div>
+        </section>
+
+        {/* 04. ORM & ODM */}
+        <section
+          data-cursor-text="ORM & ODM"
+          className="md:col-span-4 rounded-[20px] sm:rounded-[22px] border border-black/10 dark:border-white/10 bg-[var(--card-bg)] p-5 sm:p-6 transition-all duration-200 hover:border-black/20 dark:hover:border-white/20"
+        >
+          <div className="flex items-center gap-2 mb-4">
+            <span className="font-mono text-[12px] text-[var(--color-text-3)] font-medium">
+              {TOOLKIT_DATA.orm.number}
+            </span>
+            <span className="text-[16px] select-none" aria-hidden="true">
+              {TOOLKIT_DATA.orm.icon}
+            </span>
+            <h3 className="text-[16px] sm:text-[17px] font-semibold text-[var(--color-text-1)] tracking-tight">
+              {TOOLKIT_DATA.orm.title}
+            </h3>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            {TOOLKIT_DATA.orm.items.map((item) => (
               <span
                 key={item.name}
                 data-cursor-text={item.isDailyDriver ? "Daily driver" : item.name}
@@ -88,40 +161,40 @@ export const Skills: React.FC = () => {
           className="md:col-span-3 rounded-[20px] sm:rounded-[22px] bg-[var(--claude-color,#f4430c)] p-5 sm:p-6 flex flex-col justify-between text-white shadow-sm transition-transform duration-200 hover:-translate-y-0.5 select-none min-h-[140px]"
         >
           <span className="text-[44px] sm:text-[50px] font-bold tracking-tight leading-none">
-            4+
+            {TOOLKIT_DATA.experience.number}
           </span>
           <span className="text-white/95 text-[14px] sm:text-[15px] font-medium leading-snug mt-3">
-            years shipping real products
+            {TOOLKIT_DATA.experience.label}
           </span>
         </div>
 
-        {/* 03. CLOUD & INFRA */}
+        {/* 05. INFRASTRUCTURE */}
         <section
-          data-cursor-text="Cloud & Infra"
+          data-cursor-text="Infrastructure"
           className="md:col-span-6 rounded-[20px] sm:rounded-[22px] border border-black/10 dark:border-white/10 bg-[var(--secondary)] p-5 sm:p-6 transition-all duration-200 hover:border-black/20 dark:hover:border-white/20"
         >
           <div className="flex items-center gap-2 mb-4">
             <span className="font-mono text-[12px] text-[var(--color-text-3)] font-medium">
-              {TOOLKIT_DATA.cloud.number}
+              {TOOLKIT_DATA.infrastructure.number}
             </span>
             <span className="text-[16px] select-none" aria-hidden="true">
-              {TOOLKIT_DATA.cloud.icon}
+              {TOOLKIT_DATA.infrastructure.icon}
             </span>
             <h3 className="text-[16px] sm:text-[17px] font-semibold text-white tracking-tight">
-              {TOOLKIT_DATA.cloud.title}
+              {TOOLKIT_DATA.infrastructure.title}
             </h3>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            {TOOLKIT_DATA.cloud.items.map((item) => (
+            {TOOLKIT_DATA.infrastructure.items.map((item) => (
               <span
                 key={item.name}
                 data-cursor-text={item.isDailyDriver ? "Daily driver" : item.name}
                 className={cn(
                   "px-3.5 py-1.5 rounded-full text-[13px] select-none transition-transform hover:scale-105",
                   item.isDailyDriver
-                    ? "bg-[#18181b] text-white dark:bg-white dark:text-[#18181b] font-semibold shadow-sm"
-                    : "bg-transparent border border-white/15 text-white font-medium"
+                    ? "bg-white text-[#18181b] font-semibold shadow-sm"
+                    : "bg-transparent border border-white/20 text-white font-medium"
                 )}
               >
                 {item.name}
@@ -130,32 +203,32 @@ export const Skills: React.FC = () => {
           </div>
         </section>
 
-        {/* 04. DESIGN */}
+        {/* 06. TOOLS & DESIGN */}
         <section
-          data-cursor-text="Design"
-          className="md:col-span-3 rounded-[20px] sm:rounded-[22px] border border-black/10 dark:border-white/10 bg-[var(--card-bg)] p-5 sm:p-6 transition-all duration-200 hover:border-black/20 dark:hover:border-white/20"
+          data-cursor-text="Tools & Design"
+          className="md:col-span-6 rounded-[20px] sm:rounded-[22px] border border-black/10 dark:border-white/10 bg-[var(--card-bg)] p-5 sm:p-6 transition-all duration-200 hover:border-black/20 dark:hover:border-white/20"
         >
           <div className="flex items-center gap-2 mb-4">
             <span className="font-mono text-[12px] text-[var(--color-text-3)] font-medium">
-              {TOOLKIT_DATA.design.number}
+              {TOOLKIT_DATA.tools.number}
             </span>
             <span className="text-[16px] select-none" aria-hidden="true">
-              {TOOLKIT_DATA.design.icon}
+              {TOOLKIT_DATA.tools.icon}
             </span>
             <h3 className="text-[16px] sm:text-[17px] font-semibold text-[var(--color-text-1)] tracking-tight">
-              {TOOLKIT_DATA.design.title}
+              {TOOLKIT_DATA.tools.title}
             </h3>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            {TOOLKIT_DATA.design.items.map((item) => (
+            {TOOLKIT_DATA.tools.items.map((item) => (
               <span
                 key={item.name}
                 data-cursor-text={item.isDailyDriver ? "Daily driver" : item.name}
                 className={cn(
                   "px-3.5 py-1.5 rounded-full text-[13px] select-none transition-transform hover:scale-105",
                   item.isDailyDriver
-                    ? "bg-[var(--secondary)] text-white dark:bg-white dark:text-[#18181b] font-semibold shadow-sm"
+                    ? "bg-[#18181b] text-white dark:bg-white dark:text-[#18181b] font-semibold shadow-sm"
                     : "bg-transparent border border-black/15 dark:border-white/15 text-[var(--color-text-3)] hover:text-[var(--color-text-1)] hover:border-black/30 dark:hover:border-white/30 font-medium"
                 )}
               >

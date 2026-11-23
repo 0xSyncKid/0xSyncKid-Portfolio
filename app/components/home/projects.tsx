@@ -21,6 +21,173 @@ export interface ProjectItem {
 
 export const PROJECTS_DATA = DATA.projects.items;
 
+interface BannerTheme {
+  bgClass: string;
+  gradient: string;
+  innerBorderColor: string;
+  badgeBorderColor: string;
+  pattern: {
+    backgroundImage: string;
+    backgroundSize: string;
+    backgroundPosition?: string;
+    opacity?: number;
+  };
+  renderLogo: (project: ProjectItem) => React.ReactNode;
+}
+
+const DEFAULT_THEME: BannerTheme = {
+  bgClass: "bg-[#1a6e45] dark:bg-[#145334]",
+  gradient: "linear-gradient(135deg, #1a6e45 0%, #145334 100%)",
+  innerBorderColor: "border-white/20",
+  badgeBorderColor: "border-white/20",
+  pattern: {
+    backgroundImage:
+      "linear-gradient(to right, rgba(255,255,255,0.4) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.4) 1px, transparent 1px)",
+    backgroundSize: "24px 24px",
+    opacity: 0.25,
+  },
+  renderLogo: (project) =>
+    project.logo ? (
+      <div className="relative h-12 sm:h-14 w-44 sm:w-56 select-none">
+        <Image
+          src={project.logo}
+          alt={project.name}
+          fill
+          className="object-contain brightness-0 invert drop-shadow-md"
+        />
+      </div>
+    ) : (
+      <span className="text-white font-bold text-[28px] sm:text-[36px] tracking-tight drop-shadow-md select-none">
+        {project.name}
+      </span>
+    ),
+};
+
+const PROJECT_THEMES: Record<string, BannerTheme> = {
+  "al-balagah": {
+    bgClass: "bg-[#06422b] dark:bg-[#04281a]",
+    gradient: "linear-gradient(135deg, #09593a 0%, #06422b 50%, #032b1c 100%)",
+    innerBorderColor: "border-emerald-400/30",
+    badgeBorderColor: "border-emerald-500/25",
+    pattern: {
+      backgroundImage: `
+        linear-gradient(45deg, rgba(254, 230, 132, 0.12) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(254, 230, 132, 0.12) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(254, 230, 132, 0.12) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(254, 230, 132, 0.12) 75%)
+      `,
+      backgroundSize: "28px 28px",
+      backgroundPosition: "0 0, 0 14px, 14px -14px, -14px 0px",
+      opacity: 0.85,
+    },
+    renderLogo: (project) => (
+      <div className="flex items-center gap-3.5 sm:gap-4 select-none">
+        <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-[14px] overflow-hidden shadow-lg border border-white/25 shrink-0 bg-[#006A45]">
+          <Image
+            src={project.logo || "/site-material/PNG/balagah-icon.svg"}
+            alt={project.name}
+            fill
+            className="object-contain"
+          />
+        </div>
+        <div className="flex flex-col text-left">
+          <span className="text-white font-bold text-[24px] sm:text-[30px] tracking-tight leading-none drop-shadow-md">
+            {project.name}
+          </span>
+          <span className="text-emerald-200/90 text-[11px] sm:text-[12px] font-medium tracking-wide mt-1">
+            Classical & Quranic Arabic
+          </span>
+        </div>
+      </div>
+    ),
+  },
+
+  pagifye: {
+    bgClass: "bg-[#1e1b4b] dark:bg-[#121035]",
+    gradient: "linear-gradient(135deg, #2e1065 0%, #1e1b4b 60%, #0f172a 100%)",
+    innerBorderColor: "border-indigo-400/25",
+    badgeBorderColor: "border-indigo-400/30",
+    pattern: {
+      backgroundImage: `
+        radial-gradient(rgba(196, 181, 253, 0.4) 1.5px, transparent 1.5px),
+        linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px)
+      `,
+      backgroundSize: "20px 20px, 40px 40px, 40px 40px",
+      opacity: 0.8,
+    },
+    renderLogo: (project) => (
+      <div className="relative h-11 sm:h-13 w-44 sm:w-52 select-none">
+        <Image
+          src={
+            project.logo ||
+            "/site-material/PNG/pagifye-joynal-bin-tofajjal.png"
+          }
+          alt={project.name}
+          fill
+          className="object-contain brightness-0 invert drop-shadow-md"
+        />
+      </div>
+    ),
+  },
+
+  siftr: {
+    bgClass: "bg-[#1c1917] dark:bg-[#121110]",
+    gradient: "linear-gradient(135deg, #292524 0%, #1c1917 60%, #0c0a09 100%)",
+    innerBorderColor: "border-amber-500/25",
+    badgeBorderColor: "border-amber-500/30",
+    pattern: {
+      backgroundImage: `
+        linear-gradient(to right, rgba(244, 67, 12, 0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(244, 67, 12, 0.22) 1px, transparent 1px),
+        linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px)
+      `,
+      backgroundSize: "60px 60px, 60px 60px, 15px 15px, 15px 15px",
+      opacity: 0.85,
+    },
+    renderLogo: (project) => (
+      <div className="relative h-12 sm:h-14 w-44 sm:w-56 select-none">
+        <Image
+          src={
+            project.logo || "/site-material/PNG/siftr-joynal-bin-tofajjal.png"
+          }
+          alt={project.name}
+          fill
+          className="object-contain brightness-0 invert drop-shadow-md"
+        />
+      </div>
+    ),
+  },
+
+  buyerfinder: {
+    bgClass: "bg-[#091124] dark:bg-[#050a16]",
+    gradient: "linear-gradient(135deg, #0e1e4a 0%, #091124 55%, #030713 100%)",
+    innerBorderColor: "border-sky-400/25",
+    badgeBorderColor: "border-sky-400/30",
+    pattern: {
+      backgroundImage: `
+        radial-gradient(circle at center, rgba(56, 189, 248, 0.25) 0%, transparent 70%),
+        repeating-radial-gradient(circle at center, rgba(56, 189, 248, 0.14) 0, rgba(56, 189, 248, 0.14) 1px, transparent 2px, transparent 24px),
+        linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px)
+      `,
+      backgroundSize: "100% 100%, 100% 100%, 28px 28px, 28px 28px",
+      opacity: 0.9,
+    },
+    renderLogo: (project) => (
+      <div className="relative h-11 sm:h-13 w-48 sm:w-60 select-none">
+        <Image
+          src={project.logo || "/site-material/PNG/BuyerFinder.svg"}
+          alt={project.name}
+          fill
+          className="object-contain brightness-0 invert drop-shadow-md"
+        />
+      </div>
+    ),
+  },
+};
+
 const renderDescription = (description: string) => {
   if (!description.includes("**") && !description.includes("- ")) {
     return (
@@ -68,13 +235,23 @@ const renderDescription = (description: string) => {
       return;
     }
 
-    if (trimmed.startsWith("- ")) {
-      bulletGroup.push(trimmed.slice(2));
+    if (
+      trimmed.startsWith("- ") ||
+      trimmed.startsWith("• ") ||
+      trimmed.startsWith("* ")
+    ) {
+      bulletGroup.push(trimmed.replace(/^[-•*]\s+/, ""));
     } else {
       flushBullets(`flush-pre-${index}`);
-      const isHeading = trimmed.startsWith("**") && trimmed.endsWith("**");
+      const cleanHeading = trimmed.replace(/^\*\*|\*\*$/g, "").replace(/:$/, "").trim();
+      const isHeading =
+        (trimmed.startsWith("**") && trimmed.endsWith("**")) ||
+        cleanHeading.toLowerCase() === "contributions" ||
+        cleanHeading.toLowerCase() === "application" ||
+        cleanHeading.toLowerCase() === "overview";
+
       if (isHeading) {
-        const rawHeading = trimmed.slice(2, -2).replace(/:$/, "").trim();
+        const rawHeading = cleanHeading;
         const isApp =
           rawHeading.toLowerCase().includes("application") ||
           rawHeading.toLowerCase().includes("overview");
@@ -132,7 +309,13 @@ const renderDescription = (description: string) => {
   return <div className="flex flex-col">{nodes}</div>;
 };
 
-export const Projects: React.FC = () => {
+interface ProjectsProps {
+  items?: ProjectItem[];
+}
+
+export const Projects: React.FC<ProjectsProps> = ({
+  items = PROJECTS_DATA,
+}) => {
   const [openId, setOpenId] = useState<string | null>("talk4now");
 
   const toggle = (id: string) => {
@@ -141,7 +324,7 @@ export const Projects: React.FC = () => {
 
   return (
     <div className="content-container border-l border-r border-black/20 divide-y divide-black/10 dark:divide-white/10">
-      {PROJECTS_DATA.map((project) => {
+      {items.map((project) => {
         const isOpen = openId === project.id;
 
         return (
@@ -193,45 +376,50 @@ export const Projects: React.FC = () => {
               )}
             >
               <div className="overflow-hidden">
-                {/* GREEN CUTTING MAT BANNER */}
-                <div className="relative w-full h-[150px] sm:h-[200px] md:h-[220px] rounded-[16px] sm:rounded-[20px] bg-[#1a6e45] dark:bg-[#145334] overflow-hidden flex items-center justify-center border border-black/15 dark:border-white/10 shadow-inner select-none">
-                  {/* Cutting mat grid pattern */}
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 opacity-25 pointer-events-none"
-                    style={{
-                      backgroundImage:
-                        "linear-gradient(to right, rgba(255,255,255,0.4) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.4) 1px, transparent 1px)",
-                      backgroundSize: "24px 24px",
-                    }}
-                  />
-                  {/* Inner border margin line */}
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-3 rounded-[10px] border border-white/20 pointer-events-none"
-                  />
+                {/* PROJECT BRAND BANNER */}
+                {(() => {
+                  const theme = PROJECT_THEMES[project.id] || DEFAULT_THEME;
+                  return (
+                    <div
+                      className={cn(
+                        "relative w-full h-[150px] sm:h-[200px] md:h-[220px] rounded-[16px] sm:rounded-[20px] overflow-hidden flex items-center justify-center border shadow-inner select-none transition-all",
+                        theme.bgClass,
+                        theme.badgeBorderColor
+                      )}
+                      style={{ background: theme.gradient }}
+                    >
+                      {/* Custom Project Pattern */}
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 pointer-events-none"
+                        style={{
+                          backgroundImage: theme.pattern.backgroundImage,
+                          backgroundSize: theme.pattern.backgroundSize,
+                          backgroundPosition:
+                            theme.pattern.backgroundPosition || "0 0",
+                          opacity: theme.pattern.opacity ?? 0.8,
+                        }}
+                      />
 
-                  {/* Centered Project Banner Content */}
-                  <div className="relative z-10 flex flex-col items-center justify-center gap-2 px-4 text-center">
-                    {project.logo && (project.logo.endsWith(".png") || project.logo.startsWith("/site-material")) ? (
-                      <div className="relative h-12 sm:h-14 w-44 sm:w-56">
-                        <Image
-                          src={project.logo}
-                          alt={project.name}
-                          fill
-                          className="object-contain brightness-0 invert drop-shadow-md"
-                        />
+                      {/* Inner border margin line */}
+                      <div
+                        aria-hidden="true"
+                        className={cn(
+                          "absolute inset-3 rounded-[10px] border pointer-events-none",
+                          theme.innerBorderColor
+                        )}
+                      />
+
+                      {/* Centered Project Banner Content */}
+                      <div className="relative z-10 flex flex-col items-center justify-center gap-2.5 px-4 text-center">
+                        {theme.renderLogo(project)}
+                        <span className="font-mono text-[12px] sm:text-[13px] text-white/80 font-medium tracking-wide">
+                          {project.year}
+                        </span>
                       </div>
-                    ) : (
-                      <span className="text-white font-bold text-[28px] sm:text-[36px] tracking-tight drop-shadow-md select-none">
-                        {project.name}
-                      </span>
-                    )}
-                    <span className="font-mono text-[12px] sm:text-[13px] text-white/80 font-medium tracking-wide">
-                      {project.year}
-                    </span>
-                  </div>
-                </div>
+                    </div>
+                  );
+                })()}
 
                 {/* DESCRIPTION CARD */}
                 <div className="mt-5 mb-5 p-5 sm:p-6 rounded-[18px] bg-white/80 dark:bg-white/[0.03] border border-black/8 dark:border-white/10 shadow-[0_2px_12px_rgba(0,0,0,0.03)]">

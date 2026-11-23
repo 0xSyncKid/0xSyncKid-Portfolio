@@ -140,53 +140,75 @@ export const DATA = {
     ] as BentoToolkitItem[],
   },
 
+  skills: {
+    language: ["Go", "TypeScript", "JavaScript"],
+    framework: ["React", "Next.js", "TanStack", "Node.js", "Express", "Nestjs"],
+    infrastructure: ["Kubernetes", "Docker"],
+    database: ["PostgreSQL", "MongoDB", "Redis"],
+    "orm/odm": ["Prisma", "Mongoose"],
+    tools: ["Git", "GitHub", "Postman", "Figma"],
+  },
+
   toolkit: {
-    frontend: {
+    languages: {
       number: "01",
-      title: "Frontend",
-      icon: "🎨",
+      title: "Languages",
+      icon: "⚡",
       items: [
+        { name: "Go", isDailyDriver: true },
         { name: "TypeScript", isDailyDriver: true },
-        { name: "Next.js", isDailyDriver: true },
-        { name: "tanStack", isDailyDriver: true },
-        { name: "React", isDailyDriver: true },
-        { name: "Tailwind", isDailyDriver: true },
-        { name: "Framer Motion", isDailyDriver: false },
-        { name: "Zustand", isDailyDriver: false },
+        { name: "JavaScript", isDailyDriver: true },
       ],
     } as ToolkitGroup,
-    backend: {
+    frameworks: {
       number: "02",
-      title: "Backend",
-      icon: "⚙️",
+      title: "Frameworks & Runtimes",
+      icon: "🛠️",
       items: [
+        { name: "React", isDailyDriver: true },
+        { name: "Next.js", isDailyDriver: true },
+        { name: "TanStack", isDailyDriver: true },
         { name: "Node.js", isDailyDriver: true },
-        { name: "Golang", isDailyDriver: true },
-        { name: "PostgreSQL", isDailyDriver: true },
-        { name: "Prisma", isDailyDriver: true },
-        { name: "Mongodb", isDailyDriver: false },
-        { name: "tRPC", isDailyDriver: false },
-        { name: "Redis", isDailyDriver: false },
-        { name: "REST", isDailyDriver: false },
+        { name: "Express", isDailyDriver: true },
+        { name: "Nestjs", isDailyDriver: true },
       ],
     } as ToolkitGroup,
-    cloud: {
+    databases: {
       number: "03",
-      title: "Cloud & Infra",
+      title: "Databases",
+      icon: "🗄️",
+      items: [
+        { name: "PostgreSQL", isDailyDriver: true },
+        { name: "MongoDB", isDailyDriver: true },
+        { name: "Redis", isDailyDriver: true },
+      ],
+    } as ToolkitGroup,
+    orm: {
+      number: "04",
+      title: "ORM / ODM",
+      icon: "🔗",
+      items: [
+        { name: "Prisma", isDailyDriver: true },
+        { name: "Mongoose", isDailyDriver: false },
+      ],
+    } as ToolkitGroup,
+    infrastructure: {
+      number: "05",
+      title: "Infrastructure",
       icon: "☁️",
       items: [
-        { name: "AWS", isDailyDriver: false },
-        { name: "Docker", isDailyDriver: false },
-        { name: "Vercel", isDailyDriver: false },
-        { name: "CI/CD", isDailyDriver: false },
+        { name: "Docker", isDailyDriver: true },
+        { name: "Kubernetes", isDailyDriver: false },
       ],
     } as ToolkitGroup,
-    design: {
-      number: "04",
-      title: "Design",
-      icon: "✨",
+    tools: {
+      number: "06",
+      title: "Tools & Design",
+      icon: "🧰",
       items: [
-        { name: "Claude", isDailyDriver: true },
+        { name: "Git", isDailyDriver: true },
+        { name: "GitHub", isDailyDriver: true },
+        { name: "Postman", isDailyDriver: true },
         { name: "Figma", isDailyDriver: false },
       ],
     } as ToolkitGroup,
@@ -196,22 +218,26 @@ export const DATA = {
     },
     exploring: ["AI agents", "Rust", "Edge runtimes"],
     marquee: [
-      "React",
+      "Go",
       "TypeScript",
-      "Node.js",
-      "PostgreSQL",
-      "AWS",
-      "Docker",
-      "Tailwind",
+      "JavaScript",
+      "React",
       "Next.js",
-      "Golang",
-      "Prisma",
-      "GraphQL",
+      "TanStack",
+      "Node.js",
+      "Express",
+      "Nestjs",
+      "PostgreSQL",
+      "MongoDB",
       "Redis",
-      "tRPC",
+      "Prisma",
+      "Mongoose",
+      "Kubernetes",
+      "Docker",
+      "Git",
+      "GitHub",
+      "Postman",
       "Figma",
-      "Zustand",
-      "Framer Motion",
     ],
   },
 
@@ -228,14 +254,12 @@ export const DATA = {
 A full-stack, gamified Arabic language acquisition platform tailored for Bengali and English speakers to master Classical and Quranic Arabic through its architectural root-and-pattern (Ishtiqaq & Sarf) morphology, habit-building daily sessions, interactive readers, and adaptive assessments.
 
 **Contributions:**
-- **Phased Root-Word Learning Engine:** Architected the phased engine (Phases 1–4) with daily study quotas, dynamic root-letter family derivations, and interactive cards connecting 3-letter roots to their real-world usages.
-- **Automated Assessment & Quiz Pipeline:** Built dynamic question generation (root-to-meaning, derivative identification, Arabic-to-Bengali/English) enforcing a 75% passing threshold, daily retry limits, and automated status transitions (Studied, Passed, Needs Revision).
-- **Gamification & Streak Ledger:** Designed a transaction-safe XP points ledger and timezone-aware streak tracking (UserStreak) in PostgreSQL to enforce daily consistency and eliminate double-claim exploits.
-- **Morphological Verb (Abwaab) Paradigm Engine:** Systematically modeled classical Arabic verb forms (Fataha, Nasara, Daraba, etc.) with real-time conjugation tables across Madi, Mudari, Masdar, Amr, Nahi, and participles.
-- **Interactive Dual-Language Reader:** Engineered parallel sentence-by-sentence alignment between Arabic, Bengali, and English for thematic stories and classical texts (Kutub), paired with inline vocabulary lookups.
-- **Cross-Domain Reverse-Proxy & Auth:** Solved cross-domain auth and cookie isolation by building a dedicated Next.js App Router reverse-proxy layer (/api/auth/[...all]) to bridge the frontend with the Express backend, normalizing session tokens across HTTP/HTTPS and sanitizing hop-by-hop headers.
-- **Trilingual Dictionary & Spaced Flashcards:** Built a high-performance dictionary and spaced flashcards system, indexing thousands of roots, definitions, and morphological categories with instant client-side filtering.
-- **Bidirectional Responsive UI:** Crafted a fluid, bidirectional UI using Tailwind CSS v4 and Framer Motion, resolving complex RTL/LTR layout alignments between classical Arabic calligraphy typefaces and Bengali fonts.`,
+- Architected the phased **Root-Word Learning Engine (Phases 1–4)** with daily study quotas, dynamic root-letter family derivations, and interactive cards connecting 3-letter roots to their real-world usages.
+- Built the automated **Assessment & Quiz Pipeline** with dynamic question generation (root-to-meaning, derivative identification, Arabic-to-Bengali/English) enforcing a 75% passing threshold, daily retry limits, and automated status transitions (Studied, Passed, Needs Revision).
+- Designed the full **Gamification Engine** including a transaction-safe XP points ledger and timezone-aware streak tracking (UserStreak) in PostgreSQL to enforce daily consistency and eliminate double-claim exploits.
+- Developed the **Morphological Verb (Abwaab) Paradigm Engine**, systematically modeling classical Arabic verb forms (Fataha, Nasara, Daraba, etc.) with real-time conjugation tables across Madi, Mudari, Masdar, Amr, Nahi, and participles.
+- Engineered the **Interactive Dual-Language Reader** for thematic stories and classical texts (Kutub) with sentence-by-sentence parallel alignment between Arabic, Bengali, and English, paired with inline vocabulary lookups.
+- Solved cross-domain auth and cookie isolation by building a dedicated Next.js App Router **reverse-proxy layer (/api/auth/[...all])** to bridge the frontend with the Express backend, normalizing session tokens across HTTP/HTTPS and sanitizing hop-by-hop headers.`,
         tags: [
           "TypeScript",
           "Next.js",
@@ -253,7 +277,7 @@ A full-stack, gamified Arabic language acquisition platform tailored for Bengali
           "Product Work",
         ],
         liveUrl: "https://al-balagah.vercel.app/",
-        logo: "/site-material/PNG/al-balagah-joynal-bin-tofajjal.png",
+        logo: "/site-material/PNG/balagah-icon.svg",
       },
 
       {
@@ -281,7 +305,7 @@ Pagifye is a high-performance website builder and digital platform designed to s
           "Marketing Website",
         ],
         liveUrl: "https://pagifye.com/",
-        logo: "",
+        logo: "/site-material/PNG/pagifye-joynal-bin-tofajjal.png",
       },
       {
         id: "siftr",
@@ -347,7 +371,7 @@ BuyerFinder is a data-driven real estate marketing platform that automates locat
           "Marketing Website",
         ],
         liveUrl: "https://buyefinder.io/",
-        logo: "/buyerfinder.jpeg",
+        logo: "/site-material/PNG/BuyerFinder.svg",
       },
     ] as ProjectItem[],
   },
@@ -439,7 +463,7 @@ BuyerFinder is a data-driven real estate marketing platform that automates locat
     {
       id: "resume",
       name: "Resume",
-      handle: "Google Docs",
+      handle: "Drive PDF",
       href: RESUME_URL,
       cursorText: "Resume",
       isExternal: true,
@@ -499,4 +523,7 @@ BuyerFinder is a data-driven real estate marketing platform that automates locat
   footer: {
     copyright: "Copyright © 2026 Joynal Bin Tofajjal. All rights reserved.",
   },
-} as const;
+};
+
+export type PortfolioData = typeof DATA;
+
