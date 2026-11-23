@@ -10,9 +10,11 @@ import { GithubContributions } from "./components/home/github-contributions";
 import { Social } from "./components/home/social";
 import Image from "next/image";
 import { SectionHeader } from "./components/ui/section-header";
-import { DATA } from "@/app/data";
+import { getPortfolioData } from "@/app/data";
 
-export default function Home() {
+export default async function Home() {
+  const data = await getPortfolioData();
+
   return (
     <main className="relative px-4">
       {/* HERO STICKER BOARD */}
@@ -70,7 +72,7 @@ export default function Home() {
       </div>
 
       {/* BASIC INTRO */}
-      <Header />
+      <Header data={data} />
 
       {/* ABOUT */}
       <div className="border-t border-b border-black/20 ">
@@ -85,7 +87,7 @@ export default function Home() {
         </section>
       </div>
 
-      <About />
+      <About paragraphs={data.about.paragraphs} />
 
       {/* WORKED WITH */}
       <div className="border-black/20" id="experience">
@@ -107,13 +109,13 @@ export default function Home() {
               titleSuffix="Projects"
             />
             <span className="font-mono text-[13px] sm:text-[14px] font-semibold text-[var(--claude-color,#f4430c)] select-none">
-              {DATA.projects.label}
+              {data.projects.label}
             </span>
           </div>
         </section>
       </div>
 
-      <Projects />
+      <Projects items={data.projects.items} />
 
       {/* TOOLKIT */}
       <div className="border-t border-b border-black/20">
@@ -131,7 +133,7 @@ export default function Home() {
         </section>
       </div>
 
-      <Skills />
+      <Skills toolkit={data.toolkit} />
 
       {/* GITHUB ACTIVITY & SKYLINE */}
       <div className="border-t border-b border-black/20">
@@ -147,9 +149,6 @@ export default function Home() {
               iconAlt="GitHub Skyline Activity"
               titleSuffix="Activity"
             />
-            <span className="font-mono text-[13px] sm:text-[14px] font-semibold text-[var(--claude-color,#f4430c)] select-none">
-              Heatmap & 3D
-            </span>
           </div>
         </section>
       </div>
