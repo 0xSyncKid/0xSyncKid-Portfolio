@@ -117,16 +117,23 @@ const PROJECT_THEMES: Record<string, BannerTheme> = {
       opacity: 0.8,
     },
     renderLogo: (project) => (
-      <div className="relative h-11 sm:h-13 w-44 sm:w-52 select-none">
-        <Image
-          src={
-            project.logo ||
-            "/site-material/PNG/pagifye-joynal-bin-tofajjal.png"
-          }
-          alt={project.name}
-          fill
-          className="object-contain brightness-0 invert drop-shadow-md"
-        />
+      <div className="flex items-center gap-3.5 sm:gap-4 select-none">
+        <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-[14px] overflow-hidden shadow-lg border border-white/25 shrink-0 bg-[#16a34a]">
+          <Image
+            src={project.logo || "/site-material/PNG/pagifye-icon.png"}
+            alt={project.name}
+            fill
+            className="object-cover"
+          />
+        </div>
+        <div className="flex flex-col text-left">
+          <span className="text-white font-bold text-[24px] sm:text-[30px] tracking-tight leading-none drop-shadow-md">
+            {project.name}
+          </span>
+          <span className="text-indigo-200/90 text-[11px] sm:text-[12px] font-medium tracking-wide mt-1">
+            Website Builder & Digital Platform
+          </span>
+        </div>
       </div>
     ),
   },

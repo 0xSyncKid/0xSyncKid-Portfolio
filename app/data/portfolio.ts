@@ -305,7 +305,7 @@ Pagifye is a high-performance website builder and digital platform designed to s
           "Marketing Website",
         ],
         liveUrl: "https://pagifye.com/",
-        logo: "/site-material/PNG/pagifye-joynal-bin-tofajjal.png",
+        logo: "/site-material/PNG/pagifye-icon.png",
       },
       {
         id: "siftr",
