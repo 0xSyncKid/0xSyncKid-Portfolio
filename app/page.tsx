@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import { About } from "./components/home/about";
 import { Contact } from "./components/home/contact";
 import { Footer } from "./components/layout/footer";
@@ -12,11 +13,74 @@ import Image from "next/image";
 import { SectionHeader } from "./components/ui/section-header";
 import { getPortfolioData } from "@/app/data";
 
+export async function generateMetadata(): Promise<Metadata> {
+  const data = await getPortfolioData();
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || data.personal.url;
+
+  return {
+    title: `${data.personal.name} — ${data.personal.title}`,
+    description: `${data.personal.title} ${data.personal.punchline} Crafting high-performance web applications, delightful user experiences, and scalable backend architecture.`,
+    openGraph: {
+      title: `${data.personal.name} — ${data.personal.title}`,
+      description: `${data.personal.title} ${data.personal.punchline}`,
+      url: siteUrl,
+    },
+    twitter: {
+      title: `${data.personal.name} — ${data.personal.title}`,
+      description: `${data.personal.title} ${data.personal.punchline}`,
+    },
+  };
+}
+
 export default async function Home() {
   const data = await getPortfolioData();
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": `${data.personal.url}/#person`,
+        name: data.personal.name,
+        givenName: data.personal.shortName,
+        url: data.personal.url,
+        image: `${data.personal.url}${data.personal.avatar}`,
+        jobTitle: data.personal.title,
+        description: `${data.personal.title} ${data.personal.punchline}`,
+        email: data.personal.email,
+        sameAs: data.social.map((s) => s.href).filter(Boolean),
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Dhaka",
+          addressCountry: "BD",
+        },
+      },
+      {
+        "@type": "ItemList",
+        "@id": `${data.personal.url}/#projects`,
+        name: "Featured Projects & Selected Work",
+        itemListElement: data.projects.items.map((project, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          item: {
+            "@type": "CreativeWork",
+            name: project.name,
+            description: project.description,
+            url: project.liveUrl || data.personal.url,
+            keywords: project.tags.join(", "),
+          },
+        })),
+      },
+    ],
+  };
+
   return (
     <main className="relative px-4">
+      {/* Schema.org Structured Data */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* HERO STICKER BOARD */}
       <div className="absolute inset-x-0 top-0 pointer-events-none overflow-x-clip z-10">
         <div className="relative mx-auto w-full max-w-[900px] aspect-[2592/960]">

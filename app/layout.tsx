@@ -118,82 +118,6 @@ export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
 };
 
-const JSON_LD = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      "@id": `${DATA.personal.url}/#person`,
-      name: DATA.personal.name,
-      givenName: "Joynal",
-      familyName: "Bin Tofajjal",
-      url: DATA.personal.url,
-      image: `${DATA.personal.url}${DATA.personal.avatar}`,
-      jobTitle: DATA.personal.title,
-      description: `${DATA.personal.title} ${DATA.personal.punchline}`,
-      email: DATA.personal.email,
-      sameAs: [
-        DATA.social.find((s) => s.id === "github")?.href || "",
-        DATA.social.find((s) => s.id === "linkedin")?.href || "",
-        DATA.social.find((s) => s.id === "x")?.href || "",
-      ].filter(Boolean),
-      knowsAbout: [
-        "TypeScript",
-        "React",
-        "Next.js",
-        "Node.js",
-        "PostgreSQL",
-        "Tailwind CSS",
-        "Cloud & Infrastructure",
-        "Full-Stack Web Development",
-      ],
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Dhaka",
-        addressCountry: "BD",
-      },
-    },
-    {
-      "@type": "WebSite",
-      "@id": `${DATA.personal.url}/#website`,
-      url: DATA.personal.url,
-      name: `${DATA.personal.name} — ${DATA.personal.title}`,
-      description: `${DATA.personal.title} ${DATA.personal.punchline}`,
-      publisher: {
-        "@id": `${DATA.personal.url}/#person`,
-      },
-    },
-    {
-      "@type": "ProfilePage",
-      "@id": `${DATA.personal.url}/#profile`,
-      url: DATA.personal.url,
-      name: `${DATA.personal.name} Profile`,
-      isPartOf: {
-        "@id": `${DATA.personal.url}/#website`,
-      },
-      mainEntity: {
-        "@id": `${DATA.personal.url}/#person`,
-      },
-    },
-    {
-      "@type": "ItemList",
-      "@id": `${DATA.personal.url}/#projects`,
-      name: "Featured Projects & Selected Work",
-      itemListElement: DATA.projects.items.map((project, index) => ({
-        "@type": "ListItem",
-        position: index + 1,
-        item: {
-          "@type": "CreativeWork",
-          name: project.name,
-          description: project.description,
-          url: project.liveUrl || DATA.personal.url,
-          keywords: project.tags.join(", "),
-        },
-      })),
-    },
-  ],
-};
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -216,13 +140,6 @@ export default function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             __html: `try{localStorage.removeItem('theme');document.documentElement.classList.remove('dark');document.documentElement.removeAttribute('data-theme');}catch(e){}`,
-          }}
-        />
-        {/* Structured Data (Schema.org) for Search Engines */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(JSON_LD),
           }}
         />
       </head>
