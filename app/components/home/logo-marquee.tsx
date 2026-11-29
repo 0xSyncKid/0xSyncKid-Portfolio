@@ -1,13 +1,22 @@
 
 import Image from "next/image";
-import { DATA } from "@/app/data";
+import { DATA, type CompanyLogo } from "@/app/data";
 
-const LOGOS = DATA.companies;
+interface LogoMarqueeProps {
+  companies?: CompanyLogo[];
+}
 
-// Duplicate 4x to ensure smooth seamless infinite loop on any screen resolution up to ultra-wide
-const MARQUEE_ITEMS = [...LOGOS, ...LOGOS, ...LOGOS, ...LOGOS];
+export const LogoMarquee: React.FC<LogoMarqueeProps> = ({
+  companies = DATA.companies,
+}) => {
+  // Duplicate 4x to ensure smooth seamless infinite loop on any screen resolution up to ultra-wide
+  const MARQUEE_ITEMS = [
+    ...companies,
+    ...companies,
+    ...companies,
+    ...companies,
+  ];
 
-export const LogoMarquee = () => {
   return (
     <div className="content-container border-t border-l border-r border-black/20 overflow-hidden bg-transparent select-none relative group">
       {/* Soft gradient edge fade masks */}

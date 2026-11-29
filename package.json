@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "sync:data": "node scripts/sync-data.mjs"
+    "export:json": "node scripts/export-json.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

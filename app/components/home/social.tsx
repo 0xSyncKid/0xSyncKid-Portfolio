@@ -1,5 +1,5 @@
 import React from "react";
-import { DATA } from "@/app/data";
+import { DATA, type SocialItem } from "@/app/data";
 import { ResumeIcon } from "../icons/resume";
 import { GithubLogoIcon } from "../icons/github";
 import { LinkedinIcon } from "../icons/linkedin";
@@ -17,7 +17,7 @@ export interface SocialLinkItem {
 }
 
 export interface SocialProps {
-    items?: SocialLinkItem[];
+    items?: (SocialLinkItem | SocialItem)[];
     className?: string;
 }
 
@@ -35,9 +35,18 @@ export const DEFAULT_SOCIAL_ITEMS: SocialLinkItem[] = DATA.social.map((item) => 
 }));
 
 export const Social: React.FC<SocialProps> = ({
-    items = DEFAULT_SOCIAL_ITEMS,
+    items,
     className = "",
 }) => {
+    const rawItems = items || DEFAULT_SOCIAL_ITEMS;
+    const resolvedItems: SocialLinkItem[] = rawItems.map((item) => ({
+        ...item,
+        icon:
+            "icon" in item && item.icon
+                ? (item.icon as React.ReactNode)
+                : SOCIAL_ICON_MAP[item.id] || <MailIcon className="w-5 h-5" />,
+    }));
+
     return (
         <div
             className={`content-container relative divide-y divide-black/8 pb-0 ${className}`.trim()}
@@ -53,7 +62,7 @@ export const Social: React.FC<SocialProps> = ({
                 className="pointer-events-none absolute inset-y-0 right-0 w-px !border-t-0 bg-gradient-to-b from-black/20 from-65% to-transparent"
             />
 
-            {items.map((item) => (
+            {resolvedItems.map((item) => (
                 <a
                     key={item.id}
                     href={item.href}

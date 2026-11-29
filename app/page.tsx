@@ -91,7 +91,7 @@ export default async function Home() {
 
       {/* WORKED WITH */}
       <div className="border-black/20" id="experience">
-        <LogoMarquee />
+        <LogoMarquee companies={data.companies} />
       </div>
 
       {/* PROJECTS */}
@@ -193,7 +193,7 @@ export default async function Home() {
         </section>
       </div>
 
-      <Social />
+      <Social items={data.social} />
 
       {/* FOOTER */}
       <Footer />
