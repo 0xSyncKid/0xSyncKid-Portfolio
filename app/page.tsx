@@ -75,7 +75,16 @@ export default async function Home() {
   };
 
   return (
-    <main className="relative px-4">
+    <main
+      className="relative px-4"
+      data-source={data._meta?.source || "local"}
+      data-source-url={data._meta?.url || "local:app/data/portfolio.ts"}
+    >
+      {/* Data Source Verification Tag */}
+      <meta
+        name="portfolio-data-source"
+        content={`${data._meta?.source || "local"} (${data._meta?.url || "local:app/data/portfolio.ts"})`}
+      />
       {/* Schema.org Structured Data */}
       <script
         type="application/ld+json"
