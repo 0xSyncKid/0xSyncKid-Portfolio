@@ -28,6 +28,8 @@ export const Contact: React.FC = () => {
     }>({});
 
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const [submitError, setSubmitError] = useState<string | null>(null);
+    const [honeypot, setHoneypot] = useState("");
     const [isSubmitted, setIsSubmitted] = useState(false);
     const [submittedType, setSubmittedType] = useState<"standard" | "anonymous">(
         "standard"
@@ -93,12 +95,14 @@ export const Contact: React.FC = () => {
     const handleToggleAnonymous = () => {
         const nextMode = !isAnonymous;
         setIsAnonymous(nextMode);
+        setSubmitError(null);
         const newErrors = validate(formData, nextMode);
         setErrors(newErrors);
     };
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+        setSubmitError(null);
 
         setTouched({
             name: true,
@@ -116,11 +120,62 @@ export const Contact: React.FC = () => {
         setIsSubmitting(true);
 
         try {
-            await new Promise((resolve) => setTimeout(resolve, 800));
+            const response = await fetch("/api/contact", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    isAnonymous,
+                    alias: isAnonymous ? currentAlias : "",
+                    name: isAnonymous ? "" : formData.name.trim(),
+                    email: isAnonymous ? "" : formData.email.trim(),
+                    message: formData.message.trim(),
+                    website: honeypot,
+                    meta: {
+                        timezone:
+                            Intl.DateTimeFormat().resolvedOptions().timeZone || "",
+                        screen:
+                            typeof window !== "undefined"
+                                ? `${window.screen.width}x${window.screen.height}`
+                                : "",
+                        viewport:
+                            typeof window !== "undefined"
+                                ? `${window.innerWidth}x${window.innerHeight}`
+                                : "",
+                        language:
+                            typeof navigator !== "undefined"
+                                ? navigator.language
+                                : "",
+                        referrer:
+                            typeof document !== "undefined"
+                                ? document.referrer
+                                : "",
+                        pageUrl:
+                            typeof window !== "undefined"
+                                ? window.location.href
+                                : "",
+                    },
+                }),
+            });
+
+            const data = (await response.json().catch(() => null)) as
+                | { ok?: boolean; error?: string }
+                | null;
+
+            if (!response.ok || !data?.ok) {
+                setSubmitError(
+                    data?.error ||
+                        "Failed to send your message. Please try again in a moment."
+                );
+                return;
+            }
+
             setSubmittedType(isAnonymous ? "anonymous" : "standard");
             setIsSubmitted(true);
+            setHoneypot("");
         } catch {
-            // Handle error if needed
+            setSubmitError(
+                "Network error while sending your message. Please try again."
+            );
         } finally {
             setIsSubmitting(false);
         }
@@ -128,6 +183,8 @@ export const Contact: React.FC = () => {
 
     const handleReset = () => {
         setFormData({ name: "", email: "", message: "" });
+        setHoneypot("");
+        setSubmitError(null);
         setErrors({});
         setTouched({});
         setIsSubmitted(false);
@@ -236,6 +293,17 @@ export const Contact: React.FC = () => {
 
                     {/* The Contact Form */}
                     <form onSubmit={handleSubmit} noValidate className="space-y-5">
+                        {/* Honeypot anti-spam field (hidden from users) */}
+                        <input
+                            type="text"
+                            name="website"
+                            value={honeypot}
+                            onChange={(e) => setHoneypot(e.target.value)}
+                            tabIndex={-1}
+                            autoComplete="off"
+                            aria-hidden="true"
+                            className="hidden"
+                        />
                         {/* NAME & EMAIL ROW */}
                         <div
                             className={`grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 transition-opacity duration-200 ${
@@ -351,6 +419,15 @@ export const Contact: React.FC = () => {
                                 </p>
                             )}
                         </div>
+
+                        {submitError && (
+                            <p
+                                role="alert"
+                                className="text-[13px] font-medium text-[#f43f5e] dark:text-[#f43f5e]"
+                            >
+                                {submitError}
+                            </p>
+                        )}
 
                         {/* SUBMIT BUTTON */}
                         <div className="pt-2">
