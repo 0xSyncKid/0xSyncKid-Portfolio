@@ -2,13 +2,32 @@ import https from "node:https";
 import { NextRequest, NextResponse } from "next/server";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const MAX_MESSAGE_LENGTH = 2500;
+const MAX_MESSAGE_LENGTH = 2200;
 
 interface ContactMeta {
   timezone?: string;
+  localTime?: string;
   screen?: string;
   viewport?: string;
+  pixelRatio?: string;
+  orientation?: string;
+  colorScheme?: string;
   language?: string;
+  languages?: string;
+  platform?: string;
+  deviceModel?: string;
+  osVersion?: string;
+  architecture?: string;
+  cpuCores?: string;
+  deviceMemoryGb?: string;
+  touchPoints?: string;
+  gpu?: string;
+  connection?: string;
+  cookiesEnabled?: boolean;
+  webdriver?: boolean;
+  timeOnPageSec?: number;
+  historyLength?: number;
+  aliasShuffles?: number;
   referrer?: string;
   pageUrl?: string;
 }
@@ -23,20 +42,47 @@ interface ContactPayload {
   meta?: ContactMeta;
 }
 
+interface IpLookupInfo {
+  success?: boolean;
+  country?: string;
+  country_code?: string;
+  region?: string;
+  city?: string;
+  postal?: string;
+  latitude?: number;
+  longitude?: number;
+  flag?: { emoji?: string };
+  connection?: { asn?: number; org?: string; isp?: string };
+  timezone?: { id?: string; utc?: string };
+}
+
 interface RequestDetails {
-  timestamp: string;
+  dhakaTime: string;
+  visitorLocalTime: string;
+  utcTime: string;
   ip: string;
+  ipChain: string;
   location: string;
+  coordinates: string;
+  isp: string;
+  asnOrg: string;
   device: string;
   os: string;
   browser: string;
-  rawUa: string;
-  acceptLanguage: string;
+  hardware: string;
+  gpu: string;
+  display: string;
+  colorScheme: string;
+  connection: string;
   timezone: string;
-  screen: string;
-  viewport: string;
+  languages: string;
+  flags: string;
+  sessionStats: string;
   referrer: string;
   pageUrl: string;
+  host: string;
+  vercelRegion: string;
+  rawUa: string;
 }
 
 function escapeTelegramHtml(value: string): string {
@@ -59,29 +105,123 @@ function cleanField(value: unknown, maxLen = 180): string {
   return typeof value === "string" ? value.trim().slice(0, maxLen) : "";
 }
 
-function getClientIp(headers: Headers): string {
-  const forwardedFor = headers.get("x-forwarded-for");
-  if (forwardedFor) {
-    const firstIp = forwardedFor.split(",")[0]?.trim();
-    if (firstIp) return firstIp;
-  }
+function getClientIpInfo(headers: Headers): { ip: string; ipChain: string } {
+  const forwardedFor = headers.get("x-forwarded-for")?.trim() || "";
+  const chainParts = forwardedFor
+    ? forwardedFor
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean)
+    : [];
 
-  return (
+  const primary =
+    chainParts[0] ||
     headers.get("cf-connecting-ip")?.trim() ||
     headers.get("x-real-ip")?.trim() ||
     headers.get("x-client-ip")?.trim() ||
-    "Unknown (Localhost)"
-  );
+    "Unknown (Localhost)";
+
+  const ipChain = chainParts.length > 1 ? chainParts.join(" → ") : "";
+  return { ip: primary, ipChain };
 }
 
-function getGeoLocation(headers: Headers): string {
+function isPrivateOrLocalIp(ip: string): boolean {
+  const normalized = ip.replace(/^::ffff:/i, "").toLowerCase();
+  if (!normalized || normalized.startsWith("unknown")) return true;
+  if (
+    normalized === "::1" ||
+    normalized === "localhost" ||
+    normalized.startsWith("127.") ||
+    normalized.startsWith("10.") ||
+    normalized.startsWith("192.168.") ||
+    normalized.startsWith("169.254.") ||
+    normalized.startsWith("fc") ||
+    normalized.startsWith("fd") ||
+    normalized.startsWith("fe80:")
+  ) {
+    return true;
+  }
+  const match172 = normalized.match(/^172\.(\d+)\./);
+  if (match172) {
+    const second = Number(match172[1]);
+    if (second >= 16 && second <= 31) return true;
+  }
+  return false;
+}
+
+function requestJsonIpv4<T>(
+  url: string,
+  options: { method?: "GET" | "POST"; payload?: string; timeoutMs?: number } = {}
+): Promise<{ status: number; data: T | null }> {
+  const { method = "GET", payload, timeoutMs = 15000 } = options;
+  return new Promise((resolve, reject) => {
+    const headers: Record<string, string | number> = {};
+    if (payload !== undefined) {
+      headers["Content-Type"] = "application/json";
+      headers["Content-Length"] = Buffer.byteLength(payload);
+    }
+
+    const req = https.request(
+      url,
+      {
+        method,
+        family: 4,
+        timeout: timeoutMs,
+        headers,
+      },
+      (res) => {
+        const chunks: Buffer[] = [];
+        res.on("data", (chunk: Buffer) => chunks.push(chunk));
+        res.on("end", () => {
+          const raw = Buffer.concat(chunks).toString("utf8");
+          let parsed: T | null = null;
+          try {
+            parsed = JSON.parse(raw) as T;
+          } catch {
+            parsed = null;
+          }
+          resolve({ status: res.statusCode ?? 500, data: parsed });
+        });
+      }
+    );
+
+    req.on("timeout", () => {
+      req.destroy(new Error(`Request timed out after ${timeoutMs}ms`));
+    });
+    req.on("error", reject);
+    if (payload !== undefined) {
+      req.write(payload);
+    }
+    req.end();
+  });
+}
+
+async function lookupIpInfo(ip: string): Promise<IpLookupInfo | null> {
+  const cleanIp = ip.replace(/^::ffff:/i, "").trim();
+  if (isPrivateOrLocalIp(cleanIp)) return null;
+
+  try {
+    const res = await requestJsonIpv4<IpLookupInfo>(
+      `https://ipwho.is/${encodeURIComponent(cleanIp)}`,
+      { method: "GET", timeoutMs: 1500 }
+    );
+    if (res.status >= 200 && res.status < 300 && res.data?.success) {
+      return res.data;
+    }
+  } catch {
+    // Non-fatal: never block contact delivery if IP lookup fails or times out
+  }
+  return null;
+}
+
+function getHeaderGeoLocation(headers: Headers): string {
   const city = safeDecode(headers.get("x-vercel-ip-city"));
   const region = safeDecode(headers.get("x-vercel-ip-country-region"));
   const country = safeDecode(
     headers.get("x-vercel-ip-country") || headers.get("cf-ipcountry")
   );
   const parts = [city, region, country].filter(Boolean);
-  return parts.length > 0 ? parts.join(", ") : "Unknown";
+  return parts.length > 0 ? parts.join(", ") : "";
 }
 
 function parseUserAgent(ua: string, headers: Headers): {
@@ -168,38 +308,141 @@ function formatDhakaDateTime(date: Date): string {
   }
 }
 
-function collectRequestDetails(
+async function collectRequestDetails(
   request: NextRequest,
-  meta?: ContactMeta
-): RequestDetails {
+  meta: ContactMeta | undefined,
+  message: string
+): Promise<RequestDetails> {
+  const now = new Date();
   const headers = request.headers;
   const ua = headers.get("user-agent")?.trim() || "Unknown";
   const { device, os, browser } = parseUserAgent(ua, headers);
+  const { ip, ipChain } = getClientIpInfo(headers);
+
+  const [ipGeo] = await Promise.all([lookupIpInfo(ip)]);
+
+  const headerLocation = getHeaderGeoLocation(headers);
+  const ipGeoLocation = ipGeo
+    ? [
+        ipGeo.flag?.emoji,
+        [ipGeo.city, ipGeo.region, ipGeo.country, ipGeo.postal]
+          .filter(Boolean)
+          .join(", "),
+      ]
+        .filter(Boolean)
+        .join(" ")
+    : "";
+
+  const location =
+    ipGeoLocation ||
+    headerLocation ||
+    (isPrivateOrLocalIp(ip) ? "Localhost (Dev)" : "Unknown");
+
+  const latHeader = safeDecode(headers.get("x-vercel-ip-latitude"));
+  const lonHeader = safeDecode(headers.get("x-vercel-ip-longitude"));
+  const lat =
+    typeof ipGeo?.latitude === "number" ? String(ipGeo.latitude) : latHeader;
+  const lon =
+    typeof ipGeo?.longitude === "number" ? String(ipGeo.longitude) : lonHeader;
+  const coordinates = lat && lon ? `${lat}, ${lon}` : "";
+
+  const isp = ipGeo?.connection?.isp?.trim() || "";
+  const org = ipGeo?.connection?.org?.trim() || "";
+  const asn = ipGeo?.connection?.asn ? `AS${ipGeo.connection.asn}` : "";
+  const asnOrg = [asn, org && org !== isp ? org : ""].filter(Boolean).join(" · ");
 
   const serverTimezone = safeDecode(headers.get("x-vercel-ip-timezone"));
   const clientTimezone = cleanField(meta?.timezone, 80);
-  const acceptLang =
+  const ipTimezone = ipGeo?.timezone?.id
+    ? `${ipGeo.timezone.id}${ipGeo.timezone.utc ? ` (${ipGeo.timezone.utc})` : ""}`
+    : "";
+
+  const languages =
+    cleanField(meta?.languages, 100) ||
     cleanField(meta?.language, 40) ||
-    headers.get("accept-language")?.split(",")[0]?.trim() ||
+    headers.get("accept-language")?.split(",").slice(0, 3).join(",").trim() ||
     "Unknown";
+
+  const deviceModel = cleanField(meta?.deviceModel, 80);
+  const osVersion = cleanField(meta?.osVersion, 40);
+  const architecture = cleanField(meta?.architecture, 40);
+  const platform = cleanField(meta?.platform, 40);
+
+  const enrichedDevice = deviceModel ? `${device} (${deviceModel})` : device;
+  const enrichedOs =
+    osVersion && !os.includes(osVersion) ? `${os} (ver ${osVersion})` : os;
+
+  const hardware = [
+    architecture,
+    !architecture ? platform : "",
+    cleanField(meta?.cpuCores, 30),
+    cleanField(meta?.deviceMemoryGb, 30),
+    cleanField(meta?.touchPoints, 40),
+  ]
+    .filter(Boolean)
+    .join(" · ");
+
+  const screen = cleanField(meta?.screen, 40);
+  const viewport = cleanField(meta?.viewport, 40);
+  const pixelRatio = cleanField(meta?.pixelRatio, 16);
+  const orientation = cleanField(meta?.orientation, 30);
+  const display = [
+    screen ? `${screen}${pixelRatio ? ` @${pixelRatio}` : ""}` : "",
+    viewport ? `VP ${viewport}` : "",
+    orientation,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+
+  const flagParts = [
+    meta?.cookiesEnabled === false ? "Cookies OFF" : "Cookies ON",
+    meta?.webdriver ? "⚠️ WebDriver/Bot" : "",
+  ].filter(Boolean);
+
+  const wordCount = message.split(/\s+/).filter(Boolean).length;
+  const sessionParts = [
+    `${message.length} chars (${wordCount} words)`,
+    typeof meta?.timeOnPageSec === "number"
+      ? `${meta.timeOnPageSec}s on page`
+      : "",
+    typeof meta?.historyLength === "number"
+      ? `Hist: ${meta.historyLength}`
+      : "",
+    typeof meta?.aliasShuffles === "number" && meta.aliasShuffles > 0
+      ? `Alias shuffled ${meta.aliasShuffles}×`
+      : "",
+  ].filter(Boolean);
 
   const referrerHeader = headers.get("referer")?.trim() || "";
   const clientReferrer = cleanField(meta?.referrer, 160);
 
   return {
-    timestamp: formatDhakaDateTime(new Date()),
-    ip: getClientIp(headers),
-    location: getGeoLocation(headers),
-    device,
-    os,
+    dhakaTime: formatDhakaDateTime(now),
+    visitorLocalTime: cleanField(meta?.localTime, 60),
+    utcTime: now.toISOString().replace("T", " ").slice(0, 19) + " UTC",
+    ip,
+    ipChain,
+    location,
+    coordinates,
+    isp,
+    asnOrg,
+    device: enrichedDevice,
+    os: enrichedOs,
     browser,
-    rawUa: ua.slice(0, 160),
-    acceptLanguage: acceptLang,
-    timezone: clientTimezone || serverTimezone || "Unknown",
-    screen: cleanField(meta?.screen, 40) || "Unknown",
-    viewport: cleanField(meta?.viewport, 40) || "Unknown",
+    hardware,
+    gpu: cleanField(meta?.gpu, 100),
+    display,
+    colorScheme: cleanField(meta?.colorScheme, 20),
+    connection: cleanField(meta?.connection, 80),
+    timezone: clientTimezone || ipTimezone || serverTimezone || "Unknown",
+    languages,
+    flags: flagParts.join(" · "),
+    sessionStats: sessionParts.join(" · "),
     referrer: clientReferrer || referrerHeader.slice(0, 160) || "Direct",
     pageUrl: cleanField(meta?.pageUrl, 160),
+    host: headers.get("host")?.trim() || "",
+    vercelRegion: process.env.VERCEL_REGION || "",
+    rawUa: ua.slice(0, 170),
   };
 }
 
@@ -225,70 +468,78 @@ function formatTelegramMessage(payload: {
         `<b>Email:</b> <code>${escapeTelegramHtml(payload.email)}</code>`,
       ];
 
-  const metaLines = [
+  const metaLines: string[] = [
     "",
     "──────────────",
-    `🕒 <b>Time:</b> ${escapeTelegramHtml(details.timestamp)}`,
+    `🕒 <b>Time (BDT):</b> ${escapeTelegramHtml(details.dhakaTime)}`,
+    ...(details.visitorLocalTime
+      ? [`🕰️ <b>Visitor Local:</b> ${escapeTelegramHtml(details.visitorLocalTime)}`]
+      : []),
     `🌐 <b>IP:</b> <code>${escapeTelegramHtml(details.ip)}</code>`,
+    ...(details.ipChain
+      ? [`🔀 <b>IP Chain:</b> <code>${escapeTelegramHtml(details.ipChain)}</code>`]
+      : []),
     `📍 <b>Location:</b> ${escapeTelegramHtml(details.location)}`,
-    `📱 <b>Device:</b> ${escapeTelegramHtml(`${details.device} · ${details.os} · ${details.browser}`)}`,
-    `🖥️ <b>Screen:</b> ${escapeTelegramHtml(details.screen)} (Viewport: ${escapeTelegramHtml(details.viewport)})`,
-    `🌍 <b>TZ / Lang:</b> ${escapeTelegramHtml(details.timezone)} · ${escapeTelegramHtml(details.acceptLanguage)}`,
+    ...(details.coordinates
+      ? [
+          `🗺️ <b>Coords:</b> <a href="https://maps.google.com/?q=${encodeURIComponent(
+            details.coordinates
+          )}">${escapeTelegramHtml(details.coordinates)}</a>`,
+        ]
+      : []),
+    ...(details.isp ? [`📡 <b>ISP:</b> ${escapeTelegramHtml(details.isp)}`] : []),
+    ...(details.asnOrg
+      ? [`🏢 <b>Network:</b> ${escapeTelegramHtml(details.asnOrg)}`]
+      : []),
+    `📱 <b>Device / OS:</b> ${escapeTelegramHtml(
+      `${details.device} · ${details.os} · ${details.browser}`
+    )}`,
+    ...(details.hardware
+      ? [`⚙️ <b>Hardware:</b> ${escapeTelegramHtml(details.hardware)}`]
+      : []),
+    ...(details.gpu ? [`🎮 <b>GPU:</b> ${escapeTelegramHtml(details.gpu)}`] : []),
+    ...(details.display
+      ? [`🖥️ <b>Display:</b> ${escapeTelegramHtml(details.display)}`]
+      : []),
+    ...(details.connection || details.colorScheme
+      ? [
+          `📶 <b>Net / Theme:</b> ${escapeTelegramHtml(
+            [details.connection, details.colorScheme ? `${details.colorScheme} Mode` : ""]
+              .filter(Boolean)
+              .join(" · ")
+          )}`,
+        ]
+      : []),
+    `🌍 <b>TZ / Langs:</b> ${escapeTelegramHtml(details.timezone)} · ${escapeTelegramHtml(details.languages)}`,
+    `📊 <b>Session:</b> ${escapeTelegramHtml(details.sessionStats)}`,
+    `🛡️ <b>Env:</b> ${escapeTelegramHtml(
+      [details.flags, details.vercelRegion ? `Edge: ${details.vercelRegion}` : ""]
+        .filter(Boolean)
+        .join(" · ")
+    )}`,
     `🔗 <b>Referrer:</b> ${escapeTelegramHtml(details.referrer)}`,
     ...(details.pageUrl
       ? [`📄 <b>Page:</b> ${escapeTelegramHtml(details.pageUrl)}`]
-      : []),
+      : details.host
+        ? [`📄 <b>Host:</b> ${escapeTelegramHtml(details.host)}`]
+        : []),
     `🔍 <b>UA:</b> <code>${escapeTelegramHtml(details.rawUa)}</code>`,
   ];
 
-  return [...headerLines, "", safeMessage, ...metaLines].join("\n");
+  const bodyPrefix = [...headerLines, ""].join("\n");
+  const metaSuffix = metaLines.join("\n");
+  const allowedMessageChars = Math.max(200, 3950 - bodyPrefix.length - metaSuffix.length);
+  const boundedMessage =
+    safeMessage.length > allowedMessageChars
+      ? `${safeMessage.slice(0, allowedMessageChars - 3).replace(/&[^;\s]{0,5}$/, "")}...`
+      : safeMessage;
+
+  return `${bodyPrefix}\n${boundedMessage}\n${metaSuffix}`;
 }
 
 interface TelegramApiResponse {
   ok?: boolean;
   description?: string;
-}
-
-function postJsonIpv4(
-  url: string,
-  payload: string,
-  timeoutMs = 15000
-): Promise<{ status: number; data: TelegramApiResponse | null }> {
-  return new Promise((resolve, reject) => {
-    const req = https.request(
-      url,
-      {
-        method: "POST",
-        family: 4,
-        timeout: timeoutMs,
-        headers: {
-          "Content-Type": "application/json",
-          "Content-Length": Buffer.byteLength(payload),
-        },
-      },
-      (res) => {
-        const chunks: Buffer[] = [];
-        res.on("data", (chunk: Buffer) => chunks.push(chunk));
-        res.on("end", () => {
-          const raw = Buffer.concat(chunks).toString("utf8");
-          let parsed: TelegramApiResponse | null = null;
-          try {
-            parsed = JSON.parse(raw) as TelegramApiResponse;
-          } catch {
-            parsed = null;
-          }
-          resolve({ status: res.statusCode ?? 500, data: parsed });
-        });
-      }
-    );
-
-    req.on("timeout", () => {
-      req.destroy(new Error(`Request timed out after ${timeoutMs}ms`));
-    });
-    req.on("error", reject);
-    req.write(payload);
-    req.end();
-  });
 }
 
 async function sendTelegramMessage(
@@ -309,7 +560,11 @@ async function sendTelegramMessage(
   // Prefer IPv4 first (avoids Node undici dual-stack IPv6 ConnectTimeoutError on macOS)
   for (let attempt = 1; attempt <= 2; attempt++) {
     try {
-      const res = await postJsonIpv4(endpoint, payload, 15000);
+      const res = await requestJsonIpv4<TelegramApiResponse>(endpoint, {
+        method: "POST",
+        payload,
+        timeoutMs: 15000,
+      });
       return {
         ok: res.status >= 200 && res.status < 300 && Boolean(res.data?.ok),
         status: res.status,
@@ -401,7 +656,7 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const details = collectRequestDetails(request, body.meta);
+  const details = await collectRequestDetails(request, body.meta, message);
 
   const text = formatTelegramMessage({
     isAnonymous,

@@ -5,9 +5,167 @@ import { DATA } from "@/app/data";
 
 const FUN_ALIASES = DATA.contact.aliases;
 
+interface ClientTelemetry {
+    timezone: string;
+    localTime: string;
+    screen: string;
+    viewport: string;
+    pixelRatio: string;
+    orientation: string;
+    colorScheme: string;
+    language: string;
+    languages: string;
+    platform: string;
+    deviceModel: string;
+    osVersion: string;
+    architecture: string;
+    cpuCores: string;
+    deviceMemoryGb: string;
+    touchPoints: string;
+    gpu: string;
+    connection: string;
+    cookiesEnabled: boolean;
+    webdriver: boolean;
+    timeOnPageSec: number;
+    historyLength: number;
+    referrer: string;
+    pageUrl: string;
+}
+
+function getWebGlRenderer(): string {
+    try {
+        const canvas = document.createElement("canvas");
+        const gl =
+            canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
+        if (!gl || !("getExtension" in gl)) return "";
+        const webgl = gl as WebGLRenderingContext;
+        const ext = webgl.getExtension("WEBGL_debug_renderer_info");
+        if (!ext) return "";
+        const renderer = webgl.getParameter(ext.UNMASKED_RENDERER_WEBGL);
+        return typeof renderer === "string" ? renderer.trim().slice(0, 100) : "";
+    } catch {
+        return "";
+    }
+}
+
+async function collectClientTelemetry(): Promise<ClientTelemetry> {
+    const nav = navigator as Navigator & {
+        deviceMemory?: number;
+        connection?: {
+            effectiveType?: string;
+            downlink?: number;
+            rtt?: number;
+            saveData?: boolean;
+        };
+        userAgentData?: {
+            getHighEntropyValues?: (hints: string[]) => Promise<{
+                model?: string;
+                platformVersion?: string;
+                architecture?: string;
+                bitness?: string;
+            }>;
+        };
+    };
+
+    let deviceModel = "";
+    let osVersion = "";
+    let architecture = "";
+
+    try {
+        if (nav.userAgentData?.getHighEntropyValues) {
+            const hints = await Promise.race([
+                nav.userAgentData.getHighEntropyValues([
+                    "model",
+                    "platformVersion",
+                    "architecture",
+                    "bitness",
+                ]),
+                new Promise<null>((resolve) => setTimeout(() => resolve(null), 250)),
+            ]);
+            if (hints) {
+                deviceModel = hints.model?.trim() || "";
+                osVersion = hints.platformVersion?.trim() || "";
+                architecture = [hints.architecture, hints.bitness ? `${hints.bitness}-bit` : ""]
+                    .filter(Boolean)
+                    .join(" ");
+            }
+        }
+    } catch {
+        // ignore unsupported UA Client Hints
+    }
+
+    const conn = nav.connection;
+    const connectionParts = conn
+        ? [
+              conn.effectiveType?.toUpperCase(),
+              typeof conn.downlink === "number" ? `${conn.downlink} Mbps` : "",
+              typeof conn.rtt === "number" ? `${conn.rtt}ms RTT` : "",
+              conn.saveData ? "Data Saver" : "",
+          ].filter(Boolean)
+        : [];
+
+    let localTime = "";
+    try {
+        localTime = new Intl.DateTimeFormat("en-US", {
+            year: "numeric",
+            month: "short",
+            day: "numeric",
+            hour: "numeric",
+            minute: "2-digit",
+            hour12: true,
+        }).format(new Date());
+    } catch {
+        localTime = new Date().toISOString();
+    }
+
+    return {
+        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "",
+        localTime,
+        screen: `${window.screen.width}x${window.screen.height}`,
+        viewport: `${window.innerWidth}x${window.innerHeight}`,
+        pixelRatio: `${window.devicePixelRatio || 1}x`,
+        orientation: window.screen.orientation?.type || "",
+        colorScheme: window.matchMedia?.("(prefers-color-scheme: dark)")?.matches
+            ? "Dark"
+            : "Light",
+        language: nav.language || "",
+        languages: Array.isArray(nav.languages)
+            ? nav.languages.slice(0, 4).join(", ")
+            : "",
+        platform: nav.platform || "",
+        deviceModel,
+        osVersion,
+        architecture,
+        cpuCores:
+            typeof nav.hardwareConcurrency === "number"
+                ? `${nav.hardwareConcurrency} cores`
+                : "",
+        deviceMemoryGb:
+            typeof nav.deviceMemory === "number" ? `~${nav.deviceMemory} GB` : "",
+        touchPoints:
+            typeof nav.maxTouchPoints === "number"
+                ? nav.maxTouchPoints > 0
+                    ? `Touch (${nav.maxTouchPoints} pts)`
+                    : "Pointer / Non-touch"
+                : "",
+        gpu: getWebGlRenderer(),
+        connection: connectionParts.join(" · "),
+        cookiesEnabled: Boolean(nav.cookieEnabled),
+        webdriver: Boolean(nav.webdriver),
+        timeOnPageSec:
+            typeof performance !== "undefined"
+                ? Math.max(0, Math.round(performance.now() / 1000))
+                : 0,
+        historyLength: window.history.length || 1,
+        referrer: document.referrer || "",
+        pageUrl: window.location.href || "",
+    };
+}
+
 export const Contact: React.FC = () => {
     const [isAnonymous, setIsAnonymous] = useState(false);
     const [aliasIndex, setAliasIndex] = useState(0);
+    const [aliasShuffles, setAliasShuffles] = useState(0);
 
     const [formData, setFormData] = useState({
         name: "",
@@ -39,6 +197,7 @@ export const Contact: React.FC = () => {
 
     const handleShuffleAlias = () => {
         setAliasIndex((prev) => (prev + 1) % FUN_ALIASES.length);
+        setAliasShuffles((prev) => prev + 1);
     };
 
     const validate = (fieldValues = formData, anonymousMode = isAnonymous) => {
@@ -120,6 +279,7 @@ export const Contact: React.FC = () => {
         setIsSubmitting(true);
 
         try {
+            const clientMeta = await collectClientTelemetry();
             const response = await fetch("/api/contact", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
@@ -131,28 +291,8 @@ export const Contact: React.FC = () => {
                     message: formData.message.trim(),
                     website: honeypot,
                     meta: {
-                        timezone:
-                            Intl.DateTimeFormat().resolvedOptions().timeZone || "",
-                        screen:
-                            typeof window !== "undefined"
-                                ? `${window.screen.width}x${window.screen.height}`
-                                : "",
-                        viewport:
-                            typeof window !== "undefined"
-                                ? `${window.innerWidth}x${window.innerHeight}`
-                                : "",
-                        language:
-                            typeof navigator !== "undefined"
-                                ? navigator.language
-                                : "",
-                        referrer:
-                            typeof document !== "undefined"
-                                ? document.referrer
-                                : "",
-                        pageUrl:
-                            typeof window !== "undefined"
-                                ? window.location.href
-                                : "",
+                        ...clientMeta,
+                        aliasShuffles: isAnonymous ? aliasShuffles : 0,
                     },
                 }),
             });
@@ -184,6 +324,7 @@ export const Contact: React.FC = () => {
     const handleReset = () => {
         setFormData({ name: "", email: "", message: "" });
         setHoneypot("");
+        setAliasShuffles(0);
         setSubmitError(null);
         setErrors({});
         setTouched({});
